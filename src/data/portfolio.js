@@ -114,6 +114,20 @@ const projectContent = [
     seo: { metaTitle: 'Laboratorio SOC con Wazuh · Miguel Pinedo', metaDescription: 'Laboratorio SOC con Wazuh, Sysmon y Wireshark: fuerza bruta SSH, PowerShell codificado, integridad de archivos, respuesta activa y una regla propia validada.' },
   },
   {
+    _id: 'project-minisoc', orderRank: 12, title: 'CyberProject MiniSOC SIEM', slug: 'minisoc-siem',
+    subtitle: 'SIEM defensivo · Python y SQLite', category: 'laboratorio', customLabel: '',
+    mainImage: '/assets/minisoc-siem-preview.svg',
+    mainImageAlt: 'Consola de CyberProject MiniSOC SIEM: KPIs operativos, cola de alertas con reglas MITRE ATT&CK y tabla de eventos en SQLite',
+    description: 'Dashboard defensivo de ciberseguridad construido desde cero en Python y SQLite, sin dependencias externas. Simula un centro de operaciones SOC con ingesta de eventos por interfaz y API HTTP, 7 reglas de correlación mapeadas a MITRE ATT&CK (fuerza bruta, password spray, escaneo de puertos, PowerShell sospechoso, EDR, exfiltración y escalada de privilegios) y gestión completa del ciclo de alertas.',
+    tags: ['Python', 'SQLite', 'SIEM', 'Blue Team', 'MITRE ATT&CK'],
+    stats: [{ value: '7', label: 'reglas MITRE' }, { value: '9', label: 'endpoints API' }, { value: '0', label: 'deps externas' }],
+    year: null, featured: false,
+    externalLinks: [
+      { kind: 'repository', label: 'código', url: 'https://github.com/Mpinedo04/ciberproyect' },
+    ],
+    seo: { metaTitle: 'CyberProject MiniSOC SIEM · Miguel Pinedo', metaDescription: 'SIEM defensivo hecho en Python y SQLite sin dependencias externas: API HTTP de ingesta, 7 reglas de detección MITRE ATT&CK y consola web para analistas SOC.' },
+  },
+  {
     _id: 'project-stageplot', orderRank: 15, title: 'StagePlot Studio', slug: 'stageplot-studio', subtitle: 'App de pago · código privado', category: 'aplicación', customLabel: '',
     mainImage: '/assets/stageplot/stageplot-editor-3d.jpg', mainImageAlt: 'Editor de StagePlot Studio: escenario en 3D con músicos, cableado y monitores, biblioteca de instrumentos y consola de 24 canales',
     description: 'Editor de stage plots en 3D para técnicos de sonido y bandas: montas el escenario arrastrando instrumentos, monitores y sub-snakes, y Auto-Patch numera los canales en un patchbay de 24 entradas y 8 auxiliares. Genera la input list y una ficha técnica imprimible, comparte el bolo con un enlace de solo lectura y se instala como app en el móvil, también sin cobertura. Detrás hay un backend propio: base de datos PostgreSQL en Supabase con seguridad por filas, acceso con código de un solo uso por email (sin contraseñas), licencias anuales con límite de dispositivos, panel de administración de clientes y pagos, y funciones en Cloudflare que solo entregan el editor a quien tiene una licencia válida.',

@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="CyberProject MiniSOC SIEM">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d14"/>
+      <stop offset="55%" stop-color="#0d141f"/>
+      <stop offset="100%" stop-color="#0b181b"/>
+    </linearGradient>
+    <radialGradient id="glowGold" cx="18%" cy="12%" r="48%">
+      <stop offset="0%" stop-color="#c9a86a" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#c9a86a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowTeal" cx="84%" cy="86%" r="50%">
+      <stop offset="0%" stop-color="#0f766e" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0f766e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="topBarLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c9a86a" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#14b8a6" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#d6deeb" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glowGold)"/>
+  <rect width="1200" height="750" fill="url(#glowTeal)"/>
+
+  <!-- Main console window -->
+  <g transform="translate(56, 48)">
+    <rect width="1088" height="654" rx="16" fill="#101622" stroke="#d6deeb" stroke-opacity="0.13" stroke-width="1.2"/>
+    <rect width="1088" height="2.5" rx="1" fill="url(#topBarLine)"/>
+
+    <!-- Window topbar -->
+    <rect y="2" width="1088" height="58" fill="#0d121c"/>
+    <line x1="0" y1="60" x2="1088" y2="60" stroke="#d6deeb" stroke-opacity="0.09"/>
+    <circle cx="28" cy="31" r="5" fill="#e05a5a" opacity="0.85"/>
+    <circle cx="46" cy="31" r="5" fill="#c9a86a" opacity="0.85"/>
+    <circle cx="64" cy="31" r="5" fill="#52b788" opacity="0.85"/>
+
+    <text x="92" y="28" fill="#5eead4" font-family="ui-monospace, Consolas, monospace" font-size="11" letter-spacing="2.2" font-weight="600">MINISOC SIEM · PYTHON + SQLITE</text>
+    <text x="92" y="47" fill="#e9eaf0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="600">Centro de operaciones defensivo</text>
+
+    <!-- Status pills top-right -->
+    <g transform="translate(778, 17)">
+      <rect width="126" height="28" rx="14" fill="#0f766e" fill-opacity="0.22" stroke="#2dd4bf" stroke-opacity="0.45"/>
+      <circle cx="16" cy="14" r="4" fill="#2dd4bf"/>
+      <text x="28" y="18" fill="#99f6e4" font-family="ui-monospace, Consolas, monospace" font-size="11.5">SQLite activo</text>
+    </g>
+    <g transform="translate(918, 17)">
+      <rect width="144" height="28" rx="14" fill="#c9a86a" fill-opacity="0.12" stroke="#c9a86a" stroke-opacity="0.42"/>
+      <text x="16" y="18" fill="#e2c893" font-family="ui-monospace, Consolas, monospace" font-size="11.5">127.0.0.1:8000</text>
+    </g>
+
+    <!-- KPI strip (4 cards) -->
+    <g transform="translate(26, 80)">
+      <!-- KPI 1 -->
+      <rect width="246" height="92" rx="10" fill="#131b29" stroke="#d6deeb" stroke-opacity="0.09"/>
+      <text x="18" y="26" fill="#939cb0" font-family="ui-monospace, Consolas, monospace" font-size="11" letter-spacing="1">REGLAS MITRE ATT&amp;CK</text>
+      <text x="18" y="64" fill="#e2c893" font-family="Georgia, serif" font-size="34" font-weight="600">7</text>
+      <text x="48" y="62" fill="#85bda1" font-family="ui-monospace, Consolas, monospace" font-size="11.5">R-1001 → R-6001</text>
+      <text x="18" y="81" fill="#667089" font-family="Inter, Segoe UI, sans-serif" font-size="11">Correlación defensiva activa</text>
+
+      <!-- KPI 2 -->
+      <g transform="translate(264, 0)">
+        <rect width="246" height="92" rx="10" fill="#131b29" stroke="#d6deeb" stroke-opacity="0.09"/>
+        <text x="18" y="26" fill="#939cb0" font-family="ui-monospace, Consolas, monospace" font-size="11" letter-spacing="1">ALERTAS PRIORITARIAS</text>
+        <text x="18" y="64" fill="#f87171" font-family="Georgia, serif" font-size="34" font-weight="600">4</text>
+        <text x="48" y="62" fill="#fca5a5" font-family="ui-monospace, Consolas, monospace" font-size="11.5">2 critical · 2 high</text>
+        <text x="18" y="81" fill="#667089" font-family="Inter, Segoe UI, sans-serif" font-size="11">Cola ordenada por riesgo</text>
+      </g>
+
+      <!-- KPI 3 -->
+      <g transform="translate(528, 0)">
+        <rect width="246" height="92" rx="10" fill="#131b29" stroke="#d6deeb" stroke-opacity="0.09"/>
+        <text x="18" y="26" fill="#939cb0" font-family="ui-monospace, Consolas, monospace" font-size="11" letter-spacing="1">API HTTP NATIVA</text>
+        <text x="18" y="64" fill="#5eead4" font-family="Georgia, serif" font-size="34" font-weight="600">9</text>
+        <text x="48" y="62" fill="#99f6e4" font-family="ui-monospace, Consolas, monospace" font-size="11.5">0 deps externas</text>
+        <text x="18" y="81" fill="#667089" font-family="Inter, Segoe UI, sans-serif" font-size="11">/api/ingest · /api/alerts</text>
+      </g>
+
+      <!-- KPI 4 -->
+      <g transform="translate(792, 0)">
+        <rect width="244" height="92" rx="10" fill="#131b29" stroke="#d6deeb" stroke-opacity="0.09"/>
+        <text x="18" y="26" fill="#939cb0" font-family="ui-monospace, Consolas, monospace" font-size="11" letter-spacing="1">FLUJO DE TRIAGE</text>
+        <text x="18" y="64" fill="#e9eaf0" font-family="Georgia, serif" font-size="34" font-weight="600">4</text>
+        <text x="48" y="62" fill="#c9a86a" font-family="ui-monospace, Consolas, monospace" font-size="11.5">estados de alerta</text>
+        <text x="18" y="81" fill="#667089" font-family="Inter, Segoe UI, sans-serif" font-size="11">open · triaged · escalated · closed</text>
+      </g>
+    </g>
+
+    <!-- Main split panel: Left Alert Queue / Right Rules + Event Stream -->
+    <!-- Left column: Prioritized Alerts -->
+    <g transform="translate(26, 192)">
+      <rect width="424" height="436" rx="12" fill="#0d131f" stroke="#d6deeb" stroke-opacity="0.09"/>
+      <text x="20" y="30" fill="#e9eaf0" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600">Cola de alertas</text>
+      <text x="316" y="30" fill="#667089" font-family="ui-monospace, Consolas, monospace" font-size="11">PATCH /alerts</text>
+      <line x1="20" y1="44" x2="404" y2="44" stroke="#d6deeb" stroke-opacity="0.07"/>
+
+      <!-- Alert 1: Critical -->
+      <g transform="translate(18, 58)">
+        <rect width="388" height="106" rx="9" fill="#141c2b" stroke="#f87171" stroke-opacity="0.32"/>
+        <rect x="14" y="14" width="68" height="20" rx="4" fill="#b91c1c" fill-opacity="0.32" stroke="#f87171" stroke-opacity="0.5"/>
+        <text x="23" y="28" fill="#fca5a5" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700">CRITICAL</text>
+        <text x="92" y="28" fill="#e9eaf0" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600">R-4001 · EDR malware detection</text>
+        <text x="14" y="52" fill="#939cb0" font-family="ui-monospace, Consolas, monospace" font-size="11">MITRE TA0005 / T1562 · host: fin-ws-04</text>
+        <g transform="translate(14, 68)">
+          <rect width="68" height="24" rx="5" fill="#0f766e" fill-opacity="0.28" stroke="#2dd4bf" stroke-opacity="0.45"/>
+          <text x="16" y="16" fill="#99f6e4" font-family="Inter, sans-serif" font-size="11">Triage</text>
+          <rect x="76" width="72" height="24" rx="5" fill="#b45309" fill-opacity="0.25" stroke="#fbbf24" stroke-opacity="0.45"/>
+          <text x="92" y="16" fill="#fde68a" font-family="Inter, sans-serif" font-size="11">Escalar</text>
+          <rect x="156" width="66" height="24" rx="5" fill="#1e293b" stroke="#64748b" stroke-opacity="0.45"/>
+          <text x="172" y="16" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">Cerrar</text>
+          <text x="314" y="16" fill="#f87171" font-family="ui-monospace, monospace" font-size="10.5">open</text>
+        </g>
+      </g>
+
+      <!-- Alert 2: High -->
+      <g transform="translate(18, 178)">
+        <rect width="388" height="106" rx="9" fill="#141c2b" stroke="#fb923c" stroke-opacity="0.28"/>
+        <rect x="14" y="14" width="48" height="20" rx="4" fill="#c2410c" fill-opacity="0.3" stroke="#fb923c" stroke-opacity="0.5"/>
+        <text x="24" y="28" fill="#fdba74" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700">HIGH</text>
+        <text x="72" y="28" fill="#e9eaf0" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600">R-3001 · Suspicious PowerShell</text>
+        <text x="14" y="52" fill="#939cb0" font-family="ui-monospace, Consolas, monospace" font-size="11">MITRE TA0002 / T1059.001 · ops-laptop-17</text>
+        <g transform="translate(14, 68)">
+          <rect width="68" height="24" rx="5" fill="#0f766e" fill-opacity="0.28" stroke="#2dd4bf" stroke-opacity="0.45"/>
+          <text x="16" y="16" fill="#99f6e4" font-family="Inter, sans-serif" font-size="11">Triage</text>
+          <rect x="76" width="72" height="24" rx="5" fill="#b45309" fill-opacity="0.25" stroke="#fbbf24" stroke-opacity="0.45"/>
+          <text x="92" y="16" fill="#fde68a" font-family="Inter, sans-serif" font-size="11">Escalar</text>
+          <rect x="156" width="66" height="24" rx="5" fill="#1e293b" stroke="#64748b" stroke-opacity="0.45"/>
+          <text x="172" y="16" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">Cerrar</text>
+          <text x="296" y="16" fill="#e2c893" font-family="ui-monospace, monospace" font-size="10.5">triaged</text>
+        </g>
+      </g>
+
+      <!-- Alert 3: Critical -->
+      <g transform="translate(18, 298)">
+        <rect width="388" height="106" rx="9" fill="#141c2b" stroke="#c9a86a" stroke-opacity="0.26"/>
+        <rect x="14" y="14" width="68" height="20" rx="4" fill="#b91c1c" fill-opacity="0.32" stroke="#f87171" stroke-opacity="0.5"/>
+        <text x="23" y="28" fill="#fca5a5" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700">CRITICAL</text>
+        <text x="92" y="28" fill="#e9eaf0" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600">R-5001 · Potential data exfiltration</text>
+        <text x="14" y="52" fill="#939cb0" font-family="ui-monospace, Consolas, monospace" font-size="11">MITRE TA0010 / T1041 · 10.12.8.40</text>
+        <g transform="translate(14, 68)">
+          <rect width="68" height="24" rx="5" fill="#0f766e" fill-opacity="0.28" stroke="#2dd4bf" stroke-opacity="0.45"/>
+          <text x="16" y="16" fill="#99f6e4" font-family="Inter, sans-serif" font-size="11">Triage</text>
+          <rect x="76" width="72" height="24" rx="5" fill="#b45309" fill-opacity="0.25" stroke="#fbbf24" stroke-opacity="0.45"/>
+          <text x="92" y="16" fill="#fde68a" font-family="Inter, sans-serif" font-size="11">Escalar</text>
+          <rect x="156" width="66" height="24" rx="5" fill="#1e293b" stroke="#64748b" stroke-opacity="0.45"/>
+          <text x="172" y="16" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">Cerrar</text>
+          <text x="284" y="16" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10.5">escalated</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Right column: Detection Rules & Live Telemetry -->
+    <g transform="translate(468, 192)">
+      <!-- Top right box: MITRE rules table -->
+      <rect width="594" height="270" rx="12" fill="#0d131f" stroke="#d6deeb" stroke-opacity="0.09"/>
+      <g transform="translate(20, 14)">
+        <rect width="84" height="26" rx="6" fill="#0f766e" fill-opacity="0.25" stroke="#2dd4bf" stroke-opacity="0.4"/>
+        <text x="22" y="17" fill="#99f6e4" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Reglas</text>
+        <text x="104" y="17" fill="#667089" font-family="Inter, sans-serif" font-size="11.5">Eventos</text>
+        <text x="174" y="17" fill="#667089" font-family="Inter, sans-serif" font-size="11.5">Activos</text>
+        <text x="242" y="17" fill="#667089" font-family="Inter, sans-serif" font-size="11.5">Ingesta API</text>
+      </g>
+      <line x1="20" y1="50" x2="574" y2="50" stroke="#d6deeb" stroke-opacity="0.07"/>
+
+      <!-- Table headers -->
+      <text x="24" y="72" fill="#667089" font-family="ui-monospace, Consolas, monospace" font-size="10.5">ID</text>
+      <text x="96" y="72" fill="#667089" font-family="ui-monospace, Consolas, monospace" font-size="10.5">DETECCIÓN</text>
+      <text x="366" y="72" fill="#667089" font-family="ui-monospace, Consolas, monospace" font-size="10.5">SEVERIDAD</text>
+      <text x="466" y="72" fill="#667089" font-family="ui-monospace, Consolas, monospace" font-size="10.5">MITRE ATT&amp;CK</text>
+
+      <!-- Rows -->
+      <g font-family="ui-monospace, Consolas, monospace" font-size="11.5">
+        <line x1="20" y1="82" x2="574" y2="82" stroke="#d6deeb" stroke-opacity="0.06"/>
+        <text x="24" y="102" fill="#e2c893">R-1001</text>
+        <text x="96" y="102" fill="#c9cfdd">Brute force against account</text>
+        <text x="366" y="102" fill="#fdba74">High</text>
+        <text x="466" y="102" fill="#5eead4">TA0006/T1110</text>
+
+        <line x1="20" y1="112" x2="574" y2="112" stroke="#d6deeb" stroke-opacity="0.05"/>
+        <text x="24" y="132" fill="#e2c893">R-1002</text>
+        <text x="96" y="132" fill="#c9cfdd">Password spray pattern</text>
+        <text x="366" y="132" fill="#fdba74">High</text>
+        <text x="466" y="132" fill="#5eead4">T1110.003</text>
+
+        <line x1="20" y1="142" x2="574" y2="142" stroke="#d6deeb" stroke-opacity="0.05"/>
+        <text x="24" y="162" fill="#e2c893">R-2001</text>
+        <text x="96" y="162" fill="#c9cfdd">Internal port scan</text>
+        <text x="366" y="162" fill="#fde68a">Medium</text>
+        <text x="466" y="162" fill="#5eead4">TA0007/T1046</text>
+
+        <line x1="20" y1="172" x2="574" y2="172" stroke="#d6deeb" stroke-opacity="0.05"/>
+        <text x="24" y="192" fill="#e2c893">R-3001</text>
+        <text x="96" y="192" fill="#c9cfdd">Suspicious PowerShell exec</text>
+        <text x="366" y="192" fill="#fdba74">High</text>
+        <text x="466" y="192" fill="#5eead4">T1059.001</text>
+
+        <line x1="20" y1="202" x2="574" y2="202" stroke="#d6deeb" stroke-opacity="0.05"/>
+        <text x="24" y="222" fill="#e2c893">R-4001</text>
+        <text x="96" y="222" fill="#c9cfdd">EDR malware detection</text>
+        <text x="366" y="222" fill="#fca5a5">Critical</text>
+        <text x="466" y="222" fill="#5eead4">TA0005/T1562</text>
+
+        <line x1="20" y1="232" x2="574" y2="232" stroke="#d6deeb" stroke-opacity="0.05"/>
+        <text x="24" y="252" fill="#e2c893">R-6001</text>
+        <text x="96" y="252" fill="#c9cfdd">New administrative privilege</text>
+        <text x="366" y="252" fill="#fdba74">High</text>
+        <text x="466" y="252" fill="#5eead4">TA0003/T1098</text>
+      </g>
+
+      <!-- Bottom right box: Ingestion payload preview -->
+      <g transform="translate(0, 288)">
+        <rect width="594" height="148" rx="12" fill="#0b1019" stroke="#c9a86a" stroke-opacity="0.22"/>
+        <text x="20" y="28" fill="#c9a86a" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="600">POST /api/ingest  ·  motor de correlación Python</text>
+        <text x="20" y="54" fill="#939cb0" font-family="ui-monospace, Consolas, monospace" font-size="11.5">{</text>
+        <text x="36" y="74" fill="#85bda1" font-family="ui-monospace, Consolas, monospace" font-size="11.5">"event_type": <tspan fill="#e9eaf0">"process_start"</tspan>,  "severity": <tspan fill="#fdba74">"high"</tspan>,</text>
+        <text x="36" y="94" fill="#85bda1" font-family="ui-monospace, Consolas, monospace" font-size="11.5">"hostname": <tspan fill="#e9eaf0">"ops-laptop-17"</tspan>,  "source_ip": <tspan fill="#5eead4">"10.12.22.17"</tspan>,</text>
+        <text x="36" y="114" fill="#85bda1" font-family="ui-monospace, Consolas, monospace" font-size="11.5">"command_line": <tspan fill="#e2c893">"powershell -NoP -W Hidden -EncodedCommand ..."</tspan></text>
+        <text x="20" y="134" fill="#939cb0" font-family="ui-monospace, Consolas, monospace" font-size="11.5">}</text>
+      </g>
+    </g>
+  </g>
+</svg>

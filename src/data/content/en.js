@@ -92,6 +92,14 @@ const en = {
       externalLinks: [{ label: 'XML rule ↓' }],
       seo: { metaTitle: 'SOC lab with Wazuh · Miguel Pinedo', metaDescription: 'SOC lab with Wazuh, Sysmon and Wireshark: SSH brute force, encoded PowerShell, file integrity, active response and a validated custom rule.' },
     },
+    'minisoc-siem': {
+      subtitle: 'Defensive SIEM · Python & SQLite', category: 'lab',
+      mainImageAlt: 'CyberProject MiniSOC SIEM console: operational KPIs, alert queue with MITRE ATT&CK rules and SQLite event log',
+      description: 'A defensive cybersecurity dashboard built from scratch in Python and SQLite, with no external dependencies. It simulates a SOC with event ingestion via web UI and HTTP API, 7 correlation rules mapped to MITRE ATT&CK (brute force, password spray, port scanning, suspicious PowerShell, EDR, exfiltration and privilege escalation) and a full alert triage workflow.',
+      stats: [{ label: 'MITRE rules' }, { label: 'API endpoints' }, { label: 'external deps' }],
+      externalLinks: [{ label: 'code' }],
+      seo: { metaTitle: 'CyberProject MiniSOC SIEM · Miguel Pinedo', metaDescription: 'Defensive SIEM built in Python and SQLite with no external dependencies: HTTP ingestion API, 7 MITRE ATT&CK detection rules and web analyst console.' },
+    },
     'stageplot-studio': {
       subtitle: 'Paid app · private code', category: 'application',
       mainImageAlt: 'StagePlot Studio editor: 3D stage with musicians, cabling and monitors, instrument library and a 24-channel console',

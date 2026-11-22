@@ -8,7 +8,7 @@ const es = {
   },
   header: { home: 'Ir al inicio', cv: 'Descargar o ver el CV de Miguel Pinedo en PDF', language: 'Idioma', search: 'Buscar' },
   transition: { '/': 'Inicio', '/sobre-mi': 'Sobre mí', '/proyectos': 'Proyectos', '/estudios': 'Formación', '/contacto': 'Contacto', caseStudy: 'Caso de estudio', project: 'Proyecto' },
-  card: { caseStudy: 'caso de estudio', viewDemo: 'ver demo', demo: 'demo', code: 'código', opensDemo: '(abre la demo en una pestaña nueva)', results: 'Resultados de' },
+  card: { caseStudy: 'caso de estudio', viewDemo: 'ver demo', viewCode: 'ver código', demo: 'demo', code: 'código', opensDemo: '(abre la demo en una pestaña nueva)', opensCode: '(abre el código en una pestaña nueva)', results: 'Resultados de' },
   featured: { label: '// 01 - proyecto destacado', all: 'todos los proyectos →', openCase: 'abrir caso de estudio →', reports: 'informes publicados', viewCase: 'ver caso de estudio', alsoBuilt: 'también he construido', project: 'proyecto', newTab: '(se abre en una pestaña nueva)' },
   scroll: { backToTop: 'volver arriba', rail: 'Control lateral de desplazamiento', thumb: 'Desplazamiento de página', ofPage: 'de la página' },
   form: {
@@ -31,7 +31,7 @@ const es = {
   home: { profileLabel: '// 02 - perfil', seeProfile: 'ver perfil y experiencia →', statsLabel: 'Cifras clave' },
   projects: {
     metaTitle: 'Proyectos - Miguel Pinedo',
-    metaDescription: 'Proyectos de Miguel Pinedo: laboratorio SOC con Wazuh con tres informes de incidentes, StagePlot Studio (app de pago con backend seguro) y webs desplegadas en Vercel.',
+    metaDescription: 'Proyectos de Miguel Pinedo: laboratorio SOC con Wazuh, CyberProject MiniSOC SIEM en Python y SQLite, StagePlot Studio y webs desplegadas en Vercel.',
     label: '// 02 - proyectos', title: 'Trabajo seleccionado',
   },
   project: { label: '// proyecto seleccionado', openCase: 'abrir caso de estudio →', back: '← volver a proyectos', notFound: 'Proyecto no encontrado · Miguel Pinedo' },
@@ -72,7 +72,7 @@ const en = {
   },
   header: { home: 'Go to home page', cv: "Download or view Miguel Pinedo's CV (PDF)", language: 'Language', search: 'Search' },
   transition: { '/': 'Home', '/sobre-mi': 'About me', '/proyectos': 'Projects', '/estudios': 'Education', '/contacto': 'Contact', caseStudy: 'Case study', project: 'Project' },
-  card: { caseStudy: 'case study', viewDemo: 'view demo', demo: 'demo', code: 'code', opensDemo: '(opens the demo in a new tab)', results: 'Results of' },
+  card: { caseStudy: 'case study', viewDemo: 'view demo', viewCode: 'view code', demo: 'demo', code: 'code', opensDemo: '(opens the demo in a new tab)', opensCode: '(opens the code in a new tab)', results: 'Results of' },
   featured: { label: '// 01 - featured project', all: 'all projects →', openCase: 'open case study →', reports: 'published reports', viewCase: 'view case study', alsoBuilt: 'I have also built', project: 'project', newTab: '(opens in a new tab)' },
   scroll: { backToTop: 'back to top', rail: 'Side scroll control', thumb: 'Page scroll', ofPage: 'of the page' },
   form: {
@@ -95,7 +95,7 @@ const en = {
   home: { profileLabel: '// 02 - profile', seeProfile: 'see profile and experience →', statsLabel: 'Key figures' },
   projects: {
     metaTitle: 'Projects - Miguel Pinedo',
-    metaDescription: 'Projects by Miguel Pinedo: a Wazuh SOC lab with three incident reports, StagePlot Studio (a paid app with a secure backend) and websites deployed on Vercel.',
+    metaDescription: 'Projects by Miguel Pinedo: a Wazuh SOC lab with three incident reports, CyberProject MiniSOC SIEM in Python and SQLite, StagePlot Studio and websites deployed on Vercel.',
     label: '// 02 - projects', title: 'Selected work',
   },
   project: { label: '// selected project', openCase: 'open case study →', back: '← back to projects', notFound: 'Project not found · Miguel Pinedo' },
@@ -136,7 +136,7 @@ const ca = {
   },
   header: { home: 'Anar a l’inici', cv: 'Descarregar o veure el CV de Miguel Pinedo en PDF', language: 'Idioma', search: 'Cercar' },
   transition: { '/': 'Inici', '/sobre-mi': 'Sobre mi', '/proyectos': 'Projectes', '/estudios': 'Formació', '/contacto': 'Contacte', caseStudy: 'Cas d’estudi', project: 'Projecte' },
-  card: { caseStudy: 'cas d’estudi', viewDemo: 'veure demo', demo: 'demo', code: 'codi', opensDemo: '(obre la demo en una pestanya nova)', results: 'Resultats de' },
+  card: { caseStudy: 'cas d’estudi', viewDemo: 'veure demo', viewCode: 'veure codi', demo: 'demo', code: 'codi', opensDemo: '(obre la demo en una pestanya nova)', opensCode: '(obre el codi en una pestanya nova)', results: 'Resultats de' },
   featured: { label: '// 01 - projecte destacat', all: 'tots els projectes →', openCase: 'obrir cas d’estudi →', reports: 'informes publicats', viewCase: 'veure cas d’estudi', alsoBuilt: 'també he construït', project: 'projecte', newTab: '(s’obre en una pestanya nova)' },
   scroll: { backToTop: 'tornar amunt', rail: 'Control lateral de desplaçament', thumb: 'Desplaçament de pàgina', ofPage: 'de la pàgina' },
   form: {
@@ -159,7 +159,7 @@ const ca = {
   home: { profileLabel: '// 02 - perfil', seeProfile: 'veure perfil i experiència →', statsLabel: 'Xifres clau' },
   projects: {
     metaTitle: 'Projectes - Miguel Pinedo',
-    metaDescription: 'Projectes de Miguel Pinedo: laboratori SOC amb Wazuh amb tres informes d’incidents, StagePlot Studio (app de pagament amb backend segur) i webs publicades a Vercel.',
+    metaDescription: 'Projectes de Miguel Pinedo: laboratori SOC amb Wazuh, CyberProject MiniSOC SIEM en Python i SQLite, StagePlot Studio i webs publicades a Vercel.',
     label: '// 02 - projectes', title: 'Treball seleccionat',
   },
   project: { label: '// projecte seleccionat', openCase: 'obrir cas d’estudi →', back: '← tornar als projectes', notFound: 'Projecte no trobat · Miguel Pinedo' },

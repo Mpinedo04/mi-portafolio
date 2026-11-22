@@ -92,6 +92,14 @@ const ca = {
       externalLinks: [{ label: 'regla XML ↓' }],
       seo: { metaTitle: 'Laboratori SOC amb Wazuh · Miguel Pinedo', metaDescription: 'Laboratori SOC amb Wazuh, Sysmon i Wireshark: força bruta SSH, PowerShell codificat, integritat de fitxers, resposta activa i una regla pròpia validada.' },
     },
+    'minisoc-siem': {
+      subtitle: 'SIEM defensiu · Python i SQLite', category: 'laboratori',
+      mainImageAlt: 'Consola de CyberProject MiniSOC SIEM: KPIs operatius, cua d’alertes amb regles MITRE ATT&CK i taula d’esdeveniments a SQLite',
+      description: 'Tauler defensiu de ciberseguretat construït des de zero amb Python i SQLite, sense dependències externes. Simula un centre d’operacions SOC amb ingesta d’esdeveniments per interfície i API HTTP, 7 regles de correlació mapejades a MITRE ATT&CK (força bruta, password spray, escaneig de ports, PowerShell sospitós, EDR, exfiltració i escalada de privilegis) i gestió completa del cicle d’alertes.',
+      stats: [{ label: 'regles MITRE' }, { label: 'endpoints API' }, { label: 'deps externes' }],
+      externalLinks: [{ label: 'codi' }],
+      seo: { metaTitle: 'CyberProject MiniSOC SIEM · Miguel Pinedo', metaDescription: 'SIEM defensiu fet amb Python i SQLite sense dependències externes: API HTTP d’ingesta, 7 regles de detecció MITRE ATT&CK i consola web per a analistes SOC.' },
+    },
     'stageplot-studio': {
       subtitle: 'App de pagament · codi privat', category: 'aplicació',
       mainImageAlt: 'Editor de StagePlot Studio: escenari en 3D amb músics, cablejat i monitors, biblioteca d’instruments i consola de 24 canals',

@@ -126,6 +126,7 @@ sequenceDiagram
 
 | Proyecto | Descripción | Enlaces |
 | --- | --- | --- |
+| CyberProject MiniSOC SIEM | SIEM defensivo en Python y SQLite sin dependencias externas: API HTTP de ingesta, 7 reglas MITRE ATT&CK y consola web para analistas SOC | [Código](https://github.com/Mpinedo04/ciberproyect) |
 | StagePlot Studio | App de pago: editor de stage plots en 3D para sonido en directo (patchbay, input list, ficha técnica) con backend en Supabase, licencias y control de dispositivos | [Caso de estudio](https://miguelpinedo.vercel.app/proyectos/stageplot-studio/informe/caso-stageplot-studio) · [Web](https://stageplot-studio.pages.dev/) · código privado |
 | Lavandería Miguel | Web para una lavandería de autoservicio: servicios, ubicación y contacto | [Demo](https://lavanderia-miguel.vercel.app/) · [Código](https://github.com/mpinedo04/lavanderia-miguel) |
 | Portafolio Raúl | Portafolio audiovisual para un filmmaker: perfil, proyectos, equipo y contacto | [Demo](https://portafolio-raul-sigma.vercel.app/) · [Código](https://github.com/mpinedo04/portafolio-raul) |

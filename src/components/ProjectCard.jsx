@@ -28,14 +28,18 @@ export default function ProjectCard({ project, index = 0, headingLevel = 'h3', l
   const casePath = caseStudyPath({ slug: projectSlug, reports: (project.reports || []).map((report) => ({ ...report, slug: stegaClean(report.slug || '') })) });
   const reportHref = casePath ? localePath(lang, casePath) : null;
 
-  // Destino principal: el caso de estudio si existe; si no, la demo.
+  // Destino principal: el caso de estudio si existe; si no, la demo o el repositorio.
   const primary = reportHref
     ? { href: reportHref, label: ui.caseStudy, external: false }
-    : demo ? { href: demo.url, label: ui.viewDemo, external: isExternal(demo.url) } : null;
+    : demo
+      ? { href: demo.url, label: ui.viewDemo, external: isExternal(demo.url), sr: ui.opensDemo }
+      : repository
+        ? { href: repository.url, label: ui.viewCode, external: isExternal(repository.url), sr: ui.opensCode }
+        : null;
 
   const title = primary
     ? primary.external
-      ? <a className={styles.primary} href={primary.href} target="_blank" rel="noopener noreferrer">{project.title}<span className="sr-only"> {ui.opensDemo}</span></a>
+      ? <a className={styles.primary} href={primary.href} target="_blank" rel="noopener noreferrer">{project.title}<span className="sr-only"> {primary.sr}</span></a>
       : <Link className={styles.primary} href={primary.href}>{project.title}</Link>
     : project.title;
 
