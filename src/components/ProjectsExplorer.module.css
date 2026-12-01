@@ -1,0 +1,171 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.tab {
+  align-items: center;
+  background: rgba(16, 21, 31, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--slate);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--mono);
+  font-size: 11px;
+  gap: 0.5rem;
+  letter-spacing: 0.08em;
+  padding: 0.48rem 0.9rem;
+  text-transform: uppercase;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.tab:hover {
+  border-color: var(--border-green);
+  color: var(--white);
+}
+
+.tabActive {
+  background: rgba(201, 168, 106, 0.14);
+  border-color: rgba(201, 168, 106, 0.55);
+  color: var(--accent-strong);
+}
+
+.count {
+  background: rgba(214, 222, 235, 0.08);
+  border-radius: 999px;
+  color: var(--faint);
+  font-size: 10px;
+  min-width: 1.45em;
+  padding: 0.08rem 0.42rem;
+  text-align: center;
+}
+
+.tabActive .count {
+  background: rgba(201, 168, 106, 0.22);
+  color: var(--accent-strong);
+}
+
+.searchBox {
+  align-items: center;
+  background: rgba(16, 21, 31, 0.78);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  display: flex;
+  gap: 0.55rem;
+  min-width: min(320px, 100%);
+  padding: 0.42rem 0.85rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchBox:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(201, 168, 106, 0.14);
+}
+
+.searchIcon {
+  color: var(--faint);
+  fill: none;
+  flex-shrink: 0;
+  height: 14px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+  width: 14px;
+}
+
+.searchInput {
+  background: transparent;
+  border: 0;
+  color: var(--white);
+  flex: 1;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  min-width: 0;
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--faint);
+}
+
+.searchInput::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clearBtn {
+  background: none;
+  border: 0;
+  color: var(--faint);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 0.2rem;
+  transition: color 0.15s ease;
+}
+
+.clearBtn:hover {
+  color: var(--accent-strong);
+}
+
+.meta {
+  align-items: center;
+  color: var(--faint);
+  display: flex;
+  font-family: var(--mono);
+  font-size: 11px;
+  gap: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.resetLink {
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted var(--accent);
+  color: var(--accent-strong);
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-transform: inherit;
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.empty {
+  align-items: center;
+  background: var(--bg2);
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  color: var(--slate);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .searchBox {
+    width: 100%;
+  }
+}

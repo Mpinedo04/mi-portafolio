@@ -1,5 +1,113 @@
 /* Perfil y experiencia van seguidos: no ocupan cada uno una pantalla entera como el resto de secciones */
-:global(.page-section).profile { min-height: 0; padding-bottom: 4.4rem; }
-:global(.page-section).experience { min-height: 0; padding-bottom: 4.4rem; padding-top: 1rem; }
-.capabilities { padding-top: 1rem; }
-@media (max-width: 768px) { :global(.page-section).profile, :global(.page-section).experience { padding-bottom: 3rem; } }
+:global(.page-section).profile {
+  min-height: 0;
+  padding-bottom: 4.4rem;
+}
+
+:global(.page-section).experience {
+  min-height: 0;
+  padding-bottom: 4.4rem;
+  padding-top: 1rem;
+}
+
+.headerRow {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  margin-bottom: 2.2rem;
+}
+
+.headerRow :global(.page-title) {
+  margin-bottom: 0;
+}
+
+.grid {
+  align-items: start;
+  display: grid;
+  gap: 4rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+.bio p {
+  color: var(--slate);
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 1rem;
+}
+
+.skillsGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+.skillItem {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--slate);
+  font-size: 12px;
+  padding: 1rem 1.2rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.skillItem:hover {
+  border-color: var(--border-green);
+  color: var(--accent-strong);
+}
+
+.skillName {
+  color: var(--light);
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.capabilities {
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: 1rem;
+}
+
+.capabilities::before {
+  background:
+    radial-gradient(40rem 22rem at 30% 30%, rgba(201, 168, 106, 0.04), transparent 70%),
+    radial-gradient(36rem 20rem at 78% 74%, rgba(201, 168, 106, 0.03), transparent 70%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -2;
+}
+
+.capabilitiesGrid {
+  display: grid;
+  gap: 1.4rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 768px) {
+  :global(.page-section).profile,
+  :global(.page-section).experience {
+    padding-bottom: 3rem;
+  }
+
+  .grid,
+  .skillsGrid,
+  .capabilitiesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    gap: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capabilities::before {
+    animation: none;
+  }
+}

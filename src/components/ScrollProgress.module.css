@@ -1,9 +1,9 @@
-.track { height: 2px; inset: 0 0 auto; pointer-events: none; position: fixed; z-index: 32; }
+.track { height: 2px; inset: 0 0 auto; pointer-events: none; position: fixed; z-index: 112; }
 .track span { background: linear-gradient(90deg, var(--accent), var(--accent-strong), var(--sage)); box-shadow: 0 0 8px rgba(201,168,106,.7); display: block; height: 100%; transform-origin: left; }
 
 /* Marco de fin de página: continúa la barra superior en el sentido de las agujas del reloj
    (derecha ↓, abajo ←, izquierda ↑). Al salir se recoge rápido y a la vez. */
-.frame { inset: 0; opacity: 0; pointer-events: none; position: fixed; transition: opacity .25s ease, visibility 0s linear .25s; visibility: hidden; z-index: 31; }
+.frame { inset: 0; opacity: 0; pointer-events: none; position: fixed; transition: opacity .25s ease, visibility 0s linear .25s; visibility: hidden; z-index: 111; }
 .frameVisible { opacity: 1; transition: opacity .15s ease; visibility: visible; }
 
 .edge { box-shadow: 0 0 10px rgba(201,168,106,.55), 0 0 22px rgba(133,189,161,.18); position: absolute; transition: transform .22s ease-in; }

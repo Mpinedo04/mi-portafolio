@@ -9,12 +9,39 @@ const between = (min, max) => min + Math.random() * (max - min);
 // Direcciones de los rangos reservados para documentación (RFC 5737): nunca son de nadie.
 const fakeIp = () => `${['203.0.113', '198.51.100', '192.0.2'][Math.floor(Math.random() * 3)]}.${Math.floor(between(2, 254))}`;
 
+const makeEl = (tag, className, text) => {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+};
+
 export function startDefend({ getTarget, onBlock, onBreach, labels, duration = 25000, lives = 3 }) {
   const layer = document.createElement('div');
   layer.className = 'fx-defend';
+  layer.setAttribute('data-no-print', '');
   const hud = document.createElement('div');
   hud.className = 'fx-defend-hud';
   hud.setAttribute('role', 'status');
+
+  const barsWrap = makeEl('span', 'fx-defend-bars');
+  const bars = Array.from({ length: lives }, () => {
+    const bar = document.createElement('i');
+    barsWrap.appendChild(bar);
+    return bar;
+  });
+  const blockedEl = makeEl('strong', '', '0');
+  const timerEl = makeEl('strong', '', '0:25');
+
+  hud.append(
+    makeEl('span', 'fx-defend-label', labels.integrity),
+    barsWrap,
+    makeEl('span', 'fx-defend-sep', '·'),
+    makeEl('span', 'fx-defend-label', labels.blocked),
+    blockedEl,
+    makeEl('span', 'fx-defend-sep', '·'),
+    timerEl,
+  );
   layer.appendChild(hud);
   document.body.appendChild(layer);
 
@@ -34,10 +61,9 @@ export function startDefend({ getTarget, onBlock, onBreach, labels, duration = 2
     const key = `${stats.breaches}|${stats.blocked}|${left}`;
     if (key === hudKey) return;
     hudKey = key;
-    const bars = Array.from({ length: lives }, (_, i) => `<i class="${i < lives - stats.breaches ? 'on' : ''}"></i>`).join('');
-    hud.innerHTML = `<span class="fx-defend-label">${labels.integrity}</span><span class="fx-defend-bars">${bars}</span>`
-      + `<span class="fx-defend-sep">·</span><span class="fx-defend-label">${labels.blocked}</span><strong>${stats.blocked}</strong>`
-      + `<span class="fx-defend-sep">·</span><strong>0:${String(left).padStart(2, '0')}</strong>`;
+    bars.forEach((bar, i) => bar.classList.toggle('on', i < lives - stats.breaches));
+    blockedEl.textContent = String(stats.blocked);
+    timerEl.textContent = `0:${String(left).padStart(2, '0')}`;
   };
 
   const remove = (packet, className, delay) => {

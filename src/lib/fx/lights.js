@@ -24,6 +24,7 @@ export function lightsOff({ x, y, hint = 'Esc' } = {}) {
   if (layer || typeof document === 'undefined') return false;
   layer = document.createElement('div');
   layer.className = 'fx-lights';
+  layer.setAttribute('data-no-print', '');
   const startX = x ?? window.innerWidth / 2;
   const startY = y ?? window.innerHeight / 2;
   layer.style.setProperty('--lx', `${startX}px`);
@@ -50,7 +51,10 @@ export function lightsOff({ x, y, hint = 'Esc' } = {}) {
       layer?.style.setProperty('--ly', `${py}px`);
     });
   };
-  const key = (event) => { if (event.key === 'Escape') lightsOn(); };
+  const key = (event) => {
+    if (event.defaultPrevented) return;
+    if (event.key === 'Escape') lightsOn();
+  };
   window.addEventListener('pointermove', move, { passive: true });
   window.addEventListener('pointerdown', move, { passive: true });
   window.addEventListener('keydown', key);

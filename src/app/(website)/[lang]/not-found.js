@@ -11,7 +11,7 @@ import styles from './not-found.module.css';
 export default function NotFound() {
   const lang = useLang();
   const ui = t(lang).notFound;
-  return <main className={styles.wrap}>
+  return <main id="main-content" className={styles.wrap}>
     <section className={styles.section}>
       <p className="section-label">{ui.label}</p>
       <h1 className={styles.code}>4<span>0</span>4</h1>

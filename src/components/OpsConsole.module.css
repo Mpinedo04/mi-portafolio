@@ -1,1 +1,123 @@
-.console { overflow: hidden; }
+.console {
+  align-items: center;
+  background: rgba(13, 18, 28, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  display: grid;
+  font-size: 10px;
+  gap: 1.2rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  margin: -1.4rem 0 1.6rem;
+  min-height: 46px;
+  overflow: hidden;
+  padding: 0.65rem 1.2rem;
+  position: relative;
+}
+
+.console::after {
+  animation: consoleScan 4.6s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, rgba(201, 168, 106, 0.4), transparent);
+  content: "";
+  height: 1px;
+  left: -35%;
+  position: absolute;
+  top: 0;
+  width: 35%;
+}
+
+.status,
+.count {
+  align-items: center;
+  color: var(--accent-strong);
+  display: flex;
+  font-size: 9.5px;
+  font-weight: 600;
+  gap: 0.55rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.count {
+  color: var(--faint);
+}
+
+.pulse {
+  animation: pulse 1.45s ease-out infinite;
+  background: var(--sage);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(133, 189, 161, 0.5);
+  height: 6px;
+  width: 6px;
+}
+
+.stream {
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  overflow: hidden;
+  padding: 0 0.8rem;
+  white-space: nowrap;
+}
+
+.track {
+  animation: ticker 20s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+.track span {
+  padding-right: 2.5rem;
+}
+
+@keyframes consoleScan {
+  0%,
+  12% {
+    left: -35%;
+  }
+
+  72%,
+  100% {
+    left: 105%;
+  }
+}
+
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 8px rgba(133, 189, 161, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(133, 189, 161, 0);
+  }
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .console {
+    border-radius: 12px;
+    gap: 0.75rem;
+    grid-template-columns: 1fr auto;
+    margin-top: -1rem;
+  }
+
+  .stream {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console::after,
+  .track,
+  .pulse {
+    animation: none;
+  }
+}

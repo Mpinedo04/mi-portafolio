@@ -1,21 +1,30 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/data/content';
-import { reports as fallbackReports } from '@/data/reports';
-import { localePath } from '@/i18n/config';
+import { reports as localReports } from '@/data/reports';
+import { localePath, locales } from '@/i18n/config';
 import { t } from '@/i18n/ui';
-import { getReport } from '@/sanity/lib/queries';
+import { extractReportMeta } from '@/lib/reportUtils';
+import { EvidenceLightboxProvider } from '@/components/EvidenceLightbox';
 import PortableTextRenderer from '@/components/PortableTextRenderer';
 import PrintButton from '@/components/PrintButton';
-import { stegaClean } from 'next-sanity';
+import ReportToc from '@/components/ReportToc';
 import { pageMetadata } from '@/lib/seo';
 import styles from './page.module.css';
 
-const fallbackFor = (slug, reportSlug) => fallbackReports.find((item) => item.projectSlug === slug && item.slug === reportSlug) || null;
+export function generateStaticParams() {
+  return locales.flatMap((lang) => localReports.map((report) => ({
+    lang,
+    slug: report.projectSlug,
+    reportSlug: report.slug,
+  })));
+}
+
+const findReport = (slug, reportSlug) => localReports.find((item) => item.projectSlug === slug && item.slug === reportSlug) || null;
 
 export async function generateMetadata({ params }) {
   const { lang, slug, reportSlug } = await params;
-  const report = await getReport(slug, reportSlug, fallbackFor(slug, reportSlug), { stega: false, lang });
+  const report = findReport(slug, reportSlug);
   if (!report) return { title: t(lang).report.notFound };
   return pageMetadata({ title: report.seo?.metaTitle || `${report.title} · Miguel Pinedo`, description: report.seo?.metaDescription, path: `/proyectos/${slug}/informe/${reportSlug}`, lang });
 }
@@ -24,26 +33,62 @@ export async function generateMetadata({ params }) {
 export default async function ReportPage({ params }) {
   const { lang, slug, reportSlug } = await params;
   const ui = t(lang).report;
-  const report = await getReport(slug, reportSlug, fallbackFor(slug, reportSlug), { lang });
+  const report = findReport(slug, reportSlug);
   if (!report) notFound();
-  const projectSlug = stegaClean(report.project?.slug || slug);
+  const projectSlug = report.project?.slug || slug;
   const project = getContent(lang).projectsWithReports.find((item) => item.slug === projectSlug);
   const projectTitle = project?.title || report.project?.title || projectSlug;
-  const single = (project?.reports?.length || 0) <= 1;
+  const siblingReports = project?.reports || [];
+  const single = siblingReports.length <= 1;
+  const currentIndex = siblingReports.findIndex((item) => item.slug === reportSlug);
+  const prevReport = currentIndex > 0 ? siblingReports[currentIndex - 1] : null;
+  const nextReport = currentIndex >= 0 && currentIndex < siblingReports.length - 1 ? siblingReports[currentIndex + 1] : null;
   const backHref = single ? `/proyectos/${projectSlug}` : `/proyectos/${projectSlug}/informe`;
-  return <main className={`page-main ${styles.main}`}>
-    <article className={styles.article} lang="es">
-      <p className="section-label" lang={lang}>{ui.label}{projectTitle}</p>
-      {ui.spanishOnly && <p className={styles.notice} lang={lang}>{ui.spanishOnly}</p>}
-      <h1 className={styles.title}>{report.title}</h1>
-      <nav className={styles.breadcrumbs} aria-label={ui.breadcrumbs} lang={lang}>
-        <Link href={localePath(lang, '/proyectos')}>{ui.projects}</Link><span>/</span>
-        <Link href={localePath(lang, `/proyectos/${projectSlug}`)}>{projectTitle}</Link>
-        {!single && <><span>/</span><Link href={localePath(lang, `/proyectos/${projectSlug}/informe`)}>{ui.reports}</Link></>}
-        <PrintButton className={styles.print} label={ui.print}/>
-      </nav>
-      <PortableTextRenderer value={report.body} lang={lang}/>
-      <div className={styles.back} lang={lang}><Link className="btn-ghost" href={localePath(lang, backHref)}>{single ? ui.back : ui.backToList}</Link></div>
-    </article>
+
+  const { headings, headingIds, images, readingMinutes } = extractReportMeta(report.body);
+
+  return <main id="main-content" className={`page-main ${styles.main}`}>
+    <EvidenceLightboxProvider images={images} lang={lang}>
+      <div className={`${styles.shell} ${headings.length >= 2 ? styles.withSidebar : ''}`}>
+        <article className={styles.article} lang="es">
+          <p className="section-label" lang={lang}>{ui.label}{projectTitle}</p>
+          {ui.spanishOnly && <p className={styles.notice} lang={lang}>{ui.spanishOnly}</p>}
+          <h1 className={styles.title}>{report.title}</h1>
+          <div className={styles.metaBar} lang={lang}>
+            <span className={styles.metaChip}>{ui.readTime(readingMinutes)}</span>
+            {headings.length > 0 && <span className={styles.metaChip}>{ui.sectionsCount(headings.length)}</span>}
+          </div>
+          <nav className={styles.breadcrumbs} aria-label={ui.breadcrumbs} lang={lang}>
+            <Link href={localePath(lang, '/proyectos')}>{ui.projects}</Link><span>/</span>
+            <Link href={localePath(lang, `/proyectos/${projectSlug}`)}>{projectTitle}</Link>
+            {!single && <><span>/</span><Link href={localePath(lang, `/proyectos/${projectSlug}/informe`)}>{ui.reports}</Link></>}
+            <PrintButton className={styles.print} label={ui.print}/>
+          </nav>
+
+          {headings.length >= 2 && <div className={styles.mobileTocSlot} lang={lang}>
+            <ReportToc headings={headings} title={ui.tocTitle} ariaLabel={ui.tocAria}/>
+          </div>}
+
+          <PortableTextRenderer value={report.body} lang={lang} headingIds={headingIds}/>
+
+          {(prevReport || nextReport) && <nav className={styles.pager} aria-label={ui.reports} lang={lang} data-no-print>
+            {prevReport ? <Link className={styles.pagerLink} href={localePath(lang, `/proyectos/${projectSlug}/informe/${prevReport.slug}`)}>
+              <span className={styles.pagerLabel}>{ui.prevReport}</span>
+              <strong>{prevReport.title}</strong>
+            </Link> : <span/>}
+            {nextReport && <Link className={`${styles.pagerLink} ${styles.pagerNext}`} href={localePath(lang, `/proyectos/${projectSlug}/informe/${nextReport.slug}`)}>
+              <span className={styles.pagerLabel}>{ui.nextReport}</span>
+              <strong>{nextReport.title}</strong>
+            </Link>}
+          </nav>}
+
+          <div className={styles.back} lang={lang}><Link className="btn-ghost" href={localePath(lang, backHref)}>{single ? ui.back : ui.backToList}</Link></div>
+        </article>
+
+        {headings.length >= 2 && <div className={styles.desktopTocSlot} lang={lang}>
+          <ReportToc headings={headings} title={ui.tocTitle} ariaLabel={ui.tocAria}/>
+        </div>}
+      </div>
+    </EvidenceLightboxProvider>
   </main>;
 }

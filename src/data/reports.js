@@ -3,7 +3,6 @@ import ssh from './reports/incidente-ssh-soc-2026-001.json' with { type: 'json' 
 import powershell from './reports/incidente-powershell-soc-2026-002.json' with { type: 'json' };
 import fim from './reports/incidente-fim-soc-2026-003.json' with { type: 'json' };
 import stageplot from './reports/caso-stageplot-studio.json' with { type: 'json' };
-import { stegaClean } from 'next-sanity';
 import { projects } from './portfolio.js';
 
 // Proyectos con documentación técnica (solo en español).
@@ -28,8 +27,8 @@ export const projectsWithReports = withReports(projects);
 
 // Enlace a la documentación de un proyecto: directo al informe si solo hay uno; si hay varios, al índice.
 export function caseStudyPath(project) {
-  const slug = stegaClean(project?.slug || '');
+  const slug = project?.slug || '';
   const items = project?.reports || [];
   if (!slug || !items.length) return null;
-  return items.length === 1 ? `/proyectos/${slug}/informe/${stegaClean(items[0].slug || '')}` : `/proyectos/${slug}/informe`;
+  return items.length === 1 ? `/proyectos/${slug}/informe/${items[0].slug || ''}` : `/proyectos/${slug}/informe`;
 }

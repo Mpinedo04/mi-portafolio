@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { stegaClean } from 'next-sanity';
 import { usePathname } from 'next/navigation';
 import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -51,10 +50,13 @@ function Neofetch({ data }) {
   </div>;
 }
 
-function LineParts({ parts, onRun }) {
+function LineParts({ parts, onRun, onPrefill }) {
   return parts.map((part, index) => {
     if (typeof part === 'string') return <span key={index}>{part}</span>;
     if (part.block === 'neofetch') return <Neofetch key={index} data={part.data}/>;
+    if (part.prefill) {
+      return <button type="button" className={styles.runLink} key={index} onClick={(event) => { event.stopPropagation(); onPrefill(part.prefill); }}>{part.text}</button>;
+    }
     if (part.run) {
       return <button type="button" className={styles.runLink} key={index} onClick={(event) => { event.stopPropagation(); onRun(part.run); }}>{part.text}</button>;
     }
@@ -76,6 +78,8 @@ export default function Hero({ content, projects = [], contact = null, cvUrl = '
   const engineRef = useRef(null);
   const abortRef = useRef(null);
   const typingRef = useRef(false);
+  const typingCancelRef = useRef(null);
+  const mountedRef = useRef(true);
 
   const [windowState, setWindowState] = useState('open');
   const [maximized, setMaximized] = useState(false);
@@ -90,11 +94,12 @@ export default function Hero({ content, projects = [], contact = null, cvUrl = '
   const [history, setHistory] = useState([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
   const [tagline, setTagline] = useState(null);
+  const [prevLang, setPrevLang] = useState(lang);
 
-  const prefix = stegaClean(content?.prefix || '');
-  const firstName = stegaClean(content?.firstName || '');
-  const lastName = stegaClean(content?.lastName || '');
-  const originalTagline = stegaClean(content?.tagline || '');
+  const prefix = content?.prefix || '';
+  const firstName = content?.firstName || '';
+  const lastName = content?.lastName || '';
+  const originalTagline = content?.tagline || '';
   const shownTagline = tagline ?? originalTagline;
 
   const introLines = useMemo(() => (content?.terminalLines || [])
@@ -102,19 +107,30 @@ export default function Hero({ content, projects = [], contact = null, cvUrl = '
     .map((item, index) => ({
       id: `intro-${index}`,
       tone: item.type === 'cmd' ? 'cmd' : (item.type || 'out'),
-      text: stegaClean(item.text || ''),
+      text: item.text || '',
       delayMs: Number(item.delayMs),
     })), [content?.terminalLines]);
 
+  if (prevLang !== lang) {
+    setPrevLang(lang);
+    setTagline(null);
+    if (introDone) {
+      setLines((current) => [
+        ...introLines.map((item) => ({ id: item.id, tone: item.tone, text: item.text, parts: [item.text] })),
+        ...current.filter((item) => !item.id.startsWith('intro-')),
+      ]);
+    }
+  }
+
   const commandData = useMemo(() => {
     const links = contact?.links || [];
-    const mail = links.find((item) => stegaClean(item.iconKey || '') === 'mail');
-    const github = links.find((item) => stegaClean(item.iconKey || '') === 'github');
+    const mail = links.find((item) => item.iconKey === 'mail');
+    const github = links.find((item) => item.iconKey === 'github');
     return {
-      projects: projects.map((project) => ({ title: stegaClean(project.title || ''), slug: stegaClean(project.slug || '') })).filter((project) => project.slug),
-      cvUrl: stegaClean(cvUrl),
-      email: mail ? { label: stegaClean(mail.label || ''), url: stegaClean(mail.url || '') } : { label: 'contacto', url: '/contacto' },
-      github: github ? { label: stegaClean(github.url || '').replace(/^https?:\/\//, ''), url: stegaClean(github.url || '') } : null,
+      projects: projects.map((project) => ({ title: project.title || '', slug: project.slug || '' })).filter((project) => project.slug),
+      cvUrl,
+      email: mail ? { label: mail.label || '', url: mail.url || '' } : { label: 'contacto', url: '/contacto' },
+      github: github ? { label: (github.url || '').replace(/^https?:\/\//, ''), url: github.url || '' } : null,
       skillLines: introLines.filter((item) => item.tone === 'ok' || item.tone === 'warn').map((item) => ({ tone: item.tone, text: item.text })),
     };
   }, [contact, cvUrl, introLines, projects]);
@@ -129,17 +145,27 @@ export default function Hero({ content, projects = [], contact = null, cvUrl = '
   /* ---------- montaje ---------- */
 
   useEffect(() => {
+    mountedRef.current = true;
     const engine = getEngine();
     engine.attach(heroRef.current);
     engine.onDragEnd = () => setDragging(false);
-    return () => engine.detach();
+    return () => {
+      mountedRef.current = false;
+      engine.detach();
+    };
   }, [getEngine]);
 
   useEffect(() => { getEngine()?.setMaximized(maximized); }, [getEngine, maximized]);
 
   useEffect(() => {
     if (!maximized) return undefined;
-    const restoreOnEscape = (event) => { if (event.key === 'Escape') setMaximized(false); };
+    const restoreOnEscape = (event) => {
+      if (event.defaultPrevented) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setMaximized(false);
+      }
+    };
     window.addEventListener('keydown', restoreOnEscape);
     return () => window.removeEventListener('keydown', restoreOnEscape);
   }, [maximized]);
@@ -258,8 +284,19 @@ export default function Hero({ content, projects = [], contact = null, cvUrl = '
     window.setTimeout(() => engine?.refresh(), 30);
   }, [getEngine]);
 
+  const cancelRunning = useCallback(() => {
+    typingCancelRef.current?.();
+    typingCancelRef.current = null;
+    typingRef.current = false;
+    if (abortRef.current) {
+      abortRef.current.aborted = true;
+      abortRef.current.cancels.forEach((cancel) => cancel());
+      abortRef.current = null;
+    }
+  }, []);
+
   const closeTerminal = useCallback(() => {
-    abortRef.current?.cancels.forEach((cancel) => cancel());
+    cancelRunning();
     getEngine()?.resetTerminal();
     setDragging(false);
     setMaximized(false);
@@ -269,22 +306,35 @@ export default function Hero({ content, projects = [], contact = null, cvUrl = '
     setBusy(false);
     setInput('');
     setWindowState('closed');
-  }, [getEngine]);
+  }, [cancelRunning, getEngine]);
 
-  const runCommand = useCallback(async (raw, { animate = false } = {}) => {
+  const runCommand = useCallback(async (raw, { animate = false, force = false } = {}) => {
     const command = raw.trim();
     if (!command || typingRef.current) return;
-    if (!introDone) finishIntro();
+    if (!introDone && !force) finishIntro();
     if (busy) return;
 
     if (animate && !getEngine()?.reducedMotion) {
       typingRef.current = true;
+      let cancelled = false;
+      let timer = 0;
+      const sleepStep = (ms) => new Promise((resolve) => {
+        timer = window.setTimeout(resolve, ms);
+      });
+      typingCancelRef.current = () => {
+        cancelled = true;
+        window.clearTimeout(timer);
+      };
       for (let i = 1; i <= command.length; i += 1) {
+        if (cancelled || !mountedRef.current) { typingRef.current = false; return; }
         setInput(command.slice(0, i));
-        await new Promise((resolve) => { window.setTimeout(resolve, 22 + Math.random() * 26); });
+        await sleepStep(22 + Math.random() * 26);
       }
-      await new Promise((resolve) => { window.setTimeout(resolve, 120); });
+      if (cancelled || !mountedRef.current) { typingRef.current = false; return; }
+      await sleepStep(120);
+      typingCancelRef.current = null;
       typingRef.current = false;
+      if (cancelled || !mountedRef.current) return;
     }
 
     setInput('');
@@ -318,8 +368,10 @@ export default function Hero({ content, projects = [], contact = null, cvUrl = '
       if (!(error instanceof Aborted)) print(line('err', `error: ${error.message}`));
     } finally {
       if (abortRef.current === token) abortRef.current = null;
-      setBusy(false);
-      window.requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
+      if (mountedRef.current) {
+        setBusy(false);
+        window.requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
+      }
     }
   }, [busy, closeTerminal, commandData, finishIntro, getEngine, history, introDone, lang, pathname, print, resetAll, terminalCenter, typeTagline, until, update, wait]);
 
@@ -330,6 +382,18 @@ export default function Hero({ content, projects = [], contact = null, cvUrl = '
     }
     setWindowState('open');
   }, [windowState]);
+
+  const prefillInput = useCallback((value) => {
+    if (!introDone) finishIntro();
+    setInput(value);
+    setHistoryIndex(-1);
+    window.requestAnimationFrame(() => {
+      const el = inputRef.current;
+      if (!el) return;
+      el.focus({ preventScroll: true });
+      el.setSelectionRange(value.length, value.length);
+    });
+  }, [finishIntro, introDone]);
 
   // La búsqueda (Ctrl+K → «Abrir la terminal») pide la terminal: se abre, se sube arriba y se enfoca.
   const onTerminalRequest = useEffectEvent(() => {
@@ -342,22 +406,35 @@ export default function Hero({ content, projects = [], contact = null, cvUrl = '
   useEffect(() => {
     const onRequest = () => onTerminalRequest();
     window.addEventListener('portfolio:terminal', onRequest);
+    let openFrame = 0;
+    try {
+      if (window.sessionStorage.getItem('portfolio:open-terminal') === '1') {
+        window.sessionStorage.removeItem('portfolio:open-terminal');
+        openFrame = window.requestAnimationFrame(() => onTerminalRequest());
+      }
+    } catch { /* ignore storage errors */ }
     return () => {
+      window.cancelAnimationFrame(openFrame);
       window.removeEventListener('portfolio:terminal', onRequest);
       // Al salir de la portada se corta el comando en marcha (minijuego, lluvia…) para no dejar capas sueltas.
-      abortRef.current?.cancels.forEach((cancel) => cancel());
+      cancelRunning();
     };
-  }, []);
+  }, [cancelRunning]);
+
+  useEffect(() => {
+    getEngine()?.refresh();
+  }, [getEngine, lang]);
 
   const runFromText = (group) => {
     const command = TEXT_ACTIONS[group];
     if (!command) return;
     if (window.getSelection?.()?.toString() || getEngine()?.consumeClick()) return;
-    if (windowState !== 'open') {
+    const wasClosed = windowState !== 'open';
+    if (wasClosed || !introDone) {
       setWindowState('open');
       finishIntro();
     }
-    window.setTimeout(() => runCommand(command, { animate: true }), windowState === 'open' ? 0 : 120);
+    window.setTimeout(() => runCommand(command, { animate: true, force: true }), wasClosed ? 120 : 0);
   };
 
   const minimizeTerminal = () => {
@@ -442,8 +519,9 @@ export default function Hero({ content, projects = [], contact = null, cvUrl = '
   const terminalNode = windowState === 'open' ? <div
     ref={terminalRef}
     className={terminalClassName}
-    style={floating && placeholderSize ? { width: `${placeholderSize.width}px` } : undefined}
+    style={floating && placeholderSize ? { width: `min(${placeholderSize.width}px, calc(100vw - 24px))` } : undefined}
     data-terminal-window
+    data-no-print
     role="region"
     aria-label={ui.terminal}
   >
@@ -476,11 +554,11 @@ export default function Hero({ content, projects = [], contact = null, cvUrl = '
         inputRef.current?.focus({ preventScroll: true });
       }}
     >
-      <div role="log" aria-live="polite" aria-relevant="additions">
+      <div role="log" aria-live={introDone ? 'polite' : 'off'} aria-relevant="additions">
         {lines.map((item) => <div className={`${styles.line} ${styles[item.tone] || ''}`} key={item.id} style={item.indent ? { paddingLeft: `${item.indent}ch`, textIndent: `-${item.indent}ch` } : undefined}>
           {item.tone === 'cmd'
             ? <><Prompt user={ui.user}/><span className={styles.cmdText}>{item.text}</span>{item.typing && <span className={styles.blockCursor} aria-hidden="true"/>}</>
-            : <LineParts parts={item.parts || []} onRun={(command) => runCommand(command)}/>}
+            : <LineParts parts={item.parts || []} onRun={(command) => runCommand(command)} onPrefill={prefillInput}/>}
         </div>)}
       </div>
       {introDone && <form
@@ -548,7 +626,7 @@ export default function Hero({ content, projects = [], contact = null, cvUrl = '
   return <>
     <section id="hero" className={styles.hero} ref={heroRef}>
       <div className={styles.copy}>
-        <p {...textProps('prefix')} className={`hero-prefix ${styles.interactiveText}`}>
+        <p {...textProps('prefix')} className={`${styles.prefix} ${styles.interactiveText}`}>
           <span className="sr-only">{content?.prefix}</span>
           <span aria-hidden="true"><Glyphs text={prefix}/></span>
         </p>
@@ -556,13 +634,13 @@ export default function Hero({ content, projects = [], contact = null, cvUrl = '
           <span className="sr-only">{content?.firstName} {content?.lastName}</span>
           <span aria-hidden="true"><Glyphs text={firstName}/><br/><strong><Glyphs text={lastName}/></strong></span>
         </h1>
-        <p {...textProps('tagline')} className={`hero-tagline ${styles.tagline} ${styles.interactiveText}`}>
+        <p {...textProps('tagline')} className={`${styles.tagline} ${styles.interactiveText}`}>
           <span className="sr-only">{tagline ?? content?.tagline}</span>
           <span aria-hidden="true"><Glyphs text={shownTagline}/>{tagline !== null && <span className={styles.taglineCaret}/>}</span>
         </p>
-        <div className="hero-cta" data-group="cta">
-          <Link className="btn-primary" data-field-block href={localePath(lang, stegaClean(content?.primaryCta?.href || '/proyectos'))}>{content?.primaryCta?.label}</Link>
-          <Link className="btn-ghost" data-field-block href={localePath(lang, stegaClean(content?.secondaryCta?.href || '/contacto'))}>{content?.secondaryCta?.label}</Link>
+        <div className={styles.cta} data-group="cta">
+          <Link className="btn-primary" data-field-block href={localePath(lang, content?.primaryCta?.href || '/proyectos')}>{content?.primaryCta?.label}</Link>
+          <Link className="btn-ghost" data-field-block href={localePath(lang, content?.secondaryCta?.href || '/contacto')}>{content?.secondaryCta?.label}</Link>
         </div>
       </div>
 

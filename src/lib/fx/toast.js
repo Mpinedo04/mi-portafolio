@@ -5,6 +5,7 @@ export function toast(text, ms = 3300) {
   const node = document.createElement('div');
   node.className = 'fx-toast';
   node.setAttribute('role', 'status');
+  node.setAttribute('data-no-print', '');
   node.textContent = text;
   document.body.appendChild(node);
   window.setTimeout(() => node.remove(), ms);

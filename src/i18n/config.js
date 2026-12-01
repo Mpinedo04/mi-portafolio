@@ -17,7 +17,8 @@ export function localePath(lang, path = '/') {
 
 // Separa el idioma de la ruta: '/en/proyectos' → { lang: 'en', path: '/proyectos' }.
 export function splitLocale(pathname = '/') {
-  const [, first, ...rest] = pathname.split('/');
-  if (isLocale(first)) return { lang: first, path: `/${rest.join('/')}`.replace(/(.)\/$/, '$1') };
-  return { lang: defaultLocale, path: pathname || '/' };
+  const clean = pathname || '/';
+  const [, first, ...rest] = clean.split('/');
+  if (isLocale(first)) return { lang: first, path: `/${rest.join('/')}`.replace(/(.)\/+$/, '$1') || '/' };
+  return { lang: defaultLocale, path: clean.replace(/(.)\/+$/, '$1') || '/' };
 }

@@ -1,0 +1,11 @@
+.section {
+  border-top: 1px solid var(--border);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  list-style: none;
+  max-width: 800px;
+}

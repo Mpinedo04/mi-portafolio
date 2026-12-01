@@ -1,0 +1,226 @@
+.overlay {
+  align-items: center;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 1.5rem;
+  position: fixed;
+  z-index: 1180;
+}
+
+.backdrop {
+  backdrop-filter: blur(10px);
+  background: rgba(5, 8, 14, 0.88);
+  border: 0;
+  cursor: default;
+  inset: 0;
+  padding: 0;
+  position: absolute;
+}
+
+.frame {
+  background: rgba(13, 18, 28, 0.96);
+  border: 1px solid rgba(201, 168, 106, 0.34);
+  border-radius: 14px;
+  box-shadow: 0 32px 120px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  max-height: 92vh;
+  max-width: min(1240px, 95vw);
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+.topBar {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+}
+
+.counter {
+  color: var(--accent-strong);
+  font: 600 11px var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.controls {
+  align-items: center;
+  display: flex;
+  gap: 0.55rem;
+}
+
+.controlBtn {
+  background: rgba(201, 168, 106, 0.06);
+  border: 1px solid rgba(201, 168, 106, 0.25);
+  border-radius: 999px;
+  color: var(--light);
+  cursor: pointer;
+  font: 500 10.5px var(--mono);
+  letter-spacing: 0.06em;
+  padding: 0.28rem 0.7rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.controlBtn:hover {
+  background: rgba(201, 168, 106, 0.16);
+  border-color: var(--accent-strong);
+  color: var(--white);
+}
+
+.closeBtn {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--white);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 18px;
+  height: 30px;
+  justify-content: center;
+  line-height: 1;
+  transition: background 0.18s ease, border-color 0.18s ease;
+  width: 30px;
+}
+
+.closeBtn:hover {
+  background: rgba(255, 98, 91, 0.22);
+  border-color: rgba(255, 98, 91, 0.65);
+}
+
+.stage {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 260px;
+  overflow: auto;
+  padding: 1rem 3.4rem;
+  position: relative;
+}
+
+.stageZoomed {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 1rem;
+}
+
+.imageTrigger {
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+  display: block;
+  padding: 0;
+}
+
+.stageZoomed .imageTrigger {
+  cursor: zoom-out;
+}
+
+.imgFit {
+  border-radius: 6px;
+  display: block;
+  max-height: 72vh;
+  max-width: 100%;
+  object-fit: contain;
+  width: auto;
+}
+
+.imgZoomed {
+  border-radius: 6px;
+  display: block;
+  max-width: none;
+  width: 160%;
+}
+
+.navBtn {
+  align-items: center;
+  background: rgba(10, 14, 22, 0.85);
+  border: 1px solid rgba(201, 168, 106, 0.35);
+  border-radius: 999px;
+  color: var(--accent-strong);
+  cursor: pointer;
+  display: flex;
+  font-size: 24px;
+  height: 40px;
+  justify-content: center;
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  width: 40px;
+  z-index: 2;
+}
+
+.navBtn:hover {
+  background: rgba(201, 168, 106, 0.18);
+  border-color: var(--accent-strong);
+  color: var(--white);
+}
+
+.prevBtn { left: 1.5rem; }
+.nextBtn { right: 1.5rem; }
+
+.caption {
+  border-top: 1px solid var(--border);
+  color: var(--slate);
+  font: 0.82rem/1.6 var(--mono);
+  padding: 0.75rem 1.1rem;
+  text-align: center;
+}
+
+.thumbBtn {
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+  display: block;
+  padding: 0;
+  position: relative;
+  text-align: left;
+  width: 100%;
+}
+
+.thumbBtn img {
+  display: block;
+  height: auto;
+  transition: opacity 0.2s ease, transform 0.35s ease;
+  width: 100%;
+}
+
+.zoomBadge {
+  backdrop-filter: blur(8px);
+  background: rgba(10, 14, 22, 0.86);
+  border: 1px solid rgba(201, 168, 106, 0.42);
+  border-radius: 999px;
+  bottom: 0.9rem;
+  color: var(--accent-strong);
+  font: 500 10.5px var(--mono);
+  letter-spacing: 0.06em;
+  opacity: 0;
+  padding: 0.32rem 0.72rem;
+  position: absolute;
+  right: 0.9rem;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.thumbBtn:hover .zoomBadge,
+.thumbBtn:focus-visible .zoomBadge {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .overlay { padding: 0.75rem; }
+  .stage { padding: 0.75rem; }
+  .prevBtn { left: 0.6rem; }
+  .nextBtn { right: 0.6rem; }
+}

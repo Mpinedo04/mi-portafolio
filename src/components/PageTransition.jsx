@@ -1,8 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { splitLocale } from '@/i18n/config';
+import { defaultLocale, localePath, splitLocale } from '@/i18n/config';
 import { t } from '@/i18n/ui';
 import styles from './PageTransition.module.css';
 
@@ -16,8 +16,15 @@ const describe = (pathname) => {
   return labels['/'];
 };
 
+// Normaliza /es/… a la ruta pública sin prefijo para evitar falsas transiciones al mismo destino.
+const canonicalPathname = (pathname) => {
+  const { lang, path } = splitLocale(pathname || '/');
+  return lang === defaultLocale ? localePath(defaultLocale, path) : localePath(lang, path);
+};
+
 // Lo que tarda la cortina en cubrir la pantalla antes de cambiar de página.
 const LEAVE_MS = 220;
+const SAFETY_RESET_MS = 1600;
 
 export const TRANSITION_EVENT = 'portfolio:navigate';
 
@@ -27,19 +34,64 @@ export default function PageTransition({ children }) {
   const [destination, setDestination] = useState(null);
   const [panel, setPanel] = useState(null);
   const [currentPath, setCurrentPath] = useState(pathname);
-  if (currentPath !== pathname) { setCurrentPath(pathname); setDestination(null); }
+  const pushTimerRef = useRef(0);
+  const safetyTimerRef = useRef(0);
 
-  useEffect(() => { document.body.classList.remove('page-is-leaving'); }, [pathname]);
+  if (currentPath !== pathname) {
+    setCurrentPath(pathname);
+    setDestination(null);
+  }
+
+  useEffect(() => {
+    window.clearTimeout(safetyTimerRef.current);
+    document.body.classList.remove('page-is-leaving');
+  }, [pathname]);
+
+  useEffect(() => () => {
+    window.clearTimeout(pushTimerRef.current);
+    window.clearTimeout(safetyTimerRef.current);
+    document.body.classList.remove('page-is-leaving');
+  }, []);
 
   const go = useCallback((url) => {
-    const target = new URL(url, window.location.href);
-    if (target.origin !== window.location.origin) { window.location.assign(target.href); return; }
-    if (target.pathname === window.location.pathname) return;
+    if (!url) return;
+    let target;
+    try {
+      target = new URL(url, window.location.href);
+    } catch {
+      return;
+    }
+    if (target.origin !== window.location.origin) {
+      window.location.assign(target.href);
+      return;
+    }
+    const targetCanonical = canonicalPathname(target.pathname);
+    const currentCanonical = canonicalPathname(window.location.pathname);
+    if (targetCanonical === currentCanonical && target.search === window.location.search && target.hash === window.location.hash) {
+      return;
+    }
+    if (targetCanonical === currentCanonical) {
+      router.push(`${targetCanonical}${target.search}${target.hash}`);
+      return;
+    }
+
+    window.clearTimeout(pushTimerRef.current);
+    window.clearTimeout(safetyTimerRef.current);
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setDestination(target.pathname);
-    setPanel((current) => ({ path: target.pathname, id: (current?.id || 0) + 1 }));
+    setDestination(targetCanonical);
+    setPanel((current) => ({ path: targetCanonical, id: (current?.id || 0) + 1 }));
     document.body.classList.add('page-is-leaving');
-    window.setTimeout(() => router.push(`${target.pathname}${target.search}${target.hash}`), reduced ? 0 : LEAVE_MS);
+
+    pushTimerRef.current = window.setTimeout(() => {
+      router.push(`${targetCanonical}${target.search}${target.hash}`);
+    }, reduced ? 0 : LEAVE_MS);
+
+    // Respaldo de seguridad: la cortina nunca puede quedarse bloqueada si una ruta redirige al mismo sitio.
+    safetyTimerRef.current = window.setTimeout(() => {
+      setDestination(null);
+      document.body.classList.remove('page-is-leaving');
+    }, SAFETY_RESET_MS);
   }, [router]);
 
   useEffect(() => {
@@ -49,8 +101,14 @@ export default function PageTransition({ children }) {
       if (link.target === '_blank' || link.hasAttribute('download') || link.hasAttribute('data-no-transition')) return;
       const href = link.getAttribute('href');
       if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
-      const target = new URL(link.href, window.location.href);
-      if (target.origin !== window.location.origin || target.pathname === window.location.pathname) return;
+      let target;
+      try {
+        target = new URL(link.href, window.location.href);
+      } catch {
+        return;
+      }
+      if (target.origin !== window.location.origin) return;
+      if (canonicalPathname(target.pathname) === canonicalPathname(window.location.pathname)) return;
       event.preventDefault();
       go(link.href);
     };
@@ -65,10 +123,10 @@ export default function PageTransition({ children }) {
   }, [go]);
 
   return <div className={styles.root}>
-    <div className={`page-transition ${destination ? 'is-active' : ''}`} aria-hidden="true">
-      {panel && <div className="transition-panel" key={panel.id}>
-        <p className="transition-label">{describe(panel.path)}</p>
-        <span className="transition-line"/>
+    <div className={`${styles.curtain} ${destination ? styles.active : ''}`} aria-hidden="true" data-no-print>
+      {panel && <div className={styles.panel} key={panel.id}>
+        <p className={styles.label}>{describe(panel.path)}</p>
+        <span className={styles.line}/>
       </div>}
     </div>
     {children}

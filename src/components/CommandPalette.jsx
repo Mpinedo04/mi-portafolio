@@ -14,7 +14,7 @@ import styles from './CommandPalette.module.css';
 
 export const PALETTE_EVENT = 'portfolio:palette';
 
-const normalize = (value = '') => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const normalize = (value = '') => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 // Puntuación sencilla: empieza por > contiene > letras en orden.
 function score(item, query) {
@@ -60,13 +60,17 @@ export default function CommandPalette({ lang = 'es', projects = [], cvUrl, emai
 
   // Atajos globales: Ctrl+K / ⌘K abre y cierra; / abre si no estás escribiendo en un campo.
   const onShortcut = useEffectEvent((event) => {
-    const typing = event.target.closest?.('input, textarea, select, [contenteditable="true"]');
+    const typing = event.target?.closest?.('input, textarea, select, [contenteditable="true"]');
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       if (open) hide(); else show();
-    } else if (event.key === '/' && !typing && !open) {
+    } else if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !typing && !open) {
       event.preventDefault();
       show();
+    } else if (event.key === 'Escape' && open) {
+      event.preventDefault();
+      event.stopPropagation();
+      hide();
     }
   });
   const onOpenRequest = useEffectEvent(() => { if (!open) show(); });
@@ -74,22 +78,28 @@ export default function CommandPalette({ lang = 'es', projects = [], cvUrl, emai
   useEffect(() => {
     const onKey = (event) => onShortcut(event);
     const onRequest = () => onOpenRequest();
-    window.addEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey, true);
     window.addEventListener(PALETTE_EVENT, onRequest);
     return () => {
-      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keydown', onKey, true);
       window.removeEventListener(PALETTE_EVENT, onRequest);
     };
   }, []);
 
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    if (!open) return undefined;
+    inputRef.current?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
   }, [open]);
 
   // Sin memo: solo se calcula con la paleta abierta y así lee el estado actual de las luces.
   const buildItems = () => {
     const { path } = splitLocale(pathname);
-    const page = (href, label, keywords) => ({ group: labels.pages, label, hint: href, keywords, run: () => navigate(localePath(lang, href)) });
+    const page = (href, label, keywords) => ({ id: `page-${href}`, group: labels.pages, label, hint: href, keywords, run: () => navigate(localePath(lang, href)) });
     return [
       page('/', ui.transition['/'], 'home inicio inici'),
       page('/sobre-mi', ui.transition['/sobre-mi'], 'about perfil experiencia experience'),
@@ -97,15 +107,29 @@ export default function CommandPalette({ lang = 'es', projects = [], cvUrl, emai
       page('/estudios', ui.transition['/estudios'], 'estudios education formacion asix smx'),
       page('/contacto', ui.transition['/contacto'], 'contact contacto email correo'),
       ...projects.flatMap((project) => [
-        { group: labels.projects, label: project.title, hint: labels.project, keywords: project.slug, run: () => navigate(localePath(lang, `/proyectos/${project.slug}`)) },
-        ...(project.casePath ? [{ group: labels.projects, label: `${labels.caseStudy} · ${project.title}`, hint: labels.caseStudyHint, keywords: `informe report case ${project.slug}`, run: () => navigate(localePath(lang, project.casePath)) }] : []),
+        { id: `proj-${project.slug}`, group: labels.projects, label: project.title, hint: labels.project, keywords: `${project.slug} ${(project.tags || []).join(' ')}`, run: () => navigate(localePath(lang, `/proyectos/${project.slug}`)) },
+        ...(project.casePath ? [{ id: `case-${project.slug}`, group: labels.projects, label: `${labels.caseStudy} · ${project.title}`, hint: labels.caseStudyHint, keywords: `informe report case ${project.slug}`, run: () => navigate(localePath(lang, project.casePath)) }] : []),
       ]),
-      { group: labels.actions, label: labels.cv, hint: 'PDF ↗', keywords: 'cv curriculum resume pdf descargar download', run: () => window.open(cvUrl, '_blank', 'noopener,noreferrer') },
-      ...(email ? [{ group: labels.actions, label: labels.email, hint: email.replace(/^mailto:/, '').split('?')[0], keywords: 'email correo mail gmail escribir', run: () => { window.location.href = email; } }] : []),
-      { group: labels.actions, label: labels.terminal, hint: '›_', keywords: 'terminal consola bash comandos commands', run: () => { if (path === '/') window.dispatchEvent(new CustomEvent('portfolio:terminal')); else navigate(localePath(lang, '/')); } },
-      { group: labels.actions, label: lightsAreOff() ? labels.lightsOn : labels.lightsOff, hint: '◐', keywords: 'lights luces llums linterna torch dark', run: () => { if (!lightsOn()) lightsOff({ hint: labels.lightsHint }); } },
-      { group: labels.actions, label: labels.top, hint: '↑', keywords: 'top arriba amunt inicio', run: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
-      ...locales.filter((code) => code !== lang).map((code) => ({ group: labels.language, label: languageNames[code], hint: code.toUpperCase(), keywords: `idioma language ${code}`, run: () => navigate(localePath(code, path)) })),
+      { id: 'act-cv', group: labels.actions, label: labels.cv, hint: 'PDF ↗', keywords: 'cv curriculum resume pdf descargar download', run: () => window.open(cvUrl, '_blank', 'noopener,noreferrer') },
+      ...(email ? [{ id: 'act-email', group: labels.actions, label: labels.email, hint: email.replace(/^mailto:/, '').split('?')[0], keywords: 'email correo mail gmail escribir', run: () => { window.location.href = email; } }] : []),
+      {
+        id: 'act-terminal',
+        group: labels.actions,
+        label: labels.terminal,
+        hint: '›_',
+        keywords: 'terminal consola bash comandos commands',
+        run: () => {
+          if (path === '/') {
+            window.dispatchEvent(new CustomEvent('portfolio:terminal'));
+          } else {
+            try { window.sessionStorage.setItem('portfolio:open-terminal', '1'); } catch { /* ignore */ }
+            navigate(localePath(lang, '/'));
+          }
+        },
+      },
+      { id: 'act-lights', group: labels.actions, label: lightsAreOff() ? labels.lightsOn : labels.lightsOff, hint: '◐', keywords: 'lights luces llums linterna torch dark', run: () => { if (!lightsOn()) lightsOff({ hint: labels.lightsHint }); } },
+      { id: 'act-top', group: labels.actions, label: labels.top, hint: '↑', keywords: 'top arriba amunt inicio', run: () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) },
+      ...locales.filter((code) => code !== lang).map((code) => ({ id: `lang-${code}`, group: labels.language, label: languageNames[code], hint: code.toUpperCase(), keywords: `idioma language ${code}`, run: () => navigate(localePath(code, path)) })),
     ];
   };
 
@@ -129,7 +153,7 @@ export default function CommandPalette({ lang = 'es', projects = [], cvUrl, emai
   };
 
   const onKeyDown = (event) => {
-    if (event.key === 'Escape') { event.preventDefault(); hide(); return; }
+    if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); hide(); return; }
     if (event.key === 'ArrowDown') { event.preventDefault(); setActive((current + 1) % Math.max(1, results.length)); return; }
     if (event.key === 'ArrowUp') { event.preventDefault(); setActive((current - 1 + results.length) % Math.max(1, results.length)); return; }
     if (event.key === 'Enter') { event.preventDefault(); choose(results[current]); }
@@ -138,7 +162,7 @@ export default function CommandPalette({ lang = 'es', projects = [], cvUrl, emai
 
   if (!open) return null;
 
-  return <div className={styles.root}>
+  return <div className={styles.root} data-no-print>
     <button type="button" className={styles.backdrop} aria-label={labels.close} onClick={hide} tabIndex={-1}/>
     <div className={styles.dialog} role="dialog" aria-modal="true" aria-label={labels.title}>
       <div className={styles.inputRow}>
@@ -164,7 +188,7 @@ export default function CommandPalette({ lang = 'es', projects = [], cvUrl, emai
         {results.length === 0 && <li className={styles.empty}>{labels.empty}</li>}
         {results.map((item, index) => {
           const heading = index === 0 || results[index - 1].group !== item.group ? item.group : null;
-          return <li key={`${item.group}-${item.label}`} role="presentation">
+          return <li key={item.id || `${item.group}-${index}`} role="presentation">
             {heading && <p className={styles.group} aria-hidden="true">{heading}</p>}
             <div
               id={`${listId}-${index}`}

@@ -128,6 +128,20 @@ const projectContent = [
     seo: { metaTitle: 'CyberProject MiniSOC SIEM · Miguel Pinedo', metaDescription: 'SIEM defensivo hecho en Python y SQLite sin dependencias externas: API HTTP de ingesta, 7 reglas de detección MITRE ATT&CK y consola web para analistas SOC.' },
   },
   {
+    _id: 'project-cosmic-styles', orderRank: 14, title: 'COSMIC Desktop Styles v2', slug: 'temas-linux-cosmic',
+    subtitle: 'Personalización Linux · Rust, GLSL y Bash', category: 'sistemas', customLabel: '',
+    mainImage: '/assets/cosmic-styles-preview.svg',
+    mainImageAlt: 'Estilos para el escritorio COSMIC v2: selector de cinco temas (Cyberpunk, Hacker, macOS, Windows y Minimalista), shaders GLSL y consola CLI',
+    description: 'Colección de cinco estilos completos para el escritorio Linux COSMIC (Cyberpunk, Hacker, macOS, Windows y Minimalista). Cada tema combina paleta del sistema, fondos animados acelerados por GPU con shaders GLSL que se pausan automáticamente cuando una ventana cubre el escritorio, transiciones visuales, terminal con intro animada y utilidades de instalación, control y desinstalación en Bash y Python sin requerir root.',
+    tags: ['Rust', 'Linux', 'Bash', 'GLSL', 'Python'],
+    stats: [{ value: '5', label: 'estilos completos' }, { value: 'GPU', label: 'shaders GLSL' }, { value: 'CLI', label: 'gestión Bash' }],
+    year: null, featured: false,
+    externalLinks: [
+      { kind: 'repository', label: 'código', url: 'https://github.com/Mpinedo04/temas-linux-personalizados' },
+    ],
+    seo: { metaTitle: 'COSMIC Desktop Styles v2 · Miguel Pinedo', metaDescription: 'Cinco estilos completos para el escritorio Linux COSMIC escritos en Rust, Python, GLSL y Bash con fondos animados acelerados por GPU y terminales a juego.' },
+  },
+  {
     _id: 'project-stageplot', orderRank: 15, title: 'StagePlot Studio', slug: 'stageplot-studio', subtitle: 'App de pago · código privado', category: 'aplicación', customLabel: '',
     mainImage: '/assets/stageplot/stageplot-editor-3d.jpg', mainImageAlt: 'Editor de StagePlot Studio: escenario en 3D con músicos, cableado y monitores, biblioteca de instrumentos y consola de 24 canales',
     description: 'Editor de stage plots en 3D para técnicos de sonido y bandas: montas el escenario arrastrando instrumentos, monitores y sub-snakes, y Auto-Patch numera los canales en un patchbay de 24 entradas y 8 auxiliares. Genera la input list y una ficha técnica imprimible, comparte el bolo con un enlace de solo lectura y se instala como app en el móvil, también sin cobertura. Detrás hay un backend propio: base de datos PostgreSQL en Supabase con seguridad por filas, acceso con código de un solo uso por email (sin contraseñas), licencias anuales con límite de dispositivos, panel de administración de clientes y pagos, y funciones en Cloudflare que solo entregan el editor a quien tiene una licencia válida.',
@@ -139,14 +153,58 @@ const projectContent = [
     ], seo: { metaTitle: 'StagePlot Studio · Miguel Pinedo', metaDescription: 'App de pago para sonido en directo: editor de stage plots en 3D con patchbay, input list y ficha técnica, y backend con Supabase, licencias y control de dispositivos.' },
   },
   {
+    _id: 'project-repopulse', orderRank: 16, title: 'RepoPulse', slug: 'analizador-repos',
+    subtitle: 'Analizador de salud GitHub · TypeScript y React', category: 'aplicación', customLabel: '',
+    mainImage: '/assets/repopulse-preview.svg',
+    mainImageAlt: 'Panel de RepoPulse: índice de salud 0–100 por 5 pilares, gráfico de flujo de 30 días, Bus Factor y simulador What-If',
+    description: 'Aplicación 100 % cliente que audita la salud técnica real de repositorios y organizaciones públicas de GitHub, separando la popularidad (estrellas) de la carga real de mantenimiento. Calcula una nota 0–100 con 5 pilares matemáticos, separa estrictamente issues abiertos de Pull Requests, detecta colas estancadas (+60d) y concentración de commits (Bus Factor), e incluye comparador multi-repo, simulador What-If, caché local y tests con Vitest.',
+    tags: ['TypeScript', 'React', 'Vite', 'Recharts', 'Vitest'],
+    stats: [{ value: '5', label: 'pilares (0–100)' }, { value: '100%', label: 'cliente + caché' }, { value: 'What-If', label: 'simulador' }],
+    year: null, featured: false,
+    externalLinks: [
+      { kind: 'demo', label: 'demo', url: 'https://analizador-repos.vercel.app/' },
+      { kind: 'repository', label: 'código', url: 'https://github.com/Mpinedo04/analizador-repos' },
+    ],
+    seo: { metaTitle: 'RepoPulse · Analizador de repositorios GitHub · Miguel Pinedo', metaDescription: 'Aplicación React + TypeScript para analizar la salud real de repositorios GitHub: 5 pilares matemáticos, Bus Factor, comparador de organizaciones y simulador What-If.' },
+  },
+  {
+    _id: 'project-fluidlab', orderRank: 17, title: 'FluidLab 3D', slug: 'fluidlab-3d',
+    subtitle: 'Simulador neumático e hidráulico 2D/3D · TypeScript y Tauri', category: 'aplicación', customLabel: '',
+    mainImage: '/assets/fluidlab-3d-preview.svg',
+    mainImageAlt: 'FluidLab 3D: esquema neumático 2D con válvula 5/2 ISO 1219 y vista 3D interna del cilindro en funcionamiento',
+    description: 'Simulador interactivo de circuitos neumáticos, electroneumáticos e hidráulicos con editor libre de símbolos ISO 1219 / IEC 60617 y vista 3D interna animada de cada componente. Permite configurar válvulas de vías (3/2, 4/2, 5/2, 5/3), cilindros con perfiles de fuerza variable, exportar esquemas a PDF/SVG y compilar un instalador de escritorio para Windows con Tauri en GitHub Actions, respaldado por tests unitarios (Vitest) y E2E (Playwright).',
+    tags: ['TypeScript', 'Three.js', 'React', 'Tauri', 'Playwright'],
+    stats: [{ value: '2D+3D', label: 'vista interna' }, { value: 'ISO/IEC', label: 'símbolos' }, { value: 'Tauri', label: 'web + Windows' }],
+    year: null, featured: false,
+    externalLinks: [
+      { kind: 'demo', label: 'demo', url: 'https://appvik.vercel.app/' },
+      { kind: 'repository', label: 'código', url: 'https://github.com/Mpinedo04/appvik' },
+    ],
+    seo: { metaTitle: 'FluidLab 3D · Simulador neumático e hidráulico · Miguel Pinedo', metaDescription: 'Simulador 2D y 3D de circuitos neumáticos, electroneumáticos e hidráulicos con símbolos ISO 1219 / IEC 60617, exportación PDF/SVG, Tauri para Windows y tests Playwright.' },
+  },
+  {
+    _id: 'project-soundforge', orderRank: 18, title: 'SoundForge', slug: 'soundforge-audio',
+    subtitle: 'Separador de pistas con IA e identificador musical · Python', category: 'aplicación', customLabel: '',
+    mainImage: '/assets/soundforge-preview.svg',
+    mainImageAlt: 'Interfaz de SoundForge: mezclador sincronizado de 6 pistas FLAC con formas de onda, espectro en directo e identificador Shazam',
+    description: 'Aplicación web local en Python para procesar audio con inteligencia artificial: separa canciones en 2 pistas FLAC (voz e instrumental con BS-Roformer) o 6 pistas multipista (voz, batería, bajo, guitarra, piano y otros con Demucs v4) con aceleración GPU NVIDIA CUDA 4–5× más rápida. Incluye mezclador sincronizado con formas de onda, espectro en directo, silenciar/solo, descarga en ZIP para DAW, streaming con seeking y reconocimiento musical con Shazam.',
+    tags: ['Python', 'PyTorch', 'FFmpeg', 'JavaScript', 'Audio AI'],
+    stats: [{ value: '6', label: 'pistas FLAC' }, { value: '4–5×', label: 'GPU CUDA' }, { value: 'Shazam', label: 'identificador' }],
+    year: null, featured: false,
+    externalLinks: [
+      { kind: 'repository', label: 'código', url: 'https://github.com/Mpinedo04/app-de-separacion-pistas-y-saber-cancion' },
+    ],
+    seo: { metaTitle: 'SoundForge · Separador de pistas IA e identificador · Miguel Pinedo', metaDescription: 'Aplicación web local en Python con PyTorch CUDA, BS-Roformer, Demucs v4 y Shazam para separar audio en hasta 6 pistas FLAC con mezclador sincronizado.' },
+  },
+  {
     _id: 'project-lavanderia', orderRank: 20, title: 'Lavandería Miguel', slug: 'lavanderia-miguel', subtitle: '', category: 'web', customLabel: '',
     mainImage: '/assets/lavanderia-miguel-preview-rework.jpg', mainImageAlt: 'Nueva portada del proyecto Lavandería Miguel - Rayo Washing',
     description: 'Sitio web para una lavandería de autoservicio, enfocado en presentar servicios, ubicación, contacto y una imagen profesional para un negocio local.',
     tags: ['HTML', 'CSS', 'JavaScript', 'Vercel'], stats: [], year: null, featured: false,
     externalLinks: [
       { kind: 'demo', label: 'demo', url: 'https://lavanderia-miguel.vercel.app/' },
-      { kind: 'repository', label: 'código', url: 'https://github.com/mpinedo04/lavanderia-miguel' },
-    ], seo: { metaTitle: 'Lavandería Miguel · Miguel Pinedo', metaDescription: '' },
+      { kind: 'repository', label: 'código', url: 'https://github.com/Mpinedo04/lavanderia-miguel' },
+    ], seo: { metaTitle: 'Lavandería Miguel · Miguel Pinedo', metaDescription: 'Sitio web profesional para una lavandería de autoservicio: servicios, ubicación y contacto desplegado en Vercel.' },
   },
   {
     _id: 'project-raul', orderRank: 30, title: 'Portafolio Raúl', slug: 'portafolio-raul', subtitle: '', category: 'web', customLabel: '',
@@ -155,8 +213,8 @@ const projectContent = [
     tags: ['HTML', 'CSS', 'JavaScript', 'Portfolio'], stats: [], year: null, featured: false,
     externalLinks: [
       { kind: 'demo', label: 'demo', url: 'https://portafolio-raul-sigma.vercel.app/' },
-      { kind: 'repository', label: 'código', url: 'https://github.com/mpinedo04/portafolio-raul' },
-    ], seo: { metaTitle: 'Portafolio Raúl · Miguel Pinedo', metaDescription: '' },
+      { kind: 'repository', label: 'código', url: 'https://github.com/Mpinedo04/portafolio-raul' },
+    ], seo: { metaTitle: 'Portafolio Raúl · Miguel Pinedo', metaDescription: 'Portafolio audiovisual para el filmmaker Raúl García: perfil, proyectos, equipo técnico y contacto en una web moderna.' },
   },
   {
     _id: 'project-videoballs', orderRank: 40, title: 'VideoBalls Analytics', slug: 'videoballs-analytics', subtitle: '', category: 'aplicación', customLabel: '',
@@ -165,8 +223,8 @@ const projectContent = [
     tags: ['Analytics', 'Web', 'JavaScript', 'Vercel'], stats: [], year: null, featured: false,
     externalLinks: [
       { kind: 'demo', label: 'demo', url: 'https://videoballs-analyticsraulmiguel2.vercel.app/' },
-      { kind: 'repository', label: 'código', url: 'https://github.com/mpinedo04/videoballs-analytics' },
-    ], seo: { metaTitle: 'VideoBalls Analytics · Miguel Pinedo', metaDescription: '' },
+      { kind: 'repository', label: 'código', url: 'https://github.com/Mpinedo04/videoballs-analytics' },
+    ], seo: { metaTitle: 'VideoBalls Analytics · Miguel Pinedo', metaDescription: 'Aplicación web de analítica para visualizar estadísticas y datos de VideoBalls en una interfaz clara desplegada en Vercel.' },
   },
 ];
 

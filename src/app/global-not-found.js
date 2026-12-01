@@ -1,18 +1,29 @@
 import Link from 'next/link';
 import { Analytics } from '@vercel/analytics/next';
-import { siteSettings } from '@/data/portfolio';
+import { contactContent, siteSettings } from '@/data/portfolio';
+import { caseStudyPath, projectsWithReports } from '@/data/reports';
 import { t } from '@/i18n/ui';
+import { fontVariables } from '@/lib/fonts';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageTransition from '@/components/PageTransition';
 import RouteTrace from '@/components/RouteTrace';
 import ParticleBackground from '@/components/ParticleBackground';
 import ScrollProgress from '@/components/ScrollProgress';
+import CommandPalette from '@/components/CommandPalette';
 import styles from './(website)/[lang]/not-found.module.css';
 import './(website)/globals.css';
+import './(website)/effects.css';
 import globalStyles from './global-not-found.module.css';
 
 const ui = t('es').notFound;
+const paletteProjects = projectsWithReports.map((project) => ({
+  title: project.title,
+  slug: project.slug,
+  tags: project.tags || [],
+  casePath: caseStudyPath(project),
+}));
+const email = contactContent.links?.find((item) => item.iconKey === 'mail')?.url || null;
 
 // Rutas que no existen en ningún idioma: se muestran en español, que es el idioma por defecto.
 export const metadata = {
@@ -22,18 +33,13 @@ export const metadata = {
 };
 
 export default function GlobalNotFound() {
-  return <html lang="es" data-scroll-behavior="smooth">
-    <head>
-      <link rel="preconnect" href="https://fonts.googleapis.com"/>
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/>
-      <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
-    </head>
+  return <html lang="es" className={fontVariables} data-scroll-behavior="smooth">
     <body>
       <div className={globalStyles.root}>
         <ParticleBackground/><ScrollProgress/>
         <PageTransition>
           <Header settings={siteSettings} lang="es"/>
-          <main className={styles.wrap}>
+          <main id="main-content" className={styles.wrap}>
             <section className={styles.section}>
               <p className="section-label">{ui.label}</p>
               <h1 className={styles.code}>4<span>0</span>4</h1>
@@ -42,8 +48,9 @@ export default function GlobalNotFound() {
               <Link className="btn-primary" href="/">{ui.back}</Link>
             </section>
           </main>
-          <Footer settings={siteSettings}/>
+          <Footer settings={siteSettings} lang="es"/>
         </PageTransition>
+        <CommandPalette lang="es" projects={paletteProjects} cvUrl={siteSettings.cvUrl} email={email}/>
         <Analytics/>
       </div>
     </body>

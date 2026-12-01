@@ -36,7 +36,7 @@ const EDGE = 8; // margen de la ventana con el borde de la pantalla
 
 export const normalizeWord = (value = '') => value
   .normalize('NFD')
-  .replace(/[̀-ͯ]/g, '')
+  .replace(/[\u0300-\u036f]/g, '')
   .toLowerCase()
   .replace(/[^a-z0-9]/g, '');
 
@@ -45,6 +45,8 @@ export class HeroField {
     this.reducedMotion = reducedMotion;
     this.bodies = [];
     this.byElement = new WeakMap();
+    this.timers = new Set();
+    this.cipherTimers = new Set();
     this.root = null;
     this.raf = 0;
     this.last = 0;
@@ -74,21 +76,45 @@ export class HeroField {
     this.handlePluckUp = this.handlePluckUp.bind(this);
   }
 
+  schedule(fn, ms, bucket = this.timers) {
+    const id = window.setTimeout(() => {
+      bucket.delete(id);
+      this.timers.delete(id);
+      if (!this.root) return;
+      fn();
+    }, ms);
+    this.timers.add(id);
+    if (bucket !== this.timers) bucket.add(id);
+    return id;
+  }
+
+  clearBucket(bucket) {
+    bucket.forEach((id) => {
+      window.clearTimeout(id);
+      this.timers.delete(id);
+    });
+    bucket.clear();
+  }
+
   /* ---------- ciclo de vida ---------- */
 
   attach(root) {
+    if (!root) return;
     this.root = root;
     this.dirty = true;
     window.addEventListener('resize', this.handleResize);
     window.addEventListener('scroll', this.wake, { passive: true });
     root.addEventListener('pointerover', this.handleHover);
     root.addEventListener('pointerdown', this.handleGlyphDown);
-    document.fonts?.ready.then(() => { this.dirty = true; });
+    document.fonts?.ready.then(() => { if (this.root) this.dirty = true; });
   }
 
   detach() {
     window.cancelAnimationFrame(this.raf);
     this.raf = 0;
+    this.timers.forEach((id) => window.clearTimeout(id));
+    this.timers.clear();
+    this.cipherTimers.clear();
     window.removeEventListener('resize', this.handleResize);
     window.removeEventListener('scroll', this.wake);
     window.removeEventListener('pointermove', this.handlePointerMove);
@@ -101,8 +127,11 @@ export class HeroField {
     this.rain = null;
     this.root?.removeAttribute('data-glitch');
     this.scanState?.line.remove();
+    this.scanState = null;
+    this.gravity = null;
     this.bodies.forEach((body) => this.resetBody(body));
     this.bodies = [];
+    this.root = null;
   }
 
   refresh() {
@@ -534,8 +563,9 @@ export class HeroField {
       }
 
       // Lluvia Matrix: la cabeza de la gota hace parpadear la letra que toca.
-      if (rain && body.kind === 'glyph' && onScreen) {
-        const head = rain.heads[Math.floor(rect.cx / rain.size)];
+      if (rain && body.kind === 'glyph' && onScreen && rain.size > 0) {
+        const col = Math.floor(rect.cx / rain.size);
+        const head = col >= 0 && col < rain.heads.length ? rain.heads[col] : -1;
         if (head >= 0 && Math.abs(head - rect.cy) < rain.size * 0.9) {
           body.flashUntil = now + 150;
           body.vy -= 5;
@@ -639,7 +669,7 @@ export class HeroField {
       scan.line.remove();
       this.scanState = null;
       this.bodies.forEach((body) => { body.scanned = false; });
-      window.setTimeout(() => {
+      this.schedule(() => {
         this.bodies.forEach((body) => { if (body.kind === 'block') { body.flashUntil = 0; body.el.removeAttribute('data-scan'); } });
       }, 700);
       scan.resolve();
@@ -673,13 +703,27 @@ export class HeroField {
     this.wake();
   }
 
+  stopScan() {
+    if (!this.scanState) return;
+    const { line, resolve } = this.scanState;
+    line.remove();
+    this.scanState = null;
+    this.bodies.forEach((body) => {
+      body.scanned = false;
+      if (body.kind === 'block') { body.flashUntil = 0; body.el.removeAttribute('data-scan'); }
+    });
+    resolve?.();
+  }
+
   scan({ onGroup } = {}) {
+    if (!this.root) return Promise.resolve();
     if (this.dirty) this.collect();
     if (this.scanState) return this.scanState.promise;
     const rect = this.root.getBoundingClientRect();
     const line = document.createElement('div');
     line.className = 'hero-scanline';
     line.setAttribute('aria-hidden', 'true');
+    line.setAttribute('data-no-print', '');
     Object.assign(line.style, {
       top: `${Math.max(0, rect.top)}px`,
       height: `${Math.min(window.innerHeight, rect.bottom) - Math.max(0, rect.top)}px`,
@@ -710,7 +754,7 @@ export class HeroField {
       if (!normalizeWord(word.getAttribute('data-word')).includes(needle)) return;
       matches.push(word);
       word.setAttribute('data-match', '');
-      window.setTimeout(() => word.removeAttribute('data-match'), 4200);
+      this.schedule(() => word.removeAttribute('data-match'), 4200);
       if (this.reducedMotion) return;
       word.querySelectorAll('[data-glyph]').forEach((el, i) => {
         const body = this.byElement.get(el);
@@ -724,28 +768,48 @@ export class HeroField {
   }
 
   encrypt() {
+    if (!this.root) return Promise.resolve();
     if (this.dirty) this.collect();
+    this.clearBucket(this.cipherTimers);
     const glyphs = this.bodies.filter((body) => body.kind === 'glyph');
     glyphs.forEach((body, i) => {
-      window.setTimeout(() => { body.locked = true; body.vy -= 40; this.wake(); }, this.reducedMotion ? 0 : i * 9);
+      this.schedule(() => { body.locked = true; body.vy -= 40; this.wake(); }, this.reducedMotion ? 0 : i * 9, this.cipherTimers);
     });
     this.cipherAll = true;
     this.wake();
-    return new Promise((r) => window.setTimeout(r, this.reducedMotion ? 0 : glyphs.length * 9 + 200));
+    return new Promise((r) => this.schedule(r, this.reducedMotion ? 0 : glyphs.length * 9 + 200, this.cipherTimers));
   }
 
   decrypt() {
+    if (!this.root) return Promise.resolve();
+    this.clearBucket(this.cipherTimers);
     const glyphs = this.bodies.filter((body) => body.kind === 'glyph');
     glyphs.forEach((body, i) => {
-      window.setTimeout(() => { body.locked = false; body.flashUntil = performance.now() + 120; this.wake(); }, this.reducedMotion ? 0 : i * 14);
+      this.schedule(() => { body.locked = false; body.flashUntil = performance.now() + 120; this.wake(); }, this.reducedMotion ? 0 : i * 14, this.cipherTimers);
     });
     this.cipherAll = false;
     this.wake();
-    return new Promise((r) => window.setTimeout(r, this.reducedMotion ? 0 : glyphs.length * 14 + 260));
+    return new Promise((r) => this.schedule(r, this.reducedMotion ? 0 : glyphs.length * 14 + 260, this.cipherTimers));
+  }
+
+  stopCollapse() {
+    if (!this.gravity) return;
+    const now = performance.now();
+    this.bodies.filter((body) => body.mode === 'fall').forEach((body, i) => {
+      body.mode = 'return';
+      body.recovering = true;
+      body.releaseAt = now + i * 5;
+      body.vx *= 0.2;
+      body.vy = 0;
+    });
+    const { resolve } = this.gravity;
+    this.gravity = null;
+    this.wake();
+    resolve?.();
   }
 
   collapse(duration = 2600) {
-    if (this.reducedMotion) return Promise.resolve(false);
+    if (this.reducedMotion || !this.root) return Promise.resolve(false);
     if (this.dirty) this.collect();
     if (this.gravity) return this.gravity.promise;
     const vh = window.innerHeight;
@@ -856,18 +920,23 @@ export class HeroField {
     return { promise: rain.promise, stop: () => rain.stop() };
   }
 
+  stopGlitch() {
+    this.glitchUntil = 0;
+    this.root?.removeAttribute('data-glitch');
+  }
+
   glitch(duration = 1400) {
-    if (this.reducedMotion) return Promise.resolve(false);
+    if (this.reducedMotion || !this.root) return Promise.resolve(false);
     if (this.dirty) this.collect();
     this.glitchUntil = performance.now() + duration;
-    this.root?.setAttribute('data-glitch', '');
+    this.root.setAttribute('data-glitch', '');
     this.wake();
-    return new Promise((r) => window.setTimeout(() => r(true), duration));
+    return new Promise((r) => this.schedule(() => r(true), duration));
   }
 
   // Empuja las letras y botones cercanos a un punto (px de la ventana) y los descifra un momento.
   impact(x, y, radius = 220, force = 900) {
-    if (this.reducedMotion) return;
+    if (this.reducedMotion || !this.root) return;
     if (this.dirty) this.collect();
     const now = performance.now();
     this.bodies.forEach((body) => {
@@ -887,11 +956,11 @@ export class HeroField {
 
   // Las letras saltan en ola y sale confeti dorado del nombre.
   celebrate() {
-    if (this.reducedMotion) return Promise.resolve(false);
+    if (this.reducedMotion || !this.root) return Promise.resolve(false);
     if (this.dirty) this.collect();
     this.bodies.forEach((body, i) => {
       if (body.kind !== 'glyph') return;
-      window.setTimeout(() => { body.vy -= between(380, 620); body.vx += between(-60, 60); body.flashUntil = performance.now() + 160; this.wake(); }, i * 12);
+      this.schedule(() => { body.vy -= between(380, 620); body.vx += between(-60, 60); body.flashUntil = performance.now() + 160; this.wake(); }, i * 12);
     });
     const target = this.targetPoint();
     this.wake();

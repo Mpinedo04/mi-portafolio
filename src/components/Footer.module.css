@@ -1,4 +1,18 @@
-.footer { position: relative; z-index: 1; }
+.footer {
+  align-items: center;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  padding: 2rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.footer p {
+  color: var(--faint);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
 
 .status {
   align-items: center;
@@ -27,12 +41,37 @@
   width: 6px;
 }
 
-.hint kbd {
+.kbdBtn {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+
+.kbdBtn kbd {
   border: 1px solid var(--border-strong);
   border-radius: 4px;
   font: 500 9.5px var(--mono);
   letter-spacing: 0.04em;
-  padding: 0 0.3rem;
+  padding: 1px 0.35rem;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.kbdBtn:hover kbd {
+  background: rgba(201, 168, 106, 0.1);
+  border-color: rgba(201, 168, 106, 0.55);
+  color: var(--accent-strong);
+}
+
+@media (max-width: 768px) {
+  .footer {
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 2rem 1.5rem 4.5rem;
+    text-align: center;
+  }
 }
 
 @media (hover: none), (max-width: 768px) {

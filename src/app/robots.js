@@ -1,9 +1,9 @@
 import { siteUrl } from '@/lib/seo';
 
-// /robots.txt: todo público salvo el panel de Sanity y las API.
+// /robots.txt: todo el portafolio público es indexable.
 export default function robots() {
   return {
-    rules: [{ userAgent: '*', allow: '/', disallow: ['/admin', '/api/'] }],
+    rules: [{ userAgent: '*', allow: '/' }],
     sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

@@ -12,6 +12,7 @@ import { startDefend } from './defendGame';
 
 export const line = (tone, ...parts) => ({ tone, parts });
 export const run = (text, command = text) => ({ text, run: command });
+export const prefill = (text, value = text) => ({ text, prefill: value });
 export const link = (text, href) => ({ text, href });
 export const mark = (text, tone = 'hl') => ({ text, tone });
 
@@ -47,7 +48,12 @@ const decodeBase64 = (value) => {
   const bytes = Uint8Array.from(window.atob(value.replace(/\s+/g, '')), (char) => char.charCodeAt(0));
   return new TextDecoder().decode(bytes);
 };
-const encodeBase64 = (value) => window.btoa(String.fromCharCode(...new TextEncoder().encode(value)));
+const encodeBase64 = (value) => {
+  const bytes = new TextEncoder().encode(value);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+  return window.btoa(binary);
+};
 
 /* ---------- textos ---------- */
 
@@ -64,7 +70,7 @@ const MESSAGES = {
     helpTitle: 'comandos (haz clic o escríbelos):',
     helpTip: 'tip: lanza la ventana contra el texto y tira de las letras con el ratón. ↑/↓ historial · Tab completa · → acepta la sugerencia · Ctrl+C corta.',
     whoami: ['miguel.pinedo — técnico superior en ASIX · ciberseguridad y sistemas', 'blue team · SIEM con Wazuh · administración Windows/Linux · desarrollo web seguro'],
-    uname: 'MiguelOS 26.10 x86_64 · next.js · sanity · café',
+    uname: 'MiguelOS 26.10 x86_64 · next.js · wazuh · café',
     lsNoAccess: (target) => `ls: no se puede acceder a '${target}': No existe el archivo o el directorio`,
     cdMissing: (command, target) => `${command}: ${target}: No existe el directorio`,
     tryLs: 'prueba con ',
@@ -122,7 +128,7 @@ const MESSAGES = {
       { lvl: 5, text: 'sshd: intento con usuario inexistente «admin»', ip: true, tone: 'out' },
       { lvl: 5, text: 'sshd: intento con usuario inexistente «oracle»', ip: true, tone: 'out' },
       { lvl: 10, text: 'sshd: fuerza bruta (8 fallos en 60 s)', ip: true, mitre: 'T1110', tone: 'err' },
-      { ar: true, text: 'respuesta activa: firewall-drop → IP bloqueada 10 min', tone: 'ok' },
+      { ar: true, text: 'respuesta activa: firewall-drop → IP bloqueada 60 s', tone: 'ok' },
       { lvl: 12, text: 'Sysmon: PowerShell con -EncodedCommand', mitre: 'T1059.001', tone: 'err' },
       { lvl: 7, text: 'FIM: checksum cambiado en /etc/hosts', tone: 'warn' },
       { lvl: 12, text: 'regla propia 100100: cambio en carpeta crítica', mitre: 'T1565', tone: 'err' },
@@ -160,7 +166,7 @@ const MESSAGES = {
     helpTitle: 'commands (click or type them):',
     helpTip: 'tip: throw the window at the text and pull the letters with your mouse. ↑/↓ history · Tab completes · → accepts the suggestion · Ctrl+C stops.',
     whoami: ['miguel.pinedo — IT systems & network administration technician · cybersecurity', 'blue team · SIEM with Wazuh · Windows/Linux administration · secure web development'],
-    uname: 'MiguelOS 26.10 x86_64 · next.js · sanity · coffee',
+    uname: 'MiguelOS 26.10 x86_64 · next.js · wazuh · coffee',
     lsNoAccess: (target) => `ls: cannot access '${target}': No such file or directory`,
     cdMissing: (command, target) => `${command}: ${target}: No such directory`,
     tryLs: 'try ',
@@ -218,7 +224,7 @@ const MESSAGES = {
       { lvl: 5, text: 'sshd: attempt with non-existent user "admin"', ip: true, tone: 'out' },
       { lvl: 5, text: 'sshd: attempt with non-existent user "oracle"', ip: true, tone: 'out' },
       { lvl: 10, text: 'sshd: brute force (8 failures in 60 s)', ip: true, mitre: 'T1110', tone: 'err' },
-      { ar: true, text: 'active response: firewall-drop → IP blocked for 10 min', tone: 'ok' },
+      { ar: true, text: 'active response: firewall-drop → IP blocked for 60 s', tone: 'ok' },
       { lvl: 12, text: 'Sysmon: PowerShell with -EncodedCommand', mitre: 'T1059.001', tone: 'err' },
       { lvl: 7, text: 'FIM: checksum changed in /etc/hosts', tone: 'warn' },
       { lvl: 12, text: 'custom rule 100100: change in a critical folder', mitre: 'T1565', tone: 'err' },
@@ -256,7 +262,7 @@ const MESSAGES = {
     helpTitle: 'ordres (fes-hi clic o escriu-les):',
     helpTip: 'consell: llança la finestra contra el text i estira les lletres amb el ratolí. ↑/↓ historial · Tab completa · → accepta el suggeriment · Ctrl+C talla.',
     whoami: ['miguel.pinedo — tècnic superior en ASIX · ciberseguretat i sistemes', 'blue team · SIEM amb Wazuh · administració Windows/Linux · desenvolupament web segur'],
-    uname: 'MiguelOS 26.10 x86_64 · next.js · sanity · cafè',
+    uname: 'MiguelOS 26.10 x86_64 · next.js · wazuh · cafè',
     lsNoAccess: (target) => `ls: no es pot accedir a '${target}': No existeix el fitxer o el directori`,
     cdMissing: (command, target) => `${command}: ${target}: No existeix el directori`,
     tryLs: 'prova amb ',
@@ -314,7 +320,7 @@ const MESSAGES = {
       { lvl: 5, text: 'sshd: intent amb usuari inexistent «admin»', ip: true, tone: 'out' },
       { lvl: 5, text: 'sshd: intent amb usuari inexistent «oracle»', ip: true, tone: 'out' },
       { lvl: 10, text: 'sshd: força bruta (8 errors en 60 s)', ip: true, mitre: 'T1110', tone: 'err' },
-      { ar: true, text: 'resposta activa: firewall-drop → IP bloquejada 10 min', tone: 'ok' },
+      { ar: true, text: 'resposta activa: firewall-drop → IP bloquejada 60 s', tone: 'ok' },
       { lvl: 12, text: 'Sysmon: PowerShell amb -EncodedCommand', mitre: 'T1059.001', tone: 'err' },
       { lvl: 7, text: 'FIM: checksum canviat a /etc/hosts', tone: 'warn' },
       { lvl: 12, text: 'regla pròpia 100100: canvi en una carpeta crítica', mitre: 'T1565', tone: 'err' },
@@ -445,10 +451,16 @@ const NEOFETCH_ART = [
 const wrap = (text, width) => {
   const rows = [];
   let current = '';
-  text.split(/\s+/).forEach((word) => {
+  text.split(/\s+/).forEach((rawWord) => {
+    let word = rawWord;
+    while (word.length > width) {
+      if (current) { rows.push(current); current = ''; }
+      rows.push(word.slice(0, width));
+      word = word.slice(width);
+    }
     if (`${current} ${word}`.trim().length > width) {
       if (current) rows.push(current);
-      current = word.slice(0, width);
+      current = word;
     } else {
       current = `${current} ${word}`.trim();
     }
@@ -675,7 +687,7 @@ export async function execute(raw, api) {
         cta: () => print(line('ok', m.scanCta, run('/proyectos', 'cd proyectos'), ' ', run('/contacto', 'cd contacto'))),
         page: () => print(line('ok', m.scanPage)),
       };
-      await engine.scan({ onGroup: (group) => findings[group]?.() });
+      await api.until(engine.scan({ onGroup: (group) => findings[group]?.() }), () => engine.stopScan());
       await wait(160);
       print(line('info', m.scanSummary));
       print(line('dim', m.scanAdvice[0], run('contacto'), m.scanAdvice[1], run('/proyectos', 'cd proyectos')));
@@ -740,7 +752,7 @@ export async function execute(raw, api) {
         print(line('warn', `${m.sudoPassword}********`));
         await wait(420);
         print(line('err', m.sudoDeleting));
-        const collapsed = await engine.collapse(2600);
+        const collapsed = await api.until(engine.collapse(2600), () => engine.stopCollapse());
         if (!collapsed) {
           print(line('dim', m.sudoReduced));
         }
@@ -770,7 +782,7 @@ export async function execute(raw, api) {
     case 'glitch': {
       if (reducedMotion()) { print(line('dim', m.reduced)); return; }
       print(line('err', m.glitchStart));
-      await engine.glitch(1600);
+      await api.until(engine.glitch(1600), () => engine.stopGlitch());
       print(line('ok', m.glitchEnd));
       return;
     }
@@ -937,9 +949,14 @@ export async function execute(raw, api) {
       let url;
       try { url = new URL(target, window.location.origin); } catch { print(line('err', m.curlFail('400'))); return; }
       if (url.origin !== window.location.origin) { print(line('err', m.curlForeign)); return; }
-      const response = await api.until(fetch(url.href, { headers: { Accept: 'text/plain, application/xml, */*' } }));
+      if (/^\/(api|admin)(\/|$)/i.test(url.pathname)) { print(line('err', m.curlFail('403 Forbidden'))); return; }
+      const controller = new AbortController();
+      const response = await api.until(
+        fetch(url.href, { headers: { Accept: 'text/plain, application/xml, */*' }, signal: controller.signal }),
+        () => controller.abort(),
+      );
       if (!response.ok) { print(line('err', m.curlFail(`${response.status} ${response.statusText}`))); return; }
-      const text = await api.until(response.text());
+      const text = await api.until(response.text(), () => controller.abort());
       if ((response.headers.get('content-type') || '').includes('text/html')) {
         print(line('dim', `<!doctype html> … (${text.length} bytes)`));
         return;
@@ -959,7 +976,7 @@ export async function execute(raw, api) {
         print(line(done ? 'ok' : 'out', `  [${done ? '✓' : ' '}] 0${flag.id} ${label.padEnd(13, ' ')}`, done ? '' : mark(hint, 'dim')));
       });
       if (found.length === FLAGS.length) print(line('ok', m.ctfDone, link(data.email.label, data.email.url)));
-      else print(line('dim', m.ctfSubmit, run('submit FLAG{…}', 'submit')));
+      else print(line('dim', m.ctfSubmit, prefill('submit FLAG{…}', 'submit FLAG{')));
       return;
     }
 

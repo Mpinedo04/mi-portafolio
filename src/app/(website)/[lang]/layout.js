@@ -1,30 +1,22 @@
 import { notFound } from 'next/navigation';
-import { draftMode } from 'next/headers';
 import { Analytics } from '@vercel/analytics/next';
-import { VisualEditing } from 'next-sanity/visual-editing';
-import { stegaClean } from 'next-sanity';
 import { getContent } from '@/data/content';
 import { caseStudyPath } from '@/data/reports';
 import { isLocale, locales } from '@/i18n/config';
 import { t } from '@/i18n/ui';
+import { fontVariables } from '@/lib/fonts';
 import { ogImage, siteUrl } from '@/lib/seo';
-import { getPage } from '@/sanity/lib/queries';
-import { sanityLiveReady, sanityReady } from '@/sanity/lib/client';
-import { SanityLive } from '@/sanity/lib/live';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageTransition from '@/components/PageTransition';
 import ParticleBackground from '@/components/ParticleBackground';
 import ScrollProgress from '@/components/ScrollProgress';
 import SideScrollRail from '@/components/SideScrollRail';
-import DisableDraftMode from '@/components/DisableDraftMode';
 import CommandPalette from '@/components/CommandPalette';
 import PageEffects from '@/components/PageEffects';
 import styles from './layout.module.css';
 import '../globals.css';
 import '../effects.css';
-
-export const revalidate = 10;
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -39,48 +31,64 @@ export async function generateMetadata({ params }) {
     title: homeContent.seo.metaTitle,
     description: homeContent.seo.metaDescription,
     applicationName: ui.seo.siteName,
-    authors: [{ name: 'Miguel Pinedo', url: 'https://github.com/mpinedo04' }],
+    authors: [{ name: 'Miguel Pinedo', url: 'https://github.com/Mpinedo04' }],
     openGraph: { type: 'website', siteName: ui.seo.siteName, images: [{ ...ogImage, alt: ui.seo.ogAlt }] },
     twitter: { card: 'summary_large_image', images: [{ ...ogImage, alt: ui.seo.ogAlt }] },
     icons: { icon: '/assets/favicon.svg', shortcut: '/assets/favicon.svg' },
   };
 }
 
+const withSubject = (url, subject) => (url && url.startsWith('mailto:') ? `${url.split('?')[0]}?subject=${encodeURIComponent(subject)}` : url);
+
 export default async function WebsiteLayout({ children, params }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
+  const ui = t(lang);
   const { siteSettings, projectsWithReports, contactContent } = getContent(lang);
-  const settings = await getPage('settings', 'settings', siteSettings, { lang });
-  const safeSettings = {
-    ...settings,
-    cvUrl: stegaClean(settings?.cvUrl || siteSettings.cvUrl),
-    navigation: (settings?.navigation || siteSettings.navigation).map((item) => ({ ...item, href: stegaClean(item.href || '/') })),
-  };
-  const isDraft = sanityReady && (await draftMode()).isEnabled;
-  const paletteProjects = projectsWithReports.map((project) => ({ title: project.title, slug: project.slug, casePath: caseStudyPath(project) }));
-  const email = contactContent.links?.find((item) => item.iconKey === 'mail')?.url || null;
+  const paletteProjects = projectsWithReports.map((project) => ({
+    title: project.title || '',
+    slug: project.slug || '',
+    tags: project.tags || [],
+    casePath: caseStudyPath(project),
+  }));
+  const rawEmail = contactContent.links?.find((item) => item.iconKey === 'mail')?.url || null;
+  const email = rawEmail ? withSubject(rawEmail, ui.form.subject) : null;
 
-  return <html lang={lang} data-scroll-behavior="smooth">
-    <head>
-      <link rel="preconnect" href="https://fonts.googleapis.com"/>
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/>
-      <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
-    </head>
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person',
+        name: siteSettings.brandName || 'Miguel Pinedo',
+        url: siteUrl,
+        jobTitle: lang === 'en' ? 'Cybersecurity & Systems Technician' : lang === 'ca' ? 'Tècnic en ciberseguretat i sistemes' : 'Técnico en ciberseguridad y sistemas',
+        sameAs: ['https://github.com/Mpinedo04'],
+        knowsAbout: ['Cybersecurity', 'SOC', 'Wazuh', 'SIEM', 'MITRE ATT&CK', 'Linux', 'Windows Server', 'Next.js', 'Rust', 'TypeScript'],
+      },
+      {
+        '@type': 'WebSite',
+        name: ui.seo.siteName,
+        url: siteUrl,
+        inLanguage: locales,
+      },
+    ],
+  };
+
+  return <html lang={lang} className={fontVariables} data-scroll-behavior="smooth">
     <body>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}/>
       <div className={styles.root}>
         <ParticleBackground/>
         <ScrollProgress/>
         <SideScrollRail/>
         <PageTransition>
-          <Header settings={safeSettings} lang={lang}/>
+          <Header settings={siteSettings} lang={lang}/>
           {children}
-          <Footer settings={safeSettings} lang={lang}/>
+          <Footer settings={siteSettings} lang={lang}/>
         </PageTransition>
-        <CommandPalette lang={lang} projects={paletteProjects} cvUrl={safeSettings.cvUrl} email={email}/>
+        <CommandPalette lang={lang} projects={paletteProjects} cvUrl={siteSettings.cvUrl} email={email}/>
         <PageEffects/>
-        {sanityLiveReady && <SanityLive/>}
-        {isDraft && <><VisualEditing/><DisableDraftMode/></>}
-        {!isDraft && <Analytics/>}
+        <Analytics/>
       </div>
     </body>
   </html>;

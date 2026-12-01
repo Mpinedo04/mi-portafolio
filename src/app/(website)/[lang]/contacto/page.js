@@ -1,16 +1,15 @@
 import { getContent } from '@/data/content';
 import { t } from '@/i18n/ui';
-import { getPage } from '@/sanity/lib/queries';
 import ContactLinks from '@/components/ContactLinks';
 import ContactForm from '@/components/ContactForm';
-import { stegaClean } from 'next-sanity';
+import CopyEmailButton from '@/components/CopyEmailButton';
 import { pageMetadata } from '@/lib/seo';
+import styles from './page.module.css';
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
   const { contactContent } = getContent(lang);
-  const contact = await getPage('contact', 'contact', contactContent, { stega: false, lang });
-  return pageMetadata({ title: contact.seo?.metaTitle || contactContent.seo.metaTitle, description: contact.seo?.metaDescription || contactContent.seo.metaDescription, path: '/contacto', lang });
+  return pageMetadata({ title: contactContent.seo.metaTitle, description: contactContent.seo.metaDescription, path: '/contacto', lang });
 }
 
 // El asunto del correo va en el idioma de la página.
@@ -20,18 +19,24 @@ export default async function ContactPage({ params }) {
   const { lang } = await params;
   const ui = t(lang);
   const { contactContent } = getContent(lang);
-  const contact = await getPage('contact', 'contact', contactContent, { lang });
-  const email = contact.links?.find((item) => stegaClean(item.iconKey || '') === 'mail');
-  const otherLinks = (contact.links || []).filter((item) => item !== email);
-  const formId = stegaClean(contact.formspreeId || contactContent.formspreeId || process.env.NEXT_PUBLIC_FORMSPREE_ID || '');
-  return <main className="page-main">
-    <section id="contacto" className="page-section">
-      <p className="section-label">{contact.sectionLabel}</p>
-      <h2>{contact.title}</h2>
-      <p className="subtitle">{contact.subtitle}</p>
+  const email = contactContent.links?.find((item) => item.iconKey === 'mail');
+  const otherLinks = (contactContent.links || []).filter((item) => item !== email);
+  const formId = contactContent.formspreeId || process.env.NEXT_PUBLIC_FORMSPREE_ID || '';
+  const cleanEmailUrl = email?.url || '';
+  const plainEmail = cleanEmailUrl.replace(/^mailto:/i, '').split('?')[0];
+
+  return <main id="main-content" className="page-main">
+    <section id="contacto" className={`page-section ${styles.section}`}>
+      <p className="section-label">{contactContent.sectionLabel}</p>
+      <h1 className="page-title">{contactContent.title}</h1>
+      <p className="availability-pill availability-center"><span className="availability-dot" aria-hidden="true"/>{ui.contact.availability}</p>
+      <p className={styles.subtitle}>{contactContent.subtitle}</p>
       {formId && <ContactForm formId={formId} lang={lang}/>}
-      {formId && email && <p className="contact-or">{ui.contact.orWrite}</p>}
-      {email && <a className="btn-primary" href={withSubject(stegaClean(email.url || ''), ui.form.subject)}>{email.label}</a>}
+      {formId && email && <p className={styles.or}>{ui.contact.orWrite}</p>}
+      {email && <div className={styles.ctaRow}>
+        <a className="btn-primary" href={withSubject(cleanEmailUrl, ui.form.subject)}>{email.label}</a>
+        {plainEmail && <CopyEmailButton email={plainEmail} label={ui.contact.copyEmail} copiedLabel={ui.contact.copiedEmail}/>}
+      </div>}
       <ContactLinks links={otherLinks}/>
     </section>
   </main>;

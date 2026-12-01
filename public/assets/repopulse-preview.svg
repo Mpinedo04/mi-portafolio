@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="RepoPulse · Analizador de salud de repositorios GitHub">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d14"/>
+      <stop offset="55%" stop-color="#0d1420"/>
+      <stop offset="100%" stop-color="#0c1722"/>
+    </linearGradient>
+    <radialGradient id="glowGold" cx="18%" cy="15%" r="45%">
+      <stop offset="0%" stop-color="#c9a86a" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#c9a86a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBlue" cx="85%" cy="82%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="topLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c9a86a" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#85bda1" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#d6deeb" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glowGold)"/>
+  <rect width="1200" height="750" fill="url(#glowBlue)"/>
+
+  <g transform="translate(56, 48)">
+    <rect width="1088" height="654" rx="16" fill="#101622" stroke="#d6deeb" stroke-opacity="0.13" stroke-width="1.2"/>
+    <rect width="1088" height="2.5" rx="1" fill="url(#topLine)"/>
+
+    <!-- Header bar -->
+    <rect y="2" width="1088" height="58" fill="#0d121c"/>
+    <line x1="0" y1="60" x2="1088" y2="60" stroke="#d6deeb" stroke-opacity="0.09"/>
+    <circle cx="28" cy="31" r="5" fill="#e05a5a" opacity="0.85"/>
+    <circle cx="46" cy="31" r="5" fill="#c9a86a" opacity="0.85"/>
+    <circle cx="64" cy="31" r="5" fill="#52b788" opacity="0.85"/>
+
+    <text x="92" y="28" fill="#7dd3fc" font-family="ui-monospace, Consolas, monospace" font-size="11" letter-spacing="2.2" font-weight="600">REPOPULSE · TYPESCRIPT + REACT + RECHARTS</text>
+    <text x="92" y="47" fill="#e9eaf0" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="600">Diagnóstico real de salud en repositorios de GitHub</text>
+
+    <g transform="translate(744, 17)">
+      <rect width="154" height="28" rx="14" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.4"/>
+      <text x="16" y="18" fill="#bae6fd" font-family="ui-monospace, Consolas, monospace" font-size="11">100% cliente · caché</text>
+    </g>
+    <g transform="translate(910, 17)">
+      <rect width="152" height="28" rx="14" fill="#85bda1" fill-opacity="0.14" stroke="#85bda1" stroke-opacity="0.45"/>
+      <circle cx="16" cy="14" r="4" fill="#85bda1"/>
+      <text x="28" y="18" fill="#bfe7d1" font-family="ui-monospace, Consolas, monospace" font-size="11">Vitest · Vercel</text>
+    </g>
+
+    <!-- Left column: Health Score Ring + 5 Pillars -->
+    <g transform="translate(26, 82)">
+      <rect width="416" height="546" rx="12" fill="#0d131f" stroke="#d6deeb" stroke-opacity="0.09"/>
+      <text x="22" y="32" fill="#e9eaf0" font-family="Inter, sans-serif" font-size="14" font-weight="600">Índice de Salud (0–100)</text>
+      <text x="394" y="32" text-anchor="end" fill="#828ca6" font-family="ui-monospace, monospace" font-size="11">owner/repo</text>
+      <line x1="22" y1="46" x2="394" y2="46" stroke="#d6deeb" stroke-opacity="0.07"/>
+
+      <!-- Score gauge -->
+      <g transform="translate(208, 142)">
+        <circle r="66" fill="none" stroke="#1b2436" stroke-width="11"/>
+        <circle r="66" fill="none" stroke="#85bda1" stroke-width="11" stroke-dasharray="356 415" stroke-linecap="round" transform="rotate(-90)"/>
+        <text y="6" text-anchor="middle" fill="#e9eaf0" font-family="Georgia, serif" font-size="40" font-weight="600">86</text>
+        <text y="28" text-anchor="middle" fill="#85bda1" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.4">SALUDABLE</text>
+      </g>
+
+      <rect x="64" y="226" width="288" height="26" rx="13" fill="#85bda1" fill-opacity="0.12" stroke="#85bda1" stroke-opacity="0.35"/>
+      <text x="208" y="243" text-anchor="middle" fill="#bfe7d1" font-family="ui-monospace, monospace" font-size="11">Ritmo de absorción alto · sin cuello de botella</text>
+
+      <!-- 5 Mathematical pillars -->
+      <g transform="translate(22, 282)" font-family="ui-monospace, Consolas, monospace" font-size="11">
+        <text y="0" fill="#c9cfdd">Absorción (30d) · peso 35%</text><text x="372" y="0" text-anchor="end" fill="#85bda1">92</text>
+        <rect y="9" width="372" height="7" rx="3.5" fill="#182032"/><rect y="9" width="342" height="7" rx="3.5" fill="#85bda1"/>
+
+        <text y="44" fill="#c9cfdd">Carga de PRs / 1k★ · 25%</text><text x="372" y="44" text-anchor="end" fill="#e2c893">84</text>
+        <rect y="53" width="372" height="7" rx="3.5" fill="#182032"/><rect y="53" width="312" height="7" rx="3.5" fill="#c9a86a"/>
+
+        <text y="88" fill="#c9cfdd">Carga de Issues / 1k★ · 15%</text><text x="372" y="88" text-anchor="end" fill="#7dd3fc">88</text>
+        <rect y="97" width="372" height="7" rx="3.5" fill="#182032"/><rect y="97" width="326" height="7" rx="3.5" fill="#38bdf8"/>
+
+        <text y="132" fill="#c9cfdd">Equilibrio PR / Issue · 15%</text><text x="372" y="132" text-anchor="end" fill="#e2c893">81</text>
+        <rect y="141" width="372" height="7" rx="3.5" fill="#182032"/><rect y="141" width="301" height="7" rx="3.5" fill="#e2c893"/>
+
+        <text y="176" fill="#c9cfdd">Frescura de cola (+60d) · 10%</text><text x="372" y="176" text-anchor="end" fill="#85bda1">79</text>
+        <rect y="185" width="372" height="7" rx="3.5" fill="#182032"/><rect y="185" width="294" height="7" rx="3.5" fill="#52b788"/>
+      </g>
+
+      <text x="22" y="524" fill="#828ca6" font-family="ui-monospace, monospace" font-size="10.5">Separa issues abiertos reales de Pull Requests vía /search/issues</text>
+    </g>
+
+    <!-- Right column: Evolution Chart + Bus Factor + What-If Simulator -->
+    <g transform="translate(462, 82)">
+      <!-- Top chart panel -->
+      <rect width="600" height="296" rx="12" fill="#0d131f" stroke="#d6deeb" stroke-opacity="0.09"/>
+      <text x="22" y="32" fill="#e9eaf0" font-family="Inter, sans-serif" font-size="14" font-weight="600">Evolución temporal y flujo 30d</text>
+      <text x="578" y="32" text-anchor="end" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11">24h · 7d · 1m · Total</text>
+      <line x1="22" y1="46" x2="578" y2="46" stroke="#d6deeb" stroke-opacity="0.07"/>
+
+      <!-- Chart grid + trend lines -->
+      <g transform="translate(36, 70)">
+        <line x1="0" y1="0" x2="532" y2="0" stroke="#d6deeb" stroke-opacity="0.06"/>
+        <line x1="0" y1="55" x2="532" y2="55" stroke="#d6deeb" stroke-opacity="0.06"/>
+        <line x1="0" y1="110" x2="532" y2="110" stroke="#d6deeb" stroke-opacity="0.06"/>
+        <line x1="0" y1="165" x2="532" y2="165" stroke="#d6deeb" stroke-opacity="0.08"/>
+
+        <!-- Bars (entries vs exits) -->
+        <g opacity="0.32">
+          <rect x="24" y="108" width="16" height="57" rx="3" fill="#38bdf8"/>
+          <rect x="44" y="96" width="16" height="69" rx="3" fill="#85bda1"/>
+          <rect x="112" y="92" width="16" height="73" rx="3" fill="#38bdf8"/>
+          <rect x="132" y="80" width="16" height="85" rx="3" fill="#85bda1"/>
+          <rect x="200" y="102" width="16" height="63" rx="3" fill="#38bdf8"/>
+          <rect x="220" y="76" width="16" height="89" rx="3" fill="#85bda1"/>
+          <rect x="288" y="88" width="16" height="77" rx="3" fill="#38bdf8"/>
+          <rect x="308" y="70" width="16" height="95" rx="3" fill="#85bda1"/>
+          <rect x="376" y="94" width="16" height="71" rx="3" fill="#38bdf8"/>
+          <rect x="396" y="66" width="16" height="99" rx="3" fill="#85bda1"/>
+          <rect x="464" y="84" width="16" height="81" rx="3" fill="#38bdf8"/>
+          <rect x="484" y="58" width="16" height="107" rx="3" fill="#85bda1"/>
+        </g>
+
+        <!-- Health score polyline -->
+        <polyline fill="none" stroke="#e2c893" stroke-width="2.6" points="42,92 130,78 218,84 306,62 394,54 482,36"/>
+        <circle cx="42" cy="92" r="4" fill="#e2c893"/>
+        <circle cx="130" cy="78" r="4" fill="#e2c893"/>
+        <circle cx="218" cy="84" r="4" fill="#e2c893"/>
+        <circle cx="306" cy="62" r="4" fill="#e2c893"/>
+        <circle cx="394" cy="54" r="4" fill="#e2c893"/>
+        <circle cx="482" cy="36" r="5" fill="#85bda1" stroke="#e9eaf0" stroke-width="1.5"/>
+
+        <g font-family="ui-monospace, monospace" font-size="10.5" fill="#828ca6" transform="translate(0, 188)">
+          <text x="32">SEM 1</text><text x="120">SEM 2</text><text x="208">SEM 3</text><text x="296">SEM 4</text><text x="384">SEM 5</text><text x="472">HOY</text>
+        </g>
+      </g>
+
+      <!-- Bottom split: What-If Simulator + Org Scanner -->
+      <g transform="translate(0, 316)">
+        <rect width="290" height="230" rx="12" fill="#0d131f" stroke="#c9a86a" stroke-opacity="0.28"/>
+        <text x="20" y="30" fill="#e2c893" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">SIMULADOR WHAT-IF</text>
+        <text x="20" y="54" fill="#939cb0" font-family="Inter, sans-serif" font-size="12">Proyecta el impacto en la nota</text>
+        <g transform="translate(20, 78)" font-family="ui-monospace, monospace" font-size="11">
+          <text y="0" fill="#c9cfdd">PRs abiertos</text><text x="250" y="0" text-anchor="end" fill="#e2c893">14</text>
+          <rect y="10" width="250" height="5" rx="2.5" fill="#1d273b"/><rect y="10" width="84" height="5" rx="2.5" fill="#c9a86a"/><circle cx="84" cy="12.5" r="6" fill="#e2c893"/>
+
+          <text y="48" fill="#c9cfdd">Issues abiertos</text><text x="250" y="48" text-anchor="end" fill="#7dd3fc">38</text>
+          <rect y="58" width="250" height="5" rx="2.5" fill="#1d273b"/><rect y="58" width="118" height="5" rx="2.5" fill="#38bdf8"/><circle cx="118" cy="60.5" r="6" fill="#7dd3fc"/>
+
+          <text y="96" fill="#c9cfdd">Tasa absorción 30d</text><text x="250" y="96" text-anchor="end" fill="#85bda1">94%</text>
+          <rect y="106" width="250" height="5" rx="2.5" fill="#1d273b"/><rect y="106" width="218" height="5" rx="2.5" fill="#85bda1"/><circle cx="218" cy="108.5" r="6" fill="#85bda1"/>
+        </g>
+
+        <g transform="translate(310, 0)">
+          <rect width="290" height="230" rx="12" fill="#0d131f" stroke="#d6deeb" stroke-opacity="0.09"/>
+          <text x="20" y="30" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">BUS FACTOR &amp; ORG SCAN</text>
+          <text x="20" y="54" fill="#939cb0" font-family="Inter, sans-serif" font-size="12">Últimos 50 commits y comparador</text>
+
+          <g transform="translate(20, 76)" font-family="ui-monospace, monospace" font-size="11.5">
+            <rect width="250" height="36" rx="8" fill="#141d2e"/>
+            <text x="12" y="22" fill="#c9cfdd">vercel/next.js</text><text x="238" y="22" text-anchor="end" fill="#85bda1">91</text>
+
+            <rect y="46" width="250" height="36" rx="8" fill="#141d2e"/>
+            <text x="12" y="68" fill="#c9cfdd">vitejs/vite</text><text x="238" y="68" text-anchor="end" fill="#e2c893">88</text>
+
+            <rect y="92" width="250" height="36" rx="8" fill="#141d2e"/>
+            <text x="12" y="114" fill="#c9cfdd">facebook/react</text><text x="238" y="114" text-anchor="end" fill="#7dd3fc">84</text>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

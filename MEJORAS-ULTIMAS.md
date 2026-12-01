@@ -1,6 +1,6 @@
 # Registro de mejoras del portafolio
 
-**Actualizado: 16 de octubre de 2026**
+**Actualizado: 1 de diciembre de 2026**
 
 Este archivo recoge las mejoras incorporadas al portafolio y sirve como lista para anotar las siguientes.
 
@@ -239,6 +239,38 @@ Se comparó el backup `mi-portafolio-antiguo-backup.zip` con la web nueva, pági
 
 Todo respeta el movimiento reducido: sin lluvia, glitch, minijuego ni animaciones de texto.
 
+## Auditoría técnica, retirada de Sanity, CSS Modules, Vitest y 4 nuevos proyectos (01/12/2026)
+
+**Seguridad, rendimiento y corrección de bugs.**
+- **Cabeceras HTTP de seguridad** en `next.config.mjs` (`HSTS`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `COOP`), eliminación de `X-Powered-By` y compresión de imágenes `AVIF`/`WebP`.
+- **Tipografías con `next/font/google`** (`src/lib/fonts.js`) para `Inter`, `Fraunces` y `JetBrains Mono`, sin peticiones externas bloqueantes.
+- **Generación estática (SSG) completa**: todas las rutas del sitio (**71 páginas**) se prerenderizan en build con `generateStaticParams`, incluyendo fichas de proyectos, índices e informes en ES, EN y CA.
+- **Datos estructurados JSON-LD** (`Person` + `WebSite`) en el layout y `sitemap.xml` con `lastModified` y `x-default`; `Canonical` añadido en `public/.well-known/security.txt`.
+- **Terminal y motor físico blindados**: limpieza completa de temporizadores en `fieldEngine.js`, cancelación con `Ctrl+C` (`AbortController` en `curl`, parada limpia en `scan`/`glitch`/`collapse`), duración de `firewall-drop` corregida a `60 s` en `logs`, `defendGame.js` sin `innerHTML`, `base64` seguro en UTF-8, `cowsay` con salto de palabras largas y `ctf` con pre-rellenado de `submit FLAG{`.
+- **Estabilidad global**: `PageTransition` con temporizador de seguridad y cancelación de clics encadenados; `ParticleBackground` pausado en segundo plano y con paso temporal `dt` real (60/120/144 Hz); `ScrollProgress` visible sobre la cabecera fija (`z-index: 112`); `closestRoute` protegido frente a URLs mal codificadas (`/%E0%A4%A`); `CommandPalette` activo también en el 404 global y sin conflictos de `Escape`; contraste WCAG AA en `--faint` y enlace `skip-link`.
+
+**Experiencia de usuario en proyectos, fichas, informes y contacto.**
+- **Explorador de proyectos** (`ProjectsExplorer`) en `/proyectos` con pestañas por categoría (*Ciberseguridad y Sistemas*, *Aplicaciones*, *Web*) y buscador en tiempo real por título, descripción o stack.
+- **Ficha showcase en `/proyectos/[slug]`**: vista dedicada con captura ampliable, botones de acción priorizados, métricas, stack, acceso directo a informes y navegación anterior/siguiente.
+- **Informes técnicos mejorados**: índice interactivo `ReportToc` (lateral fijo en escritorio y desplegable en móvil), chips de tiempo de lectura y secciones, visor **Lightbox** (`EvidenceLightbox`) con zoom y teclado para todas las evidencias, `CodeBlock` con botón copiar, tablas accesibles (`<thead>` + `<th scope="col">`), sanitización `safeHref` y paginación secuencial entre informes.
+- **Sobre mí, Estudios y Contacto**: jerarquía semántica con un único `<h1>` por página, píldoras de disponibilidad, `OpsConsole` localizada en ES/EN/CA, escalonado real en `CapabilityCard`, listado `<ul>`/`<li>` en Estudios, botón **Copiar correo** en Contacto e icono SVG de LinkedIn preparado en `ContactLinks`.
+
+**Retirada de Sanity CMS y 0 vulnerabilidades.**
+- Se eliminaron `sanity`, `next-sanity`, `@sanity/image-url`, `/admin`, `/api/*`, `src/sanity/`, `scripts/seed-sanity.mjs` y `DisableDraftMode`. El contenido se gestiona directamente desde Git (`src/data/`).
+- Nuevo renderizador nativo de Portable Text en `src/components/PortableTextRenderer.jsx` sin dependencias externas.
+- Actualización a **Next.js `16.4.6`** y `npm audit fix`: de **1.178 a 382 paquetes** (-68 %) y de **35 vulnerabilidades (8 altas, 2 críticas) a 0**.
+
+**Cuatro nuevos proyectos integrados (ES, EN y CA).**
+- **COSMIC Desktop Styles v2** (`temas-linux-cosmic`) — suite de estilos, fondos animados y automatización para COSMIC Desktop / Pop!_OS 24.04.
+- **RepoPulse** (`analizador-repos`) — analizador visual de repositorios GitHub con React, TypeScript, Vite, score 0–100 y arquitectura Mermaid (con demo en Vercel).
+- **FluidLab 3D** (`fluidlab-3d`) — laboratorio interactivo de física y fluidos 3D con Three.js y WebGL2 (con demo en Vercel).
+- **SoundForge** (`soundforge-audio`) — suite local de audio con IA en FastAPI, React, Demucs y Shazamio para separación en stems y reconocimiento de canciones.
+- Añadidas 4 ilustraciones vectoriales `1200×750` en `public/assets/`, alias en la 404 y límite de 6 tarjetas en la fila secundaria de portada.
+
+**Modularización CSS y tests automatizados.**
+- `src/app/(website)/globals.css` se redujo de **1.794 a 435 líneas (-76 %)** al migrar los estilos de cabecera, hero, tarjetas, consola operativa, capacidades, estudios, contacto, transiciones, partículas y pie a sus respectivos `*.module.css`.
+- Añadida suite de pruebas unitarias con **Vitest** (`npm test`): **5 archivos y 30 tests** que validan `i18n/config`, `closestRoute`, `reportUtils`, `hero/commands` (incluidas las 3 flags del mini-CTF) e integridad de datos/assets en los tres idiomas.
+
 ## Próximas mejoras
 
 - Añadir aquí cada nuevo cambio con su fecha y una descripción breve.
@@ -248,7 +280,8 @@ Todo respeta el movimiento reducido: sin lluvia, glitch, minijuego ni animacione
 - [ ] **Activar el formulario de contacto (Formspree).** El código ya está publicado, pero el formulario no se ve hasta tener un ID.
   1. Entrar en [formspree.io](https://formspree.io) → **New form** → nombre «Portafolio Miguel», que envíe a `mpinedo@gmail.com`.
   2. Copiar la parte final de la dirección que da (`https://formspree.io/f/XXXXXXXX` → `XXXXXXXX`).
-  3. Ponerla en `formspreeId` dentro de `contactContent` (`src/data/portfolio.js`), o en Sanity → Contacto → «ID de Formspree».
+  3. Ponerla en `formspreeId` dentro de `contactContent` (`src/data/portfolio.js`) o en la variable de entorno `NEXT_PUBLIC_FORMSPREE_ID` en Vercel.
   4. Subir y enviar un mensaje de prueba desde `/contacto`. El primer envío puede pedir confirmar el formulario por email.
+- [ ] **Añadir el enlace real de LinkedIn** en `contactContent.links` (`src/data/portfolio.js`) usando `iconKey: 'linkedin'` (el icono SVG ya está implementado en `ContactLinks.jsx`).
 - [ ] **Poner la dirección miguelpinedo.vercel.app** (lo hace Miguel en Vercel): Project → Settings → Domains → *Add* `miguelpinedo.vercel.app`, y en la dirección antigua (`mi-portafolio-sepia-xi.vercel.app`) elegir *Redirect to* la nueva (308). El README ya usa la dirección nueva.
 - [ ] **Fechas de la experiencia en el CV y en la web.** En la web, se cambian en `experienceContent` (`src/data/portfolio.js`) y en las traducciones de `src/data/content/`. Cambiar «9 meses», «6 meses»… por mes y año de inicio y fin de cada trabajo, indicando si era de fines de semana (p. ej. `01/2026 – 06/2026 (fines de semana)`): La Bastilla, Finques Pardas, Simón Coll e Interim Group.

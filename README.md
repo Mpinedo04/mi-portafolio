@@ -127,22 +127,27 @@ sequenceDiagram
 | Proyecto | Descripción | Enlaces |
 | --- | --- | --- |
 | CyberProject MiniSOC SIEM | SIEM defensivo en Python y SQLite sin dependencias externas: API HTTP de ingesta, 7 reglas MITRE ATT&CK y consola web para analistas SOC | [Código](https://github.com/Mpinedo04/ciberproyect) |
+| COSMIC Desktop Styles v2 | Suite de temas y gestión visual para COSMIC Desktop (Pop!_OS 24.04 / Wayland): paleta, fondos animados, backups automáticos y script `install.sh` | [Código](https://github.com/Mpinedo04/temas-linux-personalizados) |
 | StagePlot Studio | App de pago: editor de stage plots en 3D para sonido en directo (patchbay, input list, ficha técnica) con backend en Supabase, licencias y control de dispositivos | [Caso de estudio](https://miguelpinedo.vercel.app/proyectos/stageplot-studio/informe/caso-stageplot-studio) · [Web](https://stageplot-studio.pages.dev/) · código privado |
+| RepoPulse | Analizador visual de repositorios GitHub con React, TypeScript y Vite: resumen ejecutivo, score de calidad 0–100, arquitectura Mermaid y soporte OAuth/PAT | [Demo](https://analizador-repos.vercel.app/) · [Código](https://github.com/Mpinedo04/analizador-repos) |
+| FluidLab 3D | Laboratorio interactivo de física y fluidos 3D con Three.js y WebGL2: 7 simuladores, controles de gravedad/viscosidad/presión y preset de calidad | [Demo](https://appvik.vercel.app/) · [Código](https://github.com/Mpinedo04/appvik) |
+| SoundForge | Suite local de audio con IA en Python (FastAPI + React + Demucs + Shazamio): separación de pistas en 4/6 stems, detección de BPM/tonalidad y reconocimiento de canciones | [Código](https://github.com/Mpinedo04/app-de-separacion-pistas-y-saber-cancion) |
 | Lavandería Miguel | Web para una lavandería de autoservicio: servicios, ubicación y contacto | [Demo](https://lavanderia-miguel.vercel.app/) · [Código](https://github.com/mpinedo04/lavanderia-miguel) |
 | Portafolio Raúl | Portafolio audiovisual para un filmmaker: perfil, proyectos, equipo y contacto | [Demo](https://portafolio-raul-sigma.vercel.app/) · [Código](https://github.com/mpinedo04/portafolio-raul) |
 | VideoBalls Analytics | Web de analítica para visualizar estadísticas y datos | [Demo](https://videoballs-analyticsraulmiguel2.vercel.app/) · [Código](https://github.com/mpinedo04/videoballs-analytics) |
 
 ## Sobre la web
 
-- **Next.js 16 con App Router**, desplegada en Vercel. Cada subida a `main` publica una versión nueva.
+- **Next.js 16 con App Router**, generación estática (SSG) y cabeceras de seguridad HTTP desplegada en Vercel. Cada subida a `main` publica una versión nueva.
 - **Tres idiomas**: español sin prefijo (`/proyectos`), inglés (`/en/proyectos`) y catalán (`/ca/proyectos`), con selector en la cabecera que mantiene la página. `src/proxy.js` reescribe las rutas sin prefijo a `/es` por dentro. Los textos de interfaz están en `src/i18n/ui.js` y las traducciones del contenido en `src/data/content/`. Los informes y casos de estudio solo están en español y en inglés y catalán se muestran con un aviso.
 - **Terminal interactiva en la portada**, con un motor físico propio (`src/components/hero/fieldEngine.js`): la ventana se arrastra, se lanza con inercia y se acopla sola, y las letras del titular reaccionan a ella (también se pueden coger y estirar con el ratón). Admite comandos como `help`, `whoami`, `neofetch`, `cd`, `nmap`, `logs`, `htop`, `scan`, `grep`, `matrix`, `glitch`, `lights off`, `encrypt`, `hire` o `sudo rm -rf /`, sugiere en gris mientras escribes y esconde un minijuego (`defend`) y un mini-CTF de tres flags (`ctf`).
 - **Búsqueda con Ctrl+K** (`src/components/CommandPalette.jsx`) para saltar a cualquier página, proyecto o caso de estudio, descargar el CV o cambiar de idioma.
 - **Detalles en toda la web** (`src/components/PageEffects.jsx`, `src/lib/fx/`): títulos que se descifran al aparecer, luz que sigue al puntero en las tarjetas, fondo con paquetes de datos y sonar, cifras que cuentan en la portada y una 404 que sugiere la página más parecida.
 - **`robots.txt`, `sitemap.xml` y `/.well-known/security.txt`** (RFC 9116).
-- **Contenido editable con Sanity** (opcional). Sin configurarlo, la web usa el contenido local de `src/data/`.
-- **Informes y casos de estudio** en JSON (Portable Text), con botón para imprimir o guardar en PDF: la guía y los tres informes del laboratorio SOC, y el caso de estudio de StagePlot Studio.
-- **Vista previa al compartir el enlace** (Open Graph): descripción propia por página e imagen generada en el build (`/og-image.png`).
+- **Contenido gestionado en Git (`src/data/`) sin CMS externo**: renderizador nativo de Portable Text en `src/components/PortableTextRenderer.jsx` (cero dependencias de CMS en producción).
+- **CSS Modules por componente** (`globals.css` solo conserva tokens, reset y utilidades compartidas) y **tests unitarios con Vitest** (`npm test`).
+- **Informes y casos de estudio** en JSON, con tabla de contenidos interactiva, visor lightbox de evidencias, botones de copia de código y botón para imprimir o guardar en PDF.
+- **Vista previa al compartir el enlace** (Open Graph): descripción propia por página e imagen generada en el build (`/og-image.png`), junto con datos estructurados JSON-LD.
 - **Redirecciones** desde las direcciones `.html` de la versión estática anterior, que se puede consultar en el historial de git.
 - **Accesibilidad**: los lectores de pantalla leen el texto real del hero y, con movimiento reducido activado, no hay física ni animaciones.
 - **Vercel Analytics** para las visitas.
@@ -159,29 +164,23 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000). El panel de edición está en `/admin` y muestra los pasos de configuración si todavía no hay un proyecto Sanity.
+Abre [http://localhost:3000](http://localhost:3000).
 
 | Script | Uso |
 | --- | --- |
 | `npm run dev` | Servidor de desarrollo |
 | `npm run build` · `npm start` | Build de producción y servidor |
 | `npm run lint` | ESLint |
-| `npm run seed:sanity` | Importa todo el contenido local a Sanity |
-| `npm run seed:informes` | Sube a Sanity solo la guía y los informes, sin tocar el resto |
+| `npm test` · `npm run test:watch` | Suite de pruebas unitarias con Vitest |
 
 ### Variables de entorno
 
-Todas son opcionales: sin ellas, la web funciona con el contenido local. Sanity solo alimenta la versión en español.
+Todas son opcionales: sin ellas, la web funciona con el contenido local de `src/data/`.
 
 | Variable | Para qué sirve |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | URL pública, usada en la vista previa al compartir. En Vercel, si falta, se usa la URL de producción |
 | `NEXT_PUBLIC_FORMSPREE_ID` | ID del formulario de contacto en Formspree (también se puede poner en `src/data/portfolio.js`) |
-| `NEXT_PUBLIC_SANITY_PROJECT_ID` · `NEXT_PUBLIC_SANITY_DATASET` | Proyecto y dataset de Sanity |
-| `NEXT_PUBLIC_SANITY_STUDIO_URL` | Dirección del Studio para la edición visual |
-| `SANITY_API_READ_TOKEN` | Vista previa de borradores (rol `Viewer`) |
-| `SANITY_API_WRITE_TOKEN` | Solo para los scripts `seed:*` |
-| `SANITY_REVALIDATE_SECRET` | Clave del webhook `POST /api/revalidate?secret=…`, que actualiza las páginas al publicar en Sanity |
 
 No compartas ni subas `.env.local`.
 
@@ -195,26 +194,23 @@ No compartas ni subas `.env.local`.
 │   └── config/                      fim_soc_lab.xml · sysmon-lab.xml
 ├── src/
 │   ├── app/(website)/[lang]/        páginas del sitio en cada idioma (App Router)
-│   ├── app/(admin)/admin/           Sanity Studio embebido
-│   ├── app/api/                     vista previa de borradores y revalidación
 │   ├── app/og-image.png/            imagen de vista previa al compartir
-│   ├── components/                  cabecera, tarjetas, transiciones…
+│   ├── components/                  cabecera, tarjetas, transiciones, renderizador de informes…
 │   ├── components/hero/             terminal interactiva, comandos, motor físico y minijuego
 │   ├── lib/fx/                      efectos: lluvia Matrix, confeti, linterna, avisos
 │   ├── data/                        contenido en español, informes y casos de estudio en JSON
 │   ├── data/content/                traducciones al inglés y al catalán
 │   ├── i18n/                        idiomas, rutas por idioma y textos de interfaz
-│   ├── lib/seo.js                   metadatos, Open Graph y versiones por idioma de cada página
-│   ├── proxy.js                     rutas sin prefijo → español
-│   └── sanity/                      cliente, consultas y esquemas
-├── scripts/seed-sanity.mjs          importa el contenido a Sanity
+│   ├── lib/                         SEO, utilidades de informes, resolución de rutas y fuentes
+│   └── proxy.js                     rutas sin prefijo → español
+├── vitest.config.mjs                configuración de pruebas unitarias
 ├── vercel.json                      indica a Vercel que el proyecto es Next.js
 └── MEJORAS-ULTIMAS.md               registro de cambios
 ```
 
 ## Tecnologías
 
-`Wazuh` · `Sysmon` · `Ubuntu Server` · `Windows 11` · `VirtualBox` · `Wireshark` · `PowerShell` · `Bash` · `MITRE ATT&CK` · `Next.js` · `React` · `Sanity` · `CSS Modules` · `Vercel` · `Supabase` · `Cloudflare Pages`
+`Wazuh` · `Sysmon` · `Ubuntu Server` · `Windows 11` · `VirtualBox` · `Wireshark` · `PowerShell` · `Bash` · `MITRE ATT&CK` · `Next.js` · `React` · `CSS Modules` · `Vitest` · `Vercel` · `Supabase` · `Cloudflare Pages`
 
 ## Autor
 

@@ -1,0 +1,60 @@
+.figure {
+  background: var(--bg2);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  margin: 1.8rem 0;
+  overflow: hidden;
+}
+
+.bar {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 0.8rem;
+  justify-content: space-between;
+  padding: 0.55rem 1rem;
+}
+
+.title {
+  color: var(--slate);
+  font: 0.78rem var(--mono);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copyBtn {
+  background: rgba(201, 168, 106, 0.06);
+  border: 1px solid rgba(201, 168, 106, 0.25);
+  border-radius: 6px;
+  color: var(--accent-strong);
+  cursor: pointer;
+  flex-shrink: 0;
+  font: 500 10.5px var(--mono);
+  letter-spacing: 0.08em;
+  padding: 0.24rem 0.6rem;
+  text-transform: uppercase;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.copyBtn:hover {
+  background: rgba(201, 168, 106, 0.16);
+  border-color: var(--accent-strong);
+  color: var(--white);
+}
+
+.copied {
+  background: rgba(133, 189, 161, 0.14);
+  border-color: rgba(133, 189, 161, 0.55);
+  color: var(--sage);
+}
+
+.pre {
+  color: var(--sage);
+  font: 0.86rem/1.65 var(--mono);
+  margin: 0;
+  overflow-x: auto;
+  padding: 1.1rem;
+}

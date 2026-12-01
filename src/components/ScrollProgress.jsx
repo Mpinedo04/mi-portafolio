@@ -1,21 +1,41 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { t } from '@/i18n/ui';
 import { useLang } from '@/i18n/useLang';
 import styles from './ScrollProgress.module.css';
 
 export default function ScrollProgress() {
+  const pathname = usePathname();
   const ui = t(useLang()).scroll;
   const [progress, setProgress] = useState(0);
+
   useEffect(() => {
-    const update = () => {
+    let raf = 0;
+    const read = () => {
+      raf = 0;
       const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
-      setProgress(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
+      setProgress(max > 2 ? Math.min(100, (window.scrollY / max) * 100) : 0);
     };
-    update(); window.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update);
-    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
-  }, []);
+    const schedule = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(read);
+    };
+    const resizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule);
+    resizeObserver?.observe(document.documentElement);
+    if (document.body) resizeObserver?.observe(document.body);
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      resizeObserver?.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [pathname]);
+
   const isComplete = progress >= 99.8;
 
   const backToTop = () => {
@@ -24,9 +44,9 @@ export default function ScrollProgress() {
   };
 
   return <>
-    <div className={styles.track} aria-hidden="true"><span style={{ transform: `scaleX(${progress / 100})` }}/></div>
+    <div className={styles.track} aria-hidden="true" data-no-print><span style={{ transform: `scaleX(${progress / 100})` }}/></div>
     {/* Al llegar al final, la barra superior se continúa por la derecha, abajo y la izquierda hasta cerrar el marco. */}
-    <div className={`${styles.frame} ${isComplete ? styles.frameVisible : ''}`}>
+    <div className={`${styles.frame} ${isComplete ? styles.frameVisible : ''}`} data-no-print>
       <span className={`${styles.edge} ${styles.edgeRight}`} aria-hidden="true"/>
       <span className={`${styles.edge} ${styles.edgeBottom}`} aria-hidden="true"/>
       <span className={`${styles.edge} ${styles.edgeLeft}`} aria-hidden="true"/>

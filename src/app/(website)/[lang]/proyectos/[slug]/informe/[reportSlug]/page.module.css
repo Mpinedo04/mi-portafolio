@@ -1,21 +1,51 @@
 .main { padding-top: 6rem; }
-.article { max-width: 940px; margin: 0 auto; padding: 2rem 3rem 5rem; position: relative; z-index: 1; }
-.title { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.15; margin: .7rem 0 1rem; }
-.breadcrumbs { align-items: center; color: var(--faint); display: flex; flex-wrap: wrap; font: 10px var(--mono); gap: .7rem; margin: 0 0 3rem; text-transform: uppercase; }
+.shell { margin: 0 auto; max-width: 960px; padding: 2rem 3rem 5rem; position: relative; z-index: 1; }
+.withSidebar { max-width: 1220px; }
+.article { min-width: 0; }
+.title { color: var(--white); font-family: var(--serif); font-size: clamp(2rem, 4.6vw, 3.3rem); font-weight: 400; letter-spacing: -0.015em; line-height: 1.15; margin: .7rem 0 1rem; }
+.metaBar { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.1rem; }
+.metaChip { background: rgba(201, 168, 106, 0.08); border: 1px solid rgba(201, 168, 106, 0.24); border-radius: 999px; color: var(--accent-strong); font: 500 10.5px var(--mono); letter-spacing: 0.08em; padding: 0.22rem 0.68rem; text-transform: uppercase; }
+.breadcrumbs { align-items: center; color: var(--faint); display: flex; flex-wrap: wrap; font: 10.5px var(--mono); gap: .7rem; margin: 0 0 2.4rem; text-transform: uppercase; }
 .breadcrumbs a { color: var(--accent); text-decoration: none; }
 .breadcrumbs a:hover { color: var(--accent-strong); }
-.back { border-top: 1px solid var(--border); margin-top: 3rem; padding-top: 2rem; }
-@media (max-width: 768px) { .article { padding: 1rem 1.4rem 3.5rem; } .main { padding-top: 5rem; } }
 .print { background: none; border: 1px solid var(--border-green); border-radius: 999px; color: var(--accent-strong); cursor: pointer; font: 10px var(--mono); letter-spacing: .08em; margin-left: auto; padding: .35rem .8rem; text-transform: uppercase; transition: background .2s, color .2s; }
 .print:hover { background: rgba(201, 168, 106, .12); color: var(--white); }
+.notice { background: rgba(201, 168, 106, .08); border: 1px solid rgba(201, 168, 106, .3); border-radius: 10px; color: var(--accent-strong); font-size: 14px; margin: .9rem 0 .4rem; padding: .7rem 1rem; }
+
+.desktopTocSlot { display: none; }
+.mobileTocSlot { display: block; }
+
+.pager { border-top: 1px solid var(--border); display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 3.2rem; padding-top: 2rem; }
+.pagerLink { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; color: inherit; display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem 1.25rem; text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
+.pagerLink:hover { border-color: var(--border-green); transform: translateY(-2px); }
+.pagerNext { text-align: right; }
+.pagerLabel { color: var(--accent); font: 600 10px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.pagerLink strong { color: var(--white); font-family: var(--serif); font-size: 1.02rem; font-weight: 450; }
+
+.back { border-top: 1px solid var(--border); margin-top: 2.2rem; padding-top: 2rem; }
+
+@media (min-width: 1180px) {
+  .withSidebar {
+    align-items: start;
+    column-gap: 3.2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+
+  .mobileTocSlot { display: none; }
+  .desktopTocSlot { display: block; }
+}
+
+@media (max-width: 768px) {
+  .shell { padding: 1rem 1.4rem 3.5rem; }
+  .main { padding-top: 6.8rem; }
+  .pager { grid-template-columns: 1fr; }
+  .pagerNext { text-align: left; }
+}
 
 @media print {
   .main { padding-top: 0; }
-  .article { max-width: none; padding: 0; }
-  .breadcrumbs, .back { display: none; }
+  .shell { display: block; max-width: none; padding: 0; }
+  .breadcrumbs, .back, .notice, .metaBar, .mobileTocSlot, .desktopTocSlot, .pager { display: none !important; }
   .title { color: #111; }
 }
-
-/* Aviso en inglés y catalán: el documento solo está en español */
-.notice { background: rgba(201, 168, 106, .08); border: 1px solid rgba(201, 168, 106, .3); border-radius: 10px; color: var(--accent-strong); font-size: 14px; margin: .9rem 0 .4rem; padding: .7rem 1rem; }
-@media print { .notice { display: none; } }

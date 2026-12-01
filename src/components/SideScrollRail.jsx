@@ -15,9 +15,11 @@ export default function SideScrollRail() {
   const [metrics, setMetrics] = useState(initialMetrics);
 
   useEffect(() => {
+    let active = true;
     let frame = 0;
     const readMetrics = () => {
       frame = 0;
+      if (!active) return;
       const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
       const thumbRatio = maxScroll > 0 ? clamp(window.innerHeight / document.documentElement.scrollHeight, 0.07, 0.42) : 1;
       setMetrics({
@@ -28,7 +30,7 @@ export default function SideScrollRail() {
       });
     };
     const scheduleUpdate = () => {
-      if (frame) return;
+      if (!active || frame) return;
       frame = window.requestAnimationFrame(readMetrics);
     };
     const resizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(scheduleUpdate);
@@ -41,6 +43,7 @@ export default function SideScrollRail() {
     scheduleUpdate();
 
     return () => {
+      active = false;
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', scheduleUpdate);
       resizeObserver?.disconnect();
@@ -49,6 +52,7 @@ export default function SideScrollRail() {
   }, []);
 
   const scrollToProgress = (progress) => {
+    if (!Number.isFinite(progress)) return;
     window.scrollTo({
       top: clamp(progress) * metrics.maxScroll,
       behavior: 'instant',
@@ -58,8 +62,8 @@ export default function SideScrollRail() {
   const handleTrackPointerDown = (event) => {
     if (event.target.closest('[data-scroll-thumb]')) return;
     const bounds = railRef.current?.getBoundingClientRect();
-    if (!bounds || metrics.maxScroll <= 0) return;
     const usableTrack = 1 - metrics.thumbRatio;
+    if (!bounds || metrics.maxScroll <= 0 || usableTrack <= 0) return;
     const pointerProgress = (event.clientY - bounds.top) / bounds.height;
     scrollToProgress((pointerProgress - metrics.thumbRatio / 2) / usableTrack);
   };
@@ -74,8 +78,8 @@ export default function SideScrollRail() {
   const handleThumbPointerMove = (event) => {
     if (dragRef.current?.pointerId !== event.pointerId) return;
     const bounds = railRef.current?.getBoundingClientRect();
-    if (!bounds || metrics.maxScroll <= 0) return;
     const usableTrack = 1 - metrics.thumbRatio;
+    if (!bounds || metrics.maxScroll <= 0 || usableTrack <= 0) return;
     const thumbTop = (event.clientY - bounds.top - dragRef.current.offset) / bounds.height;
     scrollToProgress(thumbTop / usableTrack);
   };
@@ -109,7 +113,7 @@ export default function SideScrollRail() {
   const thumbSize = metrics.thumbRatio * 100;
   const thumbTop = metrics.progress * (100 - thumbSize);
 
-  return <div className={styles.widget} aria-label={ui.rail}>
+  return <div className={styles.widget} aria-label={ui.rail} data-no-print>
     <div className={styles.rail} ref={railRef} onPointerDown={handleTrackPointerDown}>
       <span className={styles.railLine} aria-hidden="true"/>
       <span className={`${styles.marker} ${styles.markerTop}`} aria-hidden="true"/>

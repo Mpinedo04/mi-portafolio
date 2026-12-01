@@ -24,6 +24,6 @@ export function proxy(request) {
 }
 
 export const config = {
-  // Fuera quedan el panel de Sanity, las API, los archivos internos de Next y cualquier archivo con extensión.
-  matcher: ['/((?!api|admin|_next|_vercel|og-image\\.png|assets|config|.*\\..*).*)'],
+  // Fuera quedan los archivos internos de Next y cualquier archivo con extensión.
+  matcher: ['/((?!_next|_vercel|og-image\\.png|assets|config|.*\\..*).*)'],
 };

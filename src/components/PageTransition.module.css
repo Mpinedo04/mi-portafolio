@@ -1,1 +1,99 @@
-.root { min-height: 100vh; position: relative; }
+.root {
+  min-height: 100vh;
+  position: relative;
+}
+
+:global(body.page-is-leaving) main,
+:global(body.page-is-leaving) header nav,
+:global(body.page-is-leaving) footer {
+  filter: blur(2px);
+  transform: scale(0.994);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+/* Transición entre páginas: una cortina rápida con el nombre del destino */
+.curtain {
+  align-items: center;
+  background: rgba(10, 14, 22, 0.97);
+  clip-path: inset(0 100% 0 0);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  pointer-events: none;
+  position: fixed;
+  transition: clip-path 0.26s cubic-bezier(0.65, 0, 0.35, 1);
+  z-index: 999;
+}
+
+.curtain::after {
+  background: linear-gradient(180deg, transparent, rgba(201, 168, 106, 0.75), transparent);
+  content: "";
+  height: 100%;
+  position: absolute;
+  right: -10px;
+  top: 0;
+  width: 2px;
+}
+
+.active {
+  clip-path: inset(0 0 0 0);
+}
+
+.panel {
+  align-items: center;
+  animation: transitionIn 0.18s ease-out 0.06s both;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.label {
+  color: var(--white);
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.line {
+  background: rgba(201, 168, 106, 0.15);
+  border-radius: 2px;
+  height: 2px;
+  overflow: hidden;
+  position: relative;
+  width: 140px;
+}
+
+.line::before {
+  animation: transitionFill 0.2s cubic-bezier(0.5, 0, 0.2, 1) both;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong), var(--sage));
+  box-shadow: 0 0 12px rgba(226, 200, 147, 0.7);
+  content: "";
+  inset: 0;
+  position: absolute;
+  transform-origin: left;
+}
+
+@keyframes transitionIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes transitionFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain,
+  :global(body.page-is-leaving) main,
+  :global(body.page-is-leaving) header nav,
+  :global(body.page-is-leaving) footer {
+    transition: none;
+  }
+
+  .panel,
+  .line::before {
+    animation: none;
+  }
+}

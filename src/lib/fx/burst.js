@@ -12,11 +12,18 @@ export function burst({ x, y, count = 110, spread = 1, reducedMotion = false } =
   const canvas = document.createElement('canvas');
   canvas.className = 'fx-canvas fx-burst';
   canvas.setAttribute('aria-hidden', 'true');
+  canvas.setAttribute('data-no-print', '');
   document.body.appendChild(canvas);
   const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    canvas.remove();
+    return Promise.resolve(false);
+  }
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
   const width = window.innerWidth;
   const height = window.innerHeight;
+  const originX = Number.isFinite(x) ? x : width / 2;
+  const originY = Number.isFinite(y) ? y : height / 2;
   canvas.width = Math.floor(width * ratio);
   canvas.height = Math.floor(height * ratio);
   canvas.style.width = `${width}px`;
@@ -27,7 +34,7 @@ export function burst({ x, y, count = 110, spread = 1, reducedMotion = false } =
     const angle = between(-Math.PI * 0.95, -Math.PI * 0.05);
     const speed = between(320, 980) * spread;
     return {
-      x, y,
+      x: originX, y: originY,
       vx: Math.cos(angle) * speed + between(-60, 60),
       vy: Math.sin(angle) * speed,
       rot: between(0, Math.PI * 2),

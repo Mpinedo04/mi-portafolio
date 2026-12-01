@@ -24,7 +24,7 @@ let greeted = false;
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Revela el texto de izquierda a derecha a partir de caracteres al azar. Solo toca nodos de texto
-// y los deja exactamente como estaban al terminar (o al cancelar).
+// y los deja exactamente como estaban al terminar (o al cancelar), conservando aria-label para lectores.
 function scramble(element) {
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   const nodes = [];
@@ -32,8 +32,11 @@ function scramble(element) {
   if (!nodes.length) return () => {};
   const originals = nodes.map((node) => node.nodeValue);
   const total = originals.reduce((sum, text) => sum + text.length, 0);
-  const duration = Math.min(950, 320 + total * 16);
+  const duration = Math.min(900, 300 + total * 14);
   const start = performance.now();
+  const hadAriaLabel = element.hasAttribute('aria-label');
+  const fullText = element.textContent || '';
+  if (!hadAriaLabel && fullText.trim()) element.setAttribute('aria-label', fullText.trim());
   let raf = 0;
   let done = false;
   element.setAttribute('data-scrambling', '');
@@ -44,6 +47,7 @@ function scramble(element) {
     window.cancelAnimationFrame(raf);
     nodes.forEach((node, index) => { if (node.nodeValue !== originals[index]) node.nodeValue = originals[index]; });
     element.removeAttribute('data-scrambling');
+    if (!hadAriaLabel) element.removeAttribute('aria-label');
   };
 
   const frame = (now) => {
@@ -86,7 +90,7 @@ export default function PageEffects() {
     // Se espera a que acabe la cortina de la transición.
     const timer = window.setTimeout(() => {
       document.querySelectorAll(SCRAMBLE_TARGETS).forEach((element) => {
-        if (!element.closest('#hero')) observer.observe(element);
+        if (!element.closest('#hero') && !element.hasAttribute('data-no-scramble')) observer.observe(element);
       });
     }, 60);
     return () => {
@@ -105,7 +109,8 @@ export default function PageEffects() {
     const paint = () => {
       raf = 0;
       const event = lastEvent;
-      const card = event.target.closest?.('.project-card, .capability-card') || null;
+      if (!event) return;
+      const card = event.target?.closest?.('.project-card, .capability-card') || null;
       if (card !== current) { clear(current); current = card; }
       if (!card) return;
       const rect = card.getBoundingClientRect();
@@ -117,10 +122,19 @@ export default function PageEffects() {
       lastEvent = event;
       if (!raf) raf = window.requestAnimationFrame(paint);
     };
+    const onLeave = () => {
+      lastEvent = null;
+      clear(current);
+      current = null;
+    };
     document.addEventListener('pointermove', onMove, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onLeave);
+    window.addEventListener('blur', onLeave);
     return () => {
       window.cancelAnimationFrame(raf);
       document.removeEventListener('pointermove', onMove);
+      document.documentElement.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('blur', onLeave);
       clear(current);
     };
   }, []);
@@ -146,14 +160,14 @@ export default function PageEffects() {
       }
     };
 
-    let step = 0;
+    const buffer = [];
     let rain = null;
     const onKey = (event) => {
-      if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
-      const key = event.key.toLowerCase();
-      step = key === KONAMI[step] ? step + 1 : key === KONAMI[0] ? 1 : 0;
-      if (step < KONAMI.length) return;
-      step = 0;
+      if (event.target?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+      buffer.push(event.key.toLowerCase());
+      if (buffer.length > KONAMI.length) buffer.shift();
+      if (buffer.length !== KONAMI.length || buffer.some((key, index) => key !== KONAMI[index])) return;
+      buffer.length = 0;
       toast(ui.konami);
       if (reducedMotion() || rain) return;
       rain = matrixRain({ duration: 6500 });
@@ -165,6 +179,7 @@ export default function PageEffects() {
     return () => {
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('keydown', onKey);
+      rain?.stop();
       if (savedTitle !== null) document.title = savedTitle;
     };
   }, [lang]);

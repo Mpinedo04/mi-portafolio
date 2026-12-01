@@ -31,7 +31,7 @@ export default function ContactForm({ formId, lang = 'es' }) {
     }
   };
 
-  return <form className={styles.form} onSubmit={submit}>
+  return <form className={styles.form} onSubmit={submit} aria-busy={status === 'sending'}>
     <input type="hidden" name="_subject" value={ui.subject}/>
     {/* Trampa para bots: los humanos no ven este campo y Formspree descarta lo que lo rellena */}
     <input type="text" name="_gotcha" className={styles.trap} tabIndex={-1} autoComplete="off" aria-hidden="true"/>
@@ -57,7 +57,7 @@ export default function ContactForm({ formId, lang = 'es' }) {
       <button type="submit" className="btn-primary" disabled={status === 'sending'}>
         {status === 'sending' ? ui.sending : ui.send}
       </button>
-      <p className={styles.status} role="status" data-status={status}>{status === 'idle' || status === 'sending' ? '' : ui[status]}</p>
+      <p className={styles.status} role="status" aria-live="polite" data-status={status}>{status === 'idle' || status === 'sending' ? '' : ui[status]}</p>
     </div>
   </form>;
 }
