@@ -1,14 +1,15 @@
 .card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(14px);
+  background-color: var(--bg2);
+  border: 1px solid rgba(214, 222, 235, 0.11);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
   display: grid;
-  grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1fr);
+  grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1fr);
   min-width: 0;
   overflow: hidden;
   position: relative;
-  transition: border-color 0.35s, box-shadow 0.35s;
+  transition: border-color 0.35s, box-shadow 0.35s, transform 0.3s ease;
 }
 
 :global(.capabilities-motion-ready) .card {
@@ -65,13 +66,19 @@
 
 .card:hover {
   border-color: var(--border-green);
-  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.32);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
 }
 
 .visual {
-  background: var(--bg3);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(201, 168, 106, 0.06), transparent 68%),
+    radial-gradient(rgba(214, 222, 235, 0.08) 1px, transparent 1px),
+    rgba(9, 13, 22, 0.72);
+  background-size: auto, 22px 22px, auto;
   min-height: 100%;
   overflow: hidden;
+  padding: 0.75rem;
   position: relative;
 }
 

@@ -110,7 +110,7 @@ export default function PageEffects() {
       raf = 0;
       const event = lastEvent;
       if (!event) return;
-      const card = event.target?.closest?.('.project-card, .capability-card') || null;
+      const card = event.target?.closest?.('.project-card, .capability-card, .spotlight-card') || null;
       if (card !== current) { clear(current); current = card; }
       if (!card) return;
       const rect = card.getBoundingClientRect();

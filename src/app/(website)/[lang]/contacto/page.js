@@ -27,17 +27,19 @@ export default async function ContactPage({ params }) {
 
   return <main id="main-content" className="page-main">
     <section id="contacto" className={`page-section ${styles.section}`}>
-      <p className="section-label">{contactContent.sectionLabel}</p>
-      <h1 className="page-title">{contactContent.title}</h1>
-      <p className="availability-pill availability-center"><span className="availability-dot" aria-hidden="true"/>{ui.contact.availability}</p>
-      <p className={styles.subtitle}>{contactContent.subtitle}</p>
-      {formId && <ContactForm formId={formId} lang={lang}/>}
-      {formId && email && <p className={styles.or}>{ui.contact.orWrite}</p>}
-      {email && <div className={styles.ctaRow}>
-        <a className="btn-primary" href={withSubject(cleanEmailUrl, ui.form.subject)}>{email.label}</a>
-        {plainEmail && <CopyEmailButton email={plainEmail} label={ui.contact.copyEmail} copiedLabel={ui.contact.copiedEmail}/>}
-      </div>}
-      <ContactLinks links={otherLinks}/>
+      <div className={`spotlight-card ${styles.card}`}>
+        <p className="section-label">{contactContent.sectionLabel}</p>
+        <h1 className="page-title">{contactContent.title}</h1>
+        <p className="availability-pill availability-center"><span className="availability-dot" aria-hidden="true"/>{ui.contact.availability}</p>
+        <p className={styles.subtitle}>{contactContent.subtitle}</p>
+        {formId && <ContactForm formId={formId} lang={lang}/>}
+        {formId && email && <p className={styles.or}>{ui.contact.orWrite}</p>}
+        {email && <div className={styles.ctaRow}>
+          <a className="btn-primary" href={withSubject(cleanEmailUrl, ui.form.subject)}>{email.label}</a>
+          {plainEmail && <CopyEmailButton email={plainEmail} label={ui.contact.copyEmail} copiedLabel={ui.contact.copiedEmail}/>}
+        </div>}
+        <ContactLinks links={otherLinks}/>
+      </div>
     </section>
   </main>;
 }

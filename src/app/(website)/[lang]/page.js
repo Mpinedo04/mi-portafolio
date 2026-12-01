@@ -24,11 +24,17 @@ export default async function HomePage({ params }) {
     <StatsStrip items={homeContent.stats} lang={lang} label={ui.home.statsLabel}/>
     <FeaturedProject projects={projectsWithReports} lang={lang}/>
     <section className={styles.intro}>
-      <div className={styles.introInner}>
-        <p className="section-label">{ui.home.profileLabel}</p>
-        <h2>{homeContent.introTitle}</h2>
-        <p className={styles.copy}>{homeContent.introBody}</p>
-        <Link className={styles.more} href={localePath(lang, '/sobre-mi')}>{ui.home.seeProfile}</Link>
+      <div className={`spotlight-card ${styles.introCard}`}>
+        <div className={styles.introHead}>
+          <p className="section-label">{ui.home.profileLabel}</p>
+          <h2>{homeContent.introTitle}</h2>
+        </div>
+        <div className={styles.introBody}>
+          <p className={styles.copy}>{homeContent.introBody}</p>
+          <div className={styles.introCta}>
+            <Link className="btn-primary" href={localePath(lang, '/sobre-mi')}>{ui.home.seeProfile}</Link>
+          </div>
+        </div>
       </div>
     </section>
   </main>;

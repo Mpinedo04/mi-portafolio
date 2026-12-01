@@ -1,21 +1,59 @@
 .section {
+  align-items: center;
   background: transparent;
   border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
   text-align: center;
 }
 
+.card {
+  backdrop-filter: blur(18px);
+  background-color: var(--bg2);
+  border: 1px solid rgba(214, 222, 235, 0.12);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  margin: 0 auto;
+  max-width: 780px;
+  overflow: hidden;
+  padding: 3.6rem 3rem 3.4rem;
+  position: relative;
+  width: 100%;
+}
+
+.card::before {
+  background: linear-gradient(90deg, transparent 8%, var(--accent-strong) 45%, rgba(133, 189, 161, 0.55) 75%, transparent 92%);
+  content: "";
+  height: 2px;
+  left: 0;
+  opacity: 0.78;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.card :global(.section-label) {
+  justify-content: center;
+}
+
+.card :global(.section-label)::after {
+  display: none;
+}
+
 .subtitle {
-  color: var(--slate);
-  font-size: 15px;
-  margin: 0 auto 2.5rem;
-  max-width: 500px;
+  color: var(--light);
+  font-size: 15.5px;
+  line-height: 1.85;
+  margin: 0 auto 2.4rem;
+  max-width: 520px;
 }
 
 .or {
   color: var(--faint);
-  font-size: 12px;
-  letter-spacing: 1.6px;
-  margin: 2.6rem 0 1.1rem;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  margin: 2.5rem 0 1.2rem;
   text-transform: uppercase;
 }
 
@@ -23,6 +61,13 @@
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem;
+  gap: 0.95rem;
   justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .card {
+    border-radius: 18px;
+    padding: 2.4rem 1.4rem 2.2rem;
+  }
 }

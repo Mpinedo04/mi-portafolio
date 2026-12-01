@@ -5,7 +5,7 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 1rem;
   list-style: none;
-  max-width: 800px;
+  max-width: 880px;
 }

@@ -60,7 +60,8 @@ export default function StatsStrip({ items = [], lang = 'es', label }) {
 
   return <section className={styles.strip} aria-label={label}>
     <ul className={styles.list} ref={rootRef}>
-      {items.map((item) => <li className={styles.item} key={item.label}>
+      {items.map((item, index) => <li className={styles.item} key={item.label}>
+        <span className={styles.index} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
         <p className={styles.value}>
           {item.prefix && <span className={styles.affix}>{item.prefix}</span>}
           <span data-count={item.value} data-decimals={item.decimals || 0}>{format(item)}</span>

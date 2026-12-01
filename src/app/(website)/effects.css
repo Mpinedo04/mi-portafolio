@@ -272,8 +272,11 @@ html.is-plucking * {
 /* ---------- luz que sigue al puntero en las tarjetas ---------- */
 
 .project-card,
-.capability-card {
-  background-image: radial-gradient(560px circle at var(--mx, -999px) var(--my, -999px), rgba(201, 168, 106, 0.08), transparent 42%);
+.capability-card,
+.spotlight-card {
+  background-image:
+    radial-gradient(620px circle at var(--mx, -999px) var(--my, -999px), rgba(235, 212, 164, 0.1), rgba(133, 189, 161, 0.03) 34%, transparent 56%),
+    var(--surface);
 }
 
 /* ---------- títulos que se descifran al aparecer ---------- */

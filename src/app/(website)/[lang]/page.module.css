@@ -1,8 +1,86 @@
-.main { position: relative; z-index: 1; }
-.intro { border-top: 1px solid var(--border); padding-top: 4.5rem; padding-bottom: 5.5rem; }
-.introInner { max-width: 780px; margin: 0 auto; }
-.intro h2 { margin-bottom: 1.25rem; text-transform: lowercase; }
-.copy { max-width: 650px; color: var(--slate); font-size: 16px; line-height: 1.9; }
-@media (max-width: 768px) { .intro { padding: 3.5rem 1.4rem; } }
-.more { color: var(--accent-strong); display: inline-block; font-size: 12px; letter-spacing: .12em; margin-top: 1.6rem; text-decoration: none; text-transform: uppercase; }
-.more:hover { color: var(--white); }
+.main {
+  position: relative;
+  z-index: 1;
+}
+
+.intro {
+  border-top: 1px solid var(--border);
+  padding-bottom: 6rem;
+  padding-top: 5rem;
+  position: relative;
+}
+
+.intro::before {
+  background: linear-gradient(90deg, transparent 10%, rgba(201, 168, 106, 0.24) 50%, transparent 90%);
+  content: "";
+  height: 1px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: -1px;
+}
+
+.introCard {
+  align-items: center;
+  backdrop-filter: blur(16px);
+  background-color: var(--bg2);
+  border: 1px solid rgba(214, 222, 235, 0.12);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 2.6rem 4rem;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  overflow: hidden;
+  padding: 3.4rem 3.6rem;
+  position: relative;
+}
+
+.introCard::before {
+  background: linear-gradient(90deg, transparent, var(--accent-strong) 35%, rgba(133, 189, 161, 0.5) 70%, transparent);
+  content: "";
+  height: 1.5px;
+  left: 0;
+  opacity: 0.7;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.introHead h2 {
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  line-height: 1.1;
+  margin-bottom: 0;
+}
+
+.introBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.copy {
+  color: var(--light);
+  font-size: 16px;
+  line-height: 1.88;
+}
+
+.introCta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (max-width: 860px) {
+  .introCard {
+    gap: 1.8rem;
+    grid-template-columns: 1fr;
+    padding: 2.3rem 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .intro {
+    padding: 3.5rem 1.5rem 4.5rem;
+  }
+}

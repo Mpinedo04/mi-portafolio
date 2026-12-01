@@ -1,16 +1,18 @@
 .console {
   align-items: center;
-  background: rgba(13, 18, 28, 0.72);
-  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  background: var(--surface);
+  border: 1px solid rgba(214, 222, 235, 0.12);
   border-radius: 999px;
+  box-shadow: var(--shadow-card);
   display: grid;
   font-size: 10px;
   gap: 1.2rem;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  margin: -1.4rem 0 1.6rem;
-  min-height: 46px;
+  margin: -1.2rem 0 1.9rem;
+  min-height: 48px;
   overflow: hidden;
-  padding: 0.65rem 1.2rem;
+  padding: 0.68rem 1.35rem;
   position: relative;
 }
 

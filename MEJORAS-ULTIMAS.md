@@ -271,6 +271,11 @@ Todo respeta el movimiento reducido: sin lluvia, glitch, minijuego ni animacione
 - `src/app/(website)/globals.css` se redujo de **1.794 a 435 líneas (-76 %)** al migrar los estilos de cabecera, hero, tarjetas, consola operativa, capacidades, estudios, contacto, transiciones, partículas y pie a sus respectivos `*.module.css`.
 - Añadida suite de pruebas unitarias con **Vitest** (`npm test`): **5 archivos y 30 tests** que validan `i18n/config`, `closestRoute`, `reportUtils`, `hero/commands` (incluidas las 3 flags del mini-CTF) e integridad de datos/assets en los tres idiomas.
 
+**Rediseño visual editorial (obsidiana, oro champán y cristal).**
+- Raíl editorial centrado (`--rail: 1260px`) en todas las secciones, cabecera y pie; atmósfera multicapa con grano editorial sutil, superficies de cristal obsidiana con bisel especular (`--surface`, `--inset-light`), botones con reflejo diagonal y foco dinámico del puntero extendido a las tarjetas destacadas (`.spotlight-card`).
+- Portada renovada tras el hero: `StatsStrip` en cápsula de cristal con numerales metálicos e índices `01–04`, escaparate principal con viñeta de fusión e informes numerados, rejilla bento simétrica 3×2 para proyectos secundarios y tarjeta editorial de cierre en dos columnas.
+- Acabado unificado en Proyectos (barra de filtros en cristal y enlaces en píldora), Sobre mí (tarjetas de habilidades con barra dorada reactiva y línea de tiempo en tarjetas), Estudios (dosier con píldoras de año) y Contacto (tarjeta central con enlaces en píldora).
+
 ## Próximas mejoras
 
 - Añadir aquí cada nuevo cambio con su fecha y una descripción breve.

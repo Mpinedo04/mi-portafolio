@@ -5,18 +5,30 @@
 
 .nav {
   align-items: center;
-  background: rgba(10, 14, 22, 0.86);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
+  background: rgba(7, 11, 18, 0.78);
+  backdrop-filter: blur(18px) saturate(1.25);
+  border-bottom: 1px solid rgba(214, 222, 235, 0.08);
+  box-shadow: 0 12px 40px -20px rgba(0, 0, 0, 0.7);
   display: flex;
   justify-content: space-between;
   left: 0;
   min-height: 70px;
-  padding: 1.1rem 4rem;
+  padding: 1.05rem max(4rem, calc((100% - var(--rail)) / 2));
   position: fixed;
   right: 0;
   top: 0;
   z-index: 100;
+}
+
+.nav::after {
+  background: linear-gradient(90deg, transparent 8%, rgba(201, 168, 106, 0.22) 32%, rgba(235, 212, 164, 0.34) 50%, rgba(133, 189, 161, 0.16) 68%, transparent 92%);
+  bottom: -1px;
+  content: "";
+  height: 1px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
 }
 
 .left {
@@ -312,15 +324,37 @@
   font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 2.5px;
+  padding-bottom: 4px;
+  position: relative;
   text-decoration: none;
   text-transform: uppercase;
   transition: color 0.2s;
   white-space: nowrap;
 }
 
+.menu a::after {
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  bottom: 0;
+  content: "";
+  height: 1.5px;
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  transform: scaleX(0.35);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+}
+
 .menu a:hover,
 .menu a.navActive {
   color: var(--accent-strong);
+}
+
+.menu a:hover::after,
+.menu a.navActive::after {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 /* Anchos intermedios: el menú necesita más sitio */
