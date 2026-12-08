@@ -45,10 +45,10 @@
 }
 
 .pulse {
-  animation: pulse 1.45s ease-out infinite;
-  background: var(--sage);
+  animation: pulse 2.2s ease-out infinite;
+  background: var(--accent-strong);
   border-radius: 50%;
-  box-shadow: 0 0 0 0 rgba(133, 189, 161, 0.5);
+  box-shadow: 0 0 0 0 rgba(235, 212, 164, 0.45);
   height: 6px;
   width: 6px;
 }
@@ -89,11 +89,11 @@
 
 @keyframes pulse {
   70% {
-    box-shadow: 0 0 0 8px rgba(133, 189, 161, 0);
+    box-shadow: 0 0 0 7px rgba(235, 212, 164, 0);
   }
 
   100% {
-    box-shadow: 0 0 0 0 rgba(133, 189, 161, 0);
+    box-shadow: 0 0 0 0 rgba(235, 212, 164, 0);
   }
 }
 

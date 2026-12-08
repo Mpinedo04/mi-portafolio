@@ -56,12 +56,15 @@
 }
 
 .controlBtn {
+  align-items: center;
   background: rgba(201, 168, 106, 0.06);
   border: 1px solid rgba(201, 168, 106, 0.25);
   border-radius: 999px;
   color: var(--light);
   cursor: pointer;
+  display: inline-flex;
   font: 500 10.5px var(--mono);
+  gap: 0.35rem;
   letter-spacing: 0.06em;
   padding: 0.28rem 0.7rem;
   text-decoration: none;
@@ -96,6 +99,13 @@
   border-color: rgba(255, 98, 91, 0.65);
 }
 
+.stageWrap {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
 .stage {
   align-items: center;
   display: flex;
@@ -103,7 +113,7 @@
   justify-content: center;
   min-height: 260px;
   overflow: auto;
-  padding: 1rem 3.4rem;
+  padding: 1rem 3.8rem;
   position: relative;
 }
 
@@ -123,6 +133,8 @@
 
 .stageZoomed .imageTrigger {
   cursor: zoom-out;
+  flex-shrink: 0;
+  width: 160%;
 }
 
 .imgFit {
@@ -137,22 +149,22 @@
 .imgZoomed {
   border-radius: 6px;
   display: block;
+  height: auto;
   max-width: none;
-  width: 160%;
+  width: 100%;
 }
 
 .navBtn {
   align-items: center;
-  background: rgba(10, 14, 22, 0.85);
+  background: rgba(10, 14, 22, 0.88);
   border: 1px solid rgba(201, 168, 106, 0.35);
   border-radius: 999px;
   color: var(--accent-strong);
   cursor: pointer;
   display: flex;
-  font-size: 24px;
   height: 40px;
   justify-content: center;
-  position: fixed;
+  position: absolute;
   top: 50%;
   transform: translateY(-50%);
   transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
@@ -166,8 +178,8 @@
   color: var(--white);
 }
 
-.prevBtn { left: 1.5rem; }
-.nextBtn { right: 1.5rem; }
+.prevBtn { left: 0.9rem; }
+.nextBtn { right: 0.9rem; }
 
 .caption {
   border-top: 1px solid var(--border);
@@ -196,13 +208,16 @@
 }
 
 .zoomBadge {
+  align-items: center;
   backdrop-filter: blur(8px);
   background: rgba(10, 14, 22, 0.86);
   border: 1px solid rgba(201, 168, 106, 0.42);
   border-radius: 999px;
   bottom: 0.9rem;
   color: var(--accent-strong);
+  display: inline-flex;
   font: 500 10.5px var(--mono);
+  gap: 0.38rem;
   letter-spacing: 0.06em;
   opacity: 0;
   padding: 0.32rem 0.72rem;
@@ -221,6 +236,16 @@
 @media (max-width: 768px) {
   .overlay { padding: 0.75rem; }
   .stage { padding: 0.75rem; }
-  .prevBtn { left: 0.6rem; }
-  .nextBtn { right: 0.6rem; }
+  .prevBtn { left: 0.55rem; }
+  .nextBtn { right: 0.55rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controlBtn,
+  .closeBtn,
+  .navBtn,
+  .thumbBtn img,
+  .zoomBadge {
+    transition: none;
+  }
 }

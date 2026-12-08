@@ -27,7 +27,7 @@ export default function Header({ settings, lang = 'es' }) {
 
   return <header className={styles.wrap} data-no-print>
     <a className="skip-link" href="#main-content">{ui.header.skip}</a>
-    <nav className={styles.nav} aria-label="Principal">
+    <nav className={styles.nav} aria-label={ui.header.nav}>
       <Link className={`nav-logo ${styles.logo}`} href={localePath(lang, '/')} aria-label={`${ui.header.home} - ${brand}`}>
         <span className={styles.logoMark} aria-hidden="true"/>
         <span className={styles.logoName}>
@@ -44,7 +44,7 @@ export default function Header({ settings, lang = 'es' }) {
 
       <div className={styles.actions}>
         {/* Lupa minimalista: al pasar el ratón o enfocar despliega suavemente el atajo Ctrl K / ⌘K */}
-        <button type="button" className={styles.search} onClick={() => window.dispatchEvent(new CustomEvent('portfolio:palette'))} aria-label={ui.header.search} title={`${ui.header.search} · ${shortcut}`}>
+        <button type="button" className={styles.search} onClick={() => window.dispatchEvent(new CustomEvent('portfolio:palette'))} aria-label={ui.header.search}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
           <kbd className={styles.searchKey}>{shortcut}</kbd>
         </button>

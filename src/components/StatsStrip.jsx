@@ -45,7 +45,7 @@ export default function StatsStrip({ items = [], lang = 'es', label }) {
         timeouts.push(window.setTimeout(() => frames.push(window.requestAnimationFrame(frame)), delay));
       });
       root.classList.add(styles.live);
-    }, { threshold: 0.5 });
+    }, { threshold: 0.25 });
     observer.observe(root);
     return () => {
       observer.disconnect();

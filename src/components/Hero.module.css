@@ -662,10 +662,6 @@
   transition-property: color, background, border-color, box-shadow, transform, filter;
 }
 
-:global(header nav ul a) {
-  display: inline-block;
-}
-
 :global([data-scan]) {
   box-shadow: 0 0 0 1px rgba(133, 189, 161, 0.7), 0 0 24px rgba(133, 189, 161, 0.35) !important;
 }

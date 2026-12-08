@@ -14,7 +14,7 @@ export default async function StudiesPage({ params }) {
   const { studiesContent } = getContent(lang);
   const certifications = [...(studiesContent.certifications || [])].sort((a, b) => (a.orderRank || 0) - (b.orderRank || 0));
   return <main id="main-content" className="page-main">
-    <section id="estudios" className={`page-section ${styles.section}`}>
+    <section id="estudios" className="page-section">
       <p className="section-label">{studiesContent.sectionLabel}</p>
       <h1 className="page-title">{studiesContent.title}</h1>
       <ul className={styles.list}>{certifications.map((item) => <CertItem item={item} key={item.name}/>)}</ul>

@@ -13,8 +13,6 @@ import ArrowIcon from '@/components/ArrowIcon';
 import { pageMetadata } from '@/lib/seo';
 import styles from './page.module.css';
 
-const stripArrow = (label = '') => label.replace(/^\s*[←→↗↓]\s*|\s*[←→↗↓]\s*$/gu, '');
-
 export function generateStaticParams() {
   return locales.flatMap((lang) => localReports.map((report) => ({
     lang,
@@ -69,27 +67,27 @@ export default async function ReportPage({ params }) {
           </nav>
 
           {headings.length >= 2 && <div className={styles.mobileTocSlot} lang={lang}>
-            <ReportToc headings={headings} title={ui.tocTitle} ariaLabel={ui.tocAria}/>
+            <ReportToc key={`${reportSlug}-mobile`} variant="mobile" headings={headings} title={ui.tocTitle} ariaLabel={ui.tocAria}/>
           </div>}
 
           <PortableTextRenderer value={report.body} lang={lang} headingIds={headingIds}/>
 
           {(prevReport || nextReport) && <nav className={styles.pager} aria-label={ui.reports} lang={lang} data-no-print>
             {prevReport ? <Link className={styles.pagerLink} href={localePath(lang, `/proyectos/${projectSlug}/informe/${prevReport.slug}`)}>
-              <span className={styles.pagerLabel}><ArrowIcon direction="left" size={12}/><span>{stripArrow(ui.prevReport)}</span></span>
+              <span className={styles.pagerLabel}><ArrowIcon direction="left" size={12}/><span>{ui.prevReport}</span></span>
               <strong>{prevReport.title}</strong>
             </Link> : <span/>}
             {nextReport && <Link className={`${styles.pagerLink} ${styles.pagerNext}`} href={localePath(lang, `/proyectos/${projectSlug}/informe/${nextReport.slug}`)}>
-              <span className={`${styles.pagerLabel} ${styles.pagerLabelNext}`}><span>{stripArrow(ui.nextReport)}</span><ArrowIcon direction="right" size={12}/></span>
+              <span className={`${styles.pagerLabel} ${styles.pagerLabelNext}`}><span>{ui.nextReport}</span><ArrowIcon direction="right" size={12}/></span>
               <strong>{nextReport.title}</strong>
             </Link>}
           </nav>}
 
-          <div className={styles.back} lang={lang}><Link className="btn-ghost" href={localePath(lang, backHref)}><ArrowIcon direction="left" size={14}/><span>{stripArrow(single ? ui.back : ui.backToList)}</span></Link></div>
+          <div className={styles.back} lang={lang}><Link className="btn-ghost" href={localePath(lang, backHref)}><ArrowIcon direction="left" size={14}/><span>{single ? ui.back : ui.backToList}</span></Link></div>
         </article>
 
         {headings.length >= 2 && <div className={styles.desktopTocSlot} lang={lang}>
-          <ReportToc headings={headings} title={ui.tocTitle} ariaLabel={ui.tocAria}/>
+          <ReportToc key={`${reportSlug}-desktop`} variant="desktop" headings={headings} title={ui.tocTitle} ariaLabel={ui.tocAria}/>
         </div>}
       </div>
     </EvidenceLightboxProvider>

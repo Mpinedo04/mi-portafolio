@@ -17,21 +17,30 @@ export default function ContactForm({ formId, lang = 'es' }) {
     event.preventDefault();
     const form = event.currentTarget;
     setStatus('sending');
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 12000);
     try {
       const response = await fetch(`https://formspree.io/f/${formId}`, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: new FormData(form),
+        signal: controller.signal,
       });
       if (!response.ok) throw new Error(`Formspree respondió ${response.status}`);
       form.reset();
       setStatus('sent');
     } catch {
       setStatus('error');
+    } finally {
+      window.clearTimeout(timer);
     }
   };
 
-  return <form className={styles.form} onSubmit={submit} aria-busy={status === 'sending'}>
+  const clearFeedback = () => {
+    if (status === 'sent' || status === 'error') setStatus('idle');
+  };
+
+  return <form className={styles.form} onSubmit={submit} onInput={clearFeedback} aria-busy={status === 'sending'}>
     <input type="hidden" name="_subject" value={ui.subject}/>
     {/* Trampa para bots: los humanos no ven este campo y Formspree descarta lo que lo rellena */}
     <input type="text" name="_gotcha" className={styles.trap} tabIndex={-1} autoComplete="off" aria-hidden="true"/>

@@ -9,8 +9,6 @@ import ArrowIcon from '@/components/ArrowIcon';
 import { pageMetadata } from '@/lib/seo';
 import styles from './page.module.css';
 
-const stripArrow = (label = '') => label.replace(/\s*[→↗←↓]\s*$/u, '');
-
 export async function generateMetadata({ params }) {
   const { lang } = await params;
   const { homeContent } = getContent(lang);
@@ -36,7 +34,7 @@ export default async function HomePage({ params }) {
           <p className={styles.copy}>{homeContent.introBody}</p>
           <div className={styles.introCta}>
             <Link className="btn-primary" href={localePath(lang, '/sobre-mi')}>
-              <span>{stripArrow(ui.home.seeProfile)}</span>
+              <span>{ui.home.seeProfile}</span>
               <ArrowIcon direction="right" size={14}/>
             </Link>
           </div>

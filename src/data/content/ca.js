@@ -102,7 +102,7 @@ const ca = {
       mainImageAlt: 'Collage del laboratori SOC: alertes de força bruta a Wazuh, resposta activa firewall-drop i regla personalitzada 100100',
       description: 'Entorn defensiu amb Windows, Linux, Sysmon i Wazuh. Inclou força bruta SSH, PowerShell codificat, integritat de fitxers, resposta activa i Wireshark, amb tres informes professionals i una regla pròpia validada sense falsos positius.',
       stats: [{ label: 'escenaris' }, { label: 'informes' }, { label: 'regla pròpia' }],
-      externalLinks: [{ label: 'regla XML ↓' }],
+      externalLinks: [{ label: 'regla XML' }],
       seo: { metaTitle: 'Laboratori SOC amb Wazuh · Miguel Pinedo', metaDescription: 'Laboratori SOC amb Wazuh, Sysmon i Wireshark: força bruta SSH, PowerShell codificat, integritat de fitxers, resposta activa i una regla pròpia validada.' },
     },
     'minisoc-siem': {

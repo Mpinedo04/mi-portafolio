@@ -276,6 +276,12 @@ Todo respeta el movimiento reducido: sin lluvia, glitch, minijuego ni animacione
 - Portada renovada tras el hero: `StatsStrip` en cápsula de cristal con numerales metálicos e índices `01–04`, escaparate principal con viñeta de fusión e informes numerados, rejilla bento simétrica 3×2 para proyectos secundarios y tarjeta editorial de cierre en dos columnas.
 - Acabado unificado en Proyectos (barra de filtros en cristal y enlaces en píldora), Sobre mí (tarjetas de habilidades con barra dorada reactiva y línea de tiempo en tarjetas), Estudios (dosier con píldoras de año) y Contacto (tarjeta central con enlaces en píldora).
 
+## Auditoría exhaustiva de UX, layout, funcionalidad y accesibilidad (08/12/2026)
+
+- **Eliminación de CTAs duplicados y recortes SVG:** retiradas las píldoras flotantes redundantes al pasar el ratón en `ProjectCard` (`.badge`) y `FeaturedProject` (`.mediaHint`), unificado el acceso a `/proyectos/[slug]` para los 10 proyectos (con `caso de estudio` al lado cuando aplica) y corregido el recorte lateral de las previsualizaciones SVG con marco oscuro `object-fit: contain`.
+- **Correcciones visuales y responsive:** corregido el borde flotante y el solapamiento de etiqueta en `CapabilityCard`, el punto verde de `OpsConsole` armonizado a dorado champán, retirada la línea `border-top` sobrante en `/estudios` y `/contacto`, ajustado el `padding-top` y `scroll-margin-top` bajo la cabecera de 2 filas (`≤ 1120px`) en informes y 404, y limitado el marco `EOF` de `ScrollProgress` a páginas con recorrido real (`> 280px`).
+- **Correcciones funcionales y de accesibilidad:** eliminado el índice duplicado ×4 en informes (`ReportToc` con `variant` + `key={reportSlug}` + autocierre en móvil), preservado el idioma `/en` y `/ca` en enlaces internos de `PortableTextRenderer`, corregido el visor `EvidenceLightbox` (título de proyecto, trampa y restauración de foco, zoom real para SVGs y flechas SVG dentro del marco), retirado el tooltip nativo sobre la lupa del Header y el `aria-hidden` sobre el botón `help` del Hero, corregidos `role="group"` / `aria-pressed` en filtros y `role="listbox"` vacío en `CommandPalette`, cambio de idioma instantáneo desde `Ctrl+K`, timeout y limpieza de estado en `ContactForm`, y limpieza completa de flechas Unicode residuales en `ui.js`.
+
 ## Próximas mejoras
 
 - Añadir aquí cada nuevo cambio con su fecha y una descripción breve.
@@ -283,10 +289,10 @@ Todo respeta el movimiento reducido: sin lluvia, glitch, minijuego ni animacione
 ### Pendiente
 
 - [ ] **Activar el formulario de contacto (Formspree).** El código ya está publicado, pero el formulario no se ve hasta tener un ID.
-  1. Entrar en [formspree.io](https://formspree.io) → **New form** → nombre «Portafolio Miguel», que envíe a `mpinedo@gmail.com`.
+  1. Entrar en [formspree.io](https://formspree.io) → **New form** → nombre «Portafolio Miguel», que envíe a `mpinedofaci@gmail.com`.
   2. Copiar la parte final de la dirección que da (`https://formspree.io/f/XXXXXXXX` → `XXXXXXXX`).
   3. Ponerla en `formspreeId` dentro de `contactContent` (`src/data/portfolio.js`) o en la variable de entorno `NEXT_PUBLIC_FORMSPREE_ID` en Vercel.
   4. Subir y enviar un mensaje de prueba desde `/contacto`. El primer envío puede pedir confirmar el formulario por email.
 - [ ] **Añadir el enlace real de LinkedIn** en `contactContent.links` (`src/data/portfolio.js`) usando `iconKey: 'linkedin'` (el icono SVG ya está implementado en `ContactLinks.jsx`).
-- [ ] **Poner la dirección miguelpinedo.vercel.app** (lo hace Miguel en Vercel): Project → Settings → Domains → *Add* `miguelpinedo.vercel.app`, y en la dirección antigua (`mi-portafolio-sepia-xi.vercel.app`) elegir *Redirect to* la nueva (308). El README ya usa la dirección nueva.
-- [ ] **Fechas de la experiencia en el CV y en la web.** En la web, se cambian en `experienceContent` (`src/data/portfolio.js`) y en las traducciones de `src/data/content/`. Cambiar «9 meses», «6 meses»… por mes y año de inicio y fin de cada trabajo, indicando si era de fines de semana (p. ej. `01/2026 – 06/2026 (fines de semana)`): La Bastilla, Finques Pardas, Simón Coll e Interim Group.
+- [ ] **Dominio público en Vercel:** confirmar que `portafolio-miguel-pinedo.vercel.app` está asignado como dominio principal en Vercel (Project → Settings → Domains) y redirigir cualquier alias antiguo con 308.
+- [ ] **Fechas exactas de experiencia en el CV y en la web:** si deseas afinar periodos en `experienceContent` (`src/data/portfolio.js` y traducciones `en.js` / `ca.js`), cambiar «9 meses», «6 meses»… por mes y año de inicio y fin de cada trabajo.

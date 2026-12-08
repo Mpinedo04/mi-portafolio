@@ -102,7 +102,7 @@ const en = {
       mainImageAlt: 'SOC lab collage: brute-force alerts in Wazuh, firewall-drop active response and custom rule 100100',
       description: 'A defensive environment with Windows, Linux, Sysmon and Wazuh. It covers SSH brute force, encoded PowerShell, file integrity monitoring, active response and Wireshark, with three professional reports and a custom rule validated with no false positives.',
       stats: [{ label: 'scenarios' }, { label: 'reports' }, { label: 'custom rule' }],
-      externalLinks: [{ label: 'XML rule ↓' }],
+      externalLinks: [{ label: 'XML rule' }],
       seo: { metaTitle: 'SOC lab with Wazuh · Miguel Pinedo', metaDescription: 'SOC lab with Wazuh, Sysmon and Wireshark: SSH brute force, encoded PowerShell, file integrity, active response and a validated custom rule.' },
     },
     'minisoc-siem': {

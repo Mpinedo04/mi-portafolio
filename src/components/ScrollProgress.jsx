@@ -9,14 +9,17 @@ import styles from './ScrollProgress.module.css';
 export default function ScrollProgress() {
   const pathname = usePathname();
   const ui = t(useLang()).scroll;
-  const [progress, setProgress] = useState(0);
+  const [scrollState, setScrollState] = useState({ progress: 0, canComplete: false });
 
   useEffect(() => {
     let raf = 0;
     const read = () => {
       raf = 0;
       const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
-      setProgress(max > 2 ? Math.min(100, (window.scrollY / max) * 100) : 0);
+      setScrollState({
+        progress: max > 2 ? Math.min(100, (window.scrollY / max) * 100) : 0,
+        canComplete: max > 280,
+      });
     };
     const schedule = () => {
       if (raf) return;
@@ -36,7 +39,8 @@ export default function ScrollProgress() {
     };
   }, [pathname]);
 
-  const isComplete = progress >= 99.8;
+  const { progress, canComplete } = scrollState;
+  const isComplete = canComplete && progress >= 99.8;
 
   const backToTop = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

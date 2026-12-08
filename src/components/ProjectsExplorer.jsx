@@ -56,14 +56,13 @@ export default function ProjectsExplorer({ projects = [], lang = 'es' }) {
 
   return <div className={styles.wrap}>
     <div className={styles.toolbar}>
-      <div className={styles.tabs} role="tablist" aria-label={ui.title}>
+      <div className={styles.tabs} role="group" aria-label={ui.title}>
         {filters.map((item) => {
           const active = category === item.key;
           return <button
             key={item.key}
             type="button"
-            role="tab"
-            aria-selected={active}
+            aria-pressed={active}
             className={`${styles.tab} ${active ? styles.tabActive : ''}`}
             onClick={() => setCategory(item.key)}
           >

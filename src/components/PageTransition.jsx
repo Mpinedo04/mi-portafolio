@@ -79,13 +79,18 @@ export default function PageTransition({ children }) {
     window.clearTimeout(safetyTimerRef.current);
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      router.push(`${targetCanonical}${target.search}${target.hash}`);
+      return;
+    }
+
     setDestination(targetCanonical);
     setPanel((current) => ({ path: targetCanonical, id: (current?.id || 0) + 1 }));
     document.body.classList.add('page-is-leaving');
 
     pushTimerRef.current = window.setTimeout(() => {
       router.push(`${targetCanonical}${target.search}${target.hash}`);
-    }, reduced ? 0 : LEAVE_MS);
+    }, LEAVE_MS);
 
     // Respaldo de seguridad: la cortina nunca puede quedarse bloqueada si una ruta redirige al mismo sitio.
     safetyTimerRef.current = window.setTimeout(() => {
@@ -108,6 +113,7 @@ export default function PageTransition({ children }) {
         return;
       }
       if (target.origin !== window.location.origin) return;
+      if (/\.(pdf|xml|svg|png|jpe?g|webp|zip|csv|txt)$/i.test(target.pathname)) return;
       if (canonicalPathname(target.pathname) === canonicalPathname(window.location.pathname)) return;
       event.preventDefault();
       go(link.href);

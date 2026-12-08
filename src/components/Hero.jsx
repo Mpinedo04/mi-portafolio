@@ -519,7 +519,7 @@ export default function Hero({ content, projects = [], contact = null, cvUrl = '
   const terminalNode = windowState === 'open' ? <div
     ref={terminalRef}
     className={terminalClassName}
-    style={floating && placeholderSize ? { width: `min(${placeholderSize.width}px, calc(100vw - 24px))` } : undefined}
+    style={floating && !maximized && placeholderSize ? { width: `min(${placeholderSize.width}px, calc(100vw - 24px))` } : undefined}
     data-terminal-window
     data-no-print
     role="region"
@@ -646,9 +646,9 @@ export default function Hero({ content, projects = [], contact = null, cvUrl = '
 
       <div className={styles.stage}>
         {slotContent}
-        <p className={styles.hint} aria-hidden="true">
+        <p className={styles.hint}>
           {windowState === 'open'
-            ? <>{ui.hintStart}<em>{ui.hintThrow}</em>{ui.hintEnd}<span className={styles.hintLetters}>{ui.hintLetters}</span>{ui.hintType}<button type="button" tabIndex={-1} onClick={() => runCommand('help', { animate: true })}>help</button></>
+            ? <>{ui.hintStart}<em>{ui.hintThrow}</em>{ui.hintEnd}<span className={styles.hintLetters}>{ui.hintLetters}</span>{ui.hintType}<button type="button" onClick={() => runCommand('help', { animate: true })}>help</button></>
             : <>{ui.hintClosed}</>}
         </p>
       </div>

@@ -76,15 +76,15 @@
     radial-gradient(rgba(214, 222, 235, 0.08) 1px, transparent 1px),
     rgba(9, 13, 22, 0.72);
   background-size: auto, 22px 22px, auto;
+  border-right: 1px solid var(--border);
   min-height: 100%;
   overflow: hidden;
-  padding: 0.75rem;
+  padding: 2.35rem 1rem 1rem;
   position: relative;
 }
 
 .visual img {
   aspect-ratio: auto;
-  border-right: 1px solid var(--border);
   display: block;
   height: 100%;
   object-fit: contain;
@@ -238,10 +238,13 @@
     display: block;
   }
 
-  .visual img {
-    aspect-ratio: 16 / 9;
+  .visual {
     border-bottom: 1px solid var(--border);
     border-right: 0;
+  }
+
+  .visual img {
+    aspect-ratio: 16 / 9;
     height: auto;
   }
 }

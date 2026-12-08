@@ -63,6 +63,21 @@
   z-index: 1;
 }
 
+.mediaSvg {
+  align-items: center;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(201, 168, 106, 0.06), transparent 72%),
+    #090d16;
+  border-right: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  padding: 1.15rem;
+}
+
+.mediaSvg::after {
+  display: none;
+}
+
 .preview {
   aspect-ratio: auto;
   border-right: 1px solid var(--border);
@@ -77,9 +92,24 @@
   width: 100%;
 }
 
+.previewSvg {
+  border-radius: 10px;
+  border-right: 0;
+  height: auto;
+  max-height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0.96;
+}
+
 .card:hover .preview {
   opacity: 1;
   transform: scale(1.03);
+}
+
+.card:hover .previewSvg {
+  transform: scale(1.02);
 }
 
 .featured .preview {
@@ -91,35 +121,6 @@
   min-height: 390px;
   object-position: left center;
   width: 100%;
-}
-
-.badge {
-  align-items: center;
-  backdrop-filter: blur(12px);
-  background: rgba(7, 11, 18, 0.86);
-  border: 1px solid rgba(235, 212, 164, 0.45);
-  border-radius: 999px;
-  bottom: 1.1rem;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-  color: var(--accent-strong);
-  display: inline-flex;
-  font-family: var(--mono);
-  font-size: 11px;
-  gap: 0.4rem;
-  left: 1.1rem;
-  letter-spacing: 0.06em;
-  opacity: 0;
-  padding: 0.38rem 0.82rem;
-  position: absolute;
-  transform: translateY(6px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  z-index: 2;
-}
-
-.clickable:hover .badge,
-.clickable:focus-within .badge {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .body {
@@ -259,6 +260,12 @@
     display: block;
   }
 
+  .mediaSvg {
+    border-bottom: 1px solid var(--border);
+    border-right: 0;
+    padding: 0.75rem;
+  }
+
   .preview,
   .featured .preview {
     aspect-ratio: 16 / 9;
@@ -266,6 +273,11 @@
     border-right: 0;
     height: auto;
     min-height: 0;
+  }
+
+  .previewSvg {
+    aspect-ratio: 16 / 10;
+    border-bottom: 0;
   }
 
   .body {
@@ -281,7 +293,6 @@
   .card,
   .card::before,
   .preview,
-  .badge,
   .link {
     transition: none;
   }

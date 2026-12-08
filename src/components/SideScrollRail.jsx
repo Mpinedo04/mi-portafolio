@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { t } from '@/i18n/ui';
 import { useLang } from '@/i18n/useLang';
 import styles from './SideScrollRail.module.css';
@@ -9,6 +10,7 @@ const clamp = (value, minimum = 0, maximum = 1) => Math.min(maximum, Math.max(mi
 const initialMetrics = { maxScroll: 0, progress: 0, thumbRatio: 1, visible: false };
 
 export default function SideScrollRail() {
+  const pathname = usePathname();
   const ui = t(useLang()).scroll;
   const railRef = useRef(null);
   const dragRef = useRef(null);
@@ -49,7 +51,7 @@ export default function SideScrollRail() {
       resizeObserver?.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [pathname]);
 
   const scrollToProgress = (progress) => {
     if (!Number.isFinite(progress)) return;
@@ -113,7 +115,7 @@ export default function SideScrollRail() {
   const thumbSize = metrics.thumbRatio * 100;
   const thumbTop = metrics.progress * (100 - thumbSize);
 
-  return <div className={styles.widget} aria-label={ui.rail} data-no-print>
+  return <div className={styles.widget} data-no-print>
     <div className={styles.rail} ref={railRef} onPointerDown={handleTrackPointerDown}>
       <span className={styles.railLine} aria-hidden="true"/>
       <span className={`${styles.marker} ${styles.markerTop}`} aria-hidden="true"/>

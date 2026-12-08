@@ -1,6 +1,9 @@
 import { Fragment } from 'react';
+import Link from 'next/link';
+import { localePath } from '@/i18n/config';
 import { t } from '@/i18n/ui';
 import { resolveReportImageSrc, safeHref } from '@/lib/reportUtils';
+import ArrowIcon from './ArrowIcon';
 import CodeBlock from './CodeBlock';
 import { LightboxImage } from './EvidenceLightbox';
 import styles from './PortableTextRenderer.module.css';
@@ -11,7 +14,12 @@ import styles from './PortableTextRenderer.module.css';
  * marcas anidadas (strong, em, code, link sanitizado), tablas semánticas, código, imágenes y descargas.
  */
 
-function renderSpan(child, markDefs, key) {
+const isInternalRoute = (href) => href.startsWith('/')
+  && !href.startsWith('/assets/')
+  && !href.startsWith('/config/')
+  && !/\.(pdf|xml|svg|png|jpe?g|webp|zip|csv|txt)$/i.test(href);
+
+function renderSpan(child, markDefs, key, lang) {
   let node = child?.text ?? '';
   const marks = child?.marks || [];
   marks.forEach((mark, index) => {
@@ -22,16 +30,20 @@ function renderSpan(child, markDefs, key) {
     const def = markDefs.find((item) => item._key === mark);
     if (def?._type === 'link') {
       const href = safeHref(def.href);
-      const external = /^https?:\/\//i.test(href);
-      node = <a key={k} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{node}</a>;
+      if (isInternalRoute(href)) {
+        node = <Link key={k} href={localePath(lang, href)}>{node}</Link>;
+      } else {
+        const external = /^https?:\/\//i.test(href);
+        node = <a key={k} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{node}</a>;
+      }
     }
   });
   return <Fragment key={key}>{node}</Fragment>;
 }
 
-function renderBlockChildren(block) {
+function renderBlockChildren(block, lang) {
   const markDefs = block.markDefs || [];
-  return (block.children || []).map((child, idx) => renderSpan(child, markDefs, child._key || idx));
+  return (block.children || []).map((child, idx) => renderSpan(child, markDefs, child._key || idx, lang));
 }
 
 // Agrupa bloques consecutivos con listItem (bullet / number) en <ul> / <ol>.
@@ -68,7 +80,7 @@ export default function PortableTextRenderer({ value, lang = 'es', headingIds = 
       if (item._type === 'listGroup') {
         const ListTag = item.listType;
         return <ListTag key={key}>
-          {item.items.map((entry, idx) => <li key={entry._key || idx}>{renderBlockChildren(entry)}</li>)}
+          {item.items.map((entry, idx) => <li key={entry._key || idx}>{renderBlockChildren(entry, lang)}</li>)}
         </ListTag>;
       }
 
@@ -123,17 +135,18 @@ export default function PortableTextRenderer({ value, lang = 'es', headingIds = 
 
       if (item._type === 'downloadLink') {
         const href = safeHref(item.url || '');
+        const label = String(item.label || ui.download).replace(/\s*↓\s*$/u, '');
         return <p className={styles.download} key={key}>
-          <a href={href} download>{String(item.label || ui.download).replace(/\s*↓\s*$/, '')} ↓</a>
+          <a href={href} download><span>{label}</span><ArrowIcon direction="down" size={14}/></a>
         </p>;
       }
 
       if (item._type === 'block') {
-        const children = renderBlockChildren(item);
+        const children = renderBlockChildren(item, lang);
         const style = item.style || 'normal';
         // El título del informe ya es <h1>; cualquier h1 interno pasa a <h2>.
         if (style === 'h1' || style === 'h2') {
-          return <h2 id={headingIds?.get(item._key)} className={styles.heading} key={key}>{children}</h2>;
+          return <h2 id={headingIds?.get(item._key || key)} className={styles.heading} key={key}>{children}</h2>;
         }
         if (style === 'h3') return <h3 key={key}>{children}</h3>;
         if (style === 'blockquote') return <blockquote key={key}>{children}</blockquote>;

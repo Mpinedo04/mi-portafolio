@@ -37,9 +37,12 @@
   .desktopTocSlot { display: block; }
 }
 
+@media (max-width: 1120px) {
+  .main { padding-top: 7.6rem; }
+}
+
 @media (max-width: 768px) {
   .shell { padding: 1rem 1.4rem 3.5rem; }
-  .main { padding-top: 6.8rem; }
   .pager { grid-template-columns: 1fr; }
   .pagerNext { text-align: left; }
   .pagerLabelNext { justify-content: flex-start; }

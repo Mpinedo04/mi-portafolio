@@ -12,8 +12,8 @@ export default function OpsConsole({ capabilities, lang = 'es', label }) {
   };
   const stream = capabilities.map((item) => labels[item.sector || ''] || (item.title || '').replaceAll(' ', '_').toUpperCase()).join(' // ');
   return <div className={styles.console} aria-label={`${capabilities.length} ${label || ui.opsAria}`}>
-    <div className={styles.status}><span className={styles.pulse}/><span>{ui.opsLive}</span></div>
-    <div className={styles.stream}><div className={styles.track}><span>{`${stream} //`}</span><span>{`${stream} //`}</span></div></div>
+    <div className={styles.status}><span className={styles.pulse} aria-hidden="true"/><span>{ui.opsLive}</span></div>
+    <div className={styles.stream} aria-hidden="true"><div className={styles.track}><span>{`${stream} //`}</span><span>{`${stream} //`}</span></div></div>
     <span className={styles.count}>{String(capabilities.length).padStart(2, '0')} {ui.opsNodes}</span>
   </div>;
 }

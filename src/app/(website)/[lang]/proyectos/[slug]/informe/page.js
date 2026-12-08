@@ -8,8 +8,6 @@ import { pageMetadata } from '@/lib/seo';
 import ArrowIcon from '@/components/ArrowIcon';
 import styles from './page.module.css';
 
-const stripArrow = (label = '') => label.replace(/^\s*[←→↗↓]\s*|\s*[←→↗↓]\s*$/gu, '');
-
 export function generateStaticParams() {
   return locales.flatMap((lang) => projectsWithReports
     .filter((project) => project.reports?.length)
@@ -42,7 +40,7 @@ export default async function ProjectReportsPage({ params }) {
         <span className={styles.text}><strong>{report.title}</strong><small>{report.seo?.metaDescription || ui.open}</small></span>
         <span className={styles.arrow} aria-hidden="true"><ArrowIcon direction="right" size={15}/></span>
       </Link>)}</div> : <p className={styles.empty}>{ui.empty}</p>}
-      <Link className="btn-ghost" href={localePath(lang, `/proyectos/${slug}`)}><ArrowIcon direction="left" size={14}/><span>{stripArrow(ui.back)}</span></Link>
+      <Link className="btn-ghost" href={localePath(lang, `/proyectos/${slug}`)}><ArrowIcon direction="left" size={14}/><span>{ui.back}</span></Link>
     </section>
   </main>;
 }

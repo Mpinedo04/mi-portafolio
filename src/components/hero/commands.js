@@ -91,6 +91,7 @@ const MESSAGES = {
     scanPage: '[OK] nav      rutas públicas verificadas',
     scanSummary: 'resumen: 0 críticos · 1 alto · 3 informativos',
     scanAdvice: ['recomendación: ejecutar ', ' o revisar '],
+    scanContactCmd: 'contacto',
     grepUsage: 'uso: grep <palabra>   ej: ',
     grepNone: (term) => `(sin coincidencias para "${term}")`,
     grepCount: (count) => `: ${count} coincidencia${count > 1 ? 's' : ''}`,
@@ -187,6 +188,7 @@ const MESSAGES = {
     scanPage: '[OK] nav      public routes verified',
     scanSummary: 'summary: 0 critical · 1 high · 3 informational',
     scanAdvice: ['recommendation: run ', ' or check '],
+    scanContactCmd: 'contact',
     grepUsage: 'usage: grep <word>   e.g.: ',
     grepNone: (term) => `(no matches for "${term}")`,
     grepCount: (count) => `: ${count} match${count > 1 ? 'es' : ''}`,
@@ -283,6 +285,7 @@ const MESSAGES = {
     scanPage: '[OK] nav      rutes públiques verificades',
     scanSummary: 'resum: 0 crítics · 1 alt · 3 informatius',
     scanAdvice: ['recomanació: executar ', ' o revisar '],
+    scanContactCmd: 'contacte',
     grepUsage: 'ús: grep <paraula>   ex: ',
     grepNone: (term) => `(cap coincidència per a "${term}")`,
     grepCount: (count) => `: ${count} coincidènci${count > 1 ? 'es' : 'a'}`,
@@ -690,7 +693,7 @@ export async function execute(raw, api) {
       await api.until(engine.scan({ onGroup: (group) => findings[group]?.() }), () => engine.stopScan());
       await wait(160);
       print(line('info', m.scanSummary));
-      print(line('dim', m.scanAdvice[0], run('contacto'), m.scanAdvice[1], run('/proyectos', 'cd proyectos')));
+      print(line('dim', m.scanAdvice[0], run(m.scanContactCmd), m.scanAdvice[1], run('/proyectos', 'cd proyectos')));
       return;
     }
 

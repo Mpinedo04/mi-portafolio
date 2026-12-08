@@ -187,4 +187,24 @@ describe('hero/commands', () => {
     expect(output[0].tone).toBe('err');
     expect(flattenParts(output[1].parts)).toContain('whoami');
   });
+
+  it('localizes the scan contact command suggestion across es, en, and ca', async () => {
+    const expected = { es: 'contacto', en: 'contact', ca: 'contacte' };
+    for (const [lang, cmd] of Object.entries(expected)) {
+      const { output, api } = createApi({
+        lang,
+        engine: {
+          encrypted: false,
+          reducedMotion: true,
+          celebrate: vi.fn(),
+          refresh: vi.fn(),
+          scan: async ({ onGroup }) => { onGroup?.('name'); },
+          stopScan: vi.fn(),
+        },
+      });
+      await execute('scan', api);
+      const lastLine = flattenParts(output[output.length - 1].parts);
+      expect(lastLine).toContain(cmd);
+    }
+  });
 });

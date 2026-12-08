@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { locales } from '@/i18n/config';
+import { t, ui } from '@/i18n/ui';
 import { caseStudyPath, reports } from '@/data/reports';
 import { getContent } from './index';
 
@@ -115,5 +116,46 @@ describe('data/content integrity', () => {
     expect(securityTxt).toContain('FLAG{rfc9116_security_txt}');
     expect(securityTxt).toContain('mpinedofaci@gmail.com');
     expect(securityTxt).toContain('portafolio-miguel-pinedo.vercel.app');
+  });
+
+  it('maintains key parity across es/en/ca in ui.js without baked-in Unicode button arrows', () => {
+    const baseSections = Object.keys(ui.es).sort();
+    const arrowRe = /[→←↗↓]/u;
+
+    locales.forEach((lang) => {
+      const dict = t(lang);
+      expect(Object.keys(dict).sort()).toEqual(baseSections);
+      baseSections.forEach((section) => {
+        expect(Object.keys(dict[section]).sort(), `Key mismatch in ui.${lang}.${section}`).toEqual(Object.keys(ui.es[section]).sort());
+      });
+      expect(dict.header.nav.trim().length).toBeGreaterThan(0);
+
+      const cleanButtonLabels = [
+        dict.featured.all,
+        dict.home.seeProfile,
+        dict.project.openCase,
+        dict.project.back,
+        dict.project.openDemo,
+        dict.project.openCode,
+        dict.project.prevProject,
+        dict.project.nextProject,
+        dict.report.back,
+        dict.report.backToList,
+        dict.report.lightboxOpen,
+        dict.report.prevReport,
+        dict.report.nextReport,
+        dict.reportsIndex.back,
+        dict.notFound.back,
+      ];
+      cleanButtonLabels.forEach((label) => {
+        expect(arrowRe.test(label), `Unexpected Unicode arrow in "${label}" (${lang})`).toBe(false);
+      });
+
+      getContent(lang).projects.forEach((project) => {
+        (project.externalLinks || []).forEach((link) => {
+          expect(arrowRe.test(link.label || ''), `Unexpected Unicode arrow in externalLink "${link.label}" (${lang})`).toBe(false);
+        });
+      });
+    });
   });
 });

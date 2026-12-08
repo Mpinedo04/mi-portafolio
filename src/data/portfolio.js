@@ -125,7 +125,7 @@ const projectContent = [
     tags: ['Wazuh', 'Sysmon', 'Blue Team', 'MITRE ATT&CK', 'Wireshark'],
     stats: [{ value: '4/4', label: 'escenarios' }, { value: '3', label: 'informes' }, { value: '1', label: 'regla propia' }],
     year: null, featured: true,
-    externalLinks: [{ kind: 'download', label: 'regla XML ↓', url: '/config/fim_soc_lab.xml' }],
+    externalLinks: [{ kind: 'download', label: 'regla XML', url: '/config/fim_soc_lab.xml' }],
     seo: { metaTitle: 'Laboratorio SOC con Wazuh · Miguel Pinedo', metaDescription: 'Laboratorio SOC con Wazuh, Sysmon y Wireshark: fuerza bruta SSH, PowerShell codificado, integridad de archivos, respuesta activa y una regla propia validada.' },
   },
   {

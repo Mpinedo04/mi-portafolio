@@ -9,7 +9,6 @@ import styles from './FeaturedProject.module.css';
 const isExternal = (url) => /^https?:\/\//.test(url);
 const isSvg = (url) => /\.svg(\?|$)/i.test(url || '');
 const imageOf = (project) => (typeof project.mainImage === 'string' ? project.mainImage : '');
-const stripArrow = (label = '') => label.replace(/\s*[→↗←↓]\s*$/u, '');
 
 /* Portada: proyecto principal con sus cifras e informes, y el resto en una rejilla editorial simétrica. */
 export default function FeaturedProject({ projects = [], lang = 'es' }) {
@@ -28,7 +27,7 @@ export default function FeaturedProject({ projects = [], lang = 'es' }) {
     <div className={styles.head}>
       <p className="section-label">{ui.label}</p>
       <Link className={styles.all} href={local('/proyectos')}>
-        <span>{stripArrow(ui.all)}</span>
+        <span>{ui.all}</span>
         <ArrowIcon direction="right" size={13} className={styles.allIcon}/>
       </Link>
     </div>
@@ -36,10 +35,6 @@ export default function FeaturedProject({ projects = [], lang = 'es' }) {
     <article className={`spotlight-card ${styles.feature}`}>
       {image && <Link href={caseStudy} className={styles.media} tabIndex={-1} aria-hidden="true">
         <Image src={image} alt="" width={1600} height={1000} sizes="(max-width: 900px) 100vw, 58vw" priority unoptimized={isSvg(image)}/>
-        <span className={styles.mediaHint}>
-          <span>{stripArrow(ui.openCase)}</span>
-          <ArrowIcon direction="right" size={12}/>
-        </span>
       </Link>}
 
       <div className={styles.body}>
@@ -72,7 +67,7 @@ export default function FeaturedProject({ projects = [], lang = 'es' }) {
             <ArrowIcon direction="right" size={14}/>
           </Link>
           {downloads.map((link) => <a className="btn-ghost" key={link.url} href={link.url} download>
-            <span>{stripArrow(link.label)}</span>
+            <span>{link.label}</span>
             <ArrowIcon direction="down" size={14}/>
           </a>)}
         </div>
@@ -89,13 +84,13 @@ export default function FeaturedProject({ projects = [], lang = 'es' }) {
           const demo = (project.externalLinks || []).find((link) => link.kind === 'demo');
           const demoUrl = demo?.url || '';
           const thumb = imageOf(project);
-          const ownCase = caseStudyPath(project);
+          const svgThumb = isSvg(thumb);
           const projectSlug = project.slug || '';
-          const href = ownCase ? local(ownCase) : (projectSlug ? local(`/proyectos/${projectSlug}`) : demoUrl);
+          const href = projectSlug ? local(`/proyectos/${projectSlug}`) : demoUrl;
           const external = isExternal(href);
           const inner = <>
-            {thumb && <div className={styles.otherMedia}>
-              <Image src={thumb} alt="" width={480} height={300} sizes="(max-width: 900px) 100vw, 30vw" unoptimized={isSvg(thumb)}/>
+            {thumb && <div className={`${styles.otherMedia} ${svgThumb ? styles.otherMediaSvg : ''}`}>
+              <Image src={thumb} alt="" width={480} height={300} sizes="(max-width: 900px) 100vw, 30vw" unoptimized={svgThumb}/>
               <span className={styles.otherCat}>{project.category || ui.project}</span>
             </div>}
             <div className={styles.otherFoot}>

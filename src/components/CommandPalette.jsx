@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useEffectEvent, useId, useRef, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { languageNames, localePath, locales, splitLocale } from '@/i18n/config';
 import { t } from '@/i18n/ui';
 import { lightsAreOff, lightsOff, lightsOn } from '@/lib/fx/lights';
+import ArrowIcon from './ArrowIcon';
 import styles from './CommandPalette.module.css';
 
 /*
@@ -38,6 +39,7 @@ export default function CommandPalette({ lang = 'es', projects = [], cvUrl, emai
   const ui = t(lang);
   const labels = ui.palette;
   const pathname = usePathname() || '/';
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
@@ -110,7 +112,7 @@ export default function CommandPalette({ lang = 'es', projects = [], cvUrl, emai
         { id: `proj-${project.slug}`, group: labels.projects, label: project.title, hint: labels.project, keywords: `${project.slug} ${(project.tags || []).join(' ')}`, run: () => navigate(localePath(lang, `/proyectos/${project.slug}`)) },
         ...(project.casePath ? [{ id: `case-${project.slug}`, group: labels.projects, label: `${labels.caseStudy} · ${project.title}`, hint: labels.caseStudyHint, keywords: `informe report case ${project.slug}`, run: () => navigate(localePath(lang, project.casePath)) }] : []),
       ]),
-      { id: 'act-cv', group: labels.actions, label: labels.cv, hint: 'PDF ↗', keywords: 'cv curriculum resume pdf descargar download', run: () => window.open(cvUrl, '_blank', 'noopener,noreferrer') },
+      { id: 'act-cv', group: labels.actions, label: labels.cv, hint: 'PDF', icon: 'upRight', keywords: 'cv curriculum resume pdf descargar download', run: () => window.open(cvUrl, '_blank', 'noopener,noreferrer') },
       ...(email ? [{ id: 'act-email', group: labels.actions, label: labels.email, hint: email.replace(/^mailto:/, '').split('?')[0], keywords: 'email correo mail gmail escribir', run: () => { window.location.href = email; } }] : []),
       {
         id: 'act-terminal',
@@ -128,8 +130,8 @@ export default function CommandPalette({ lang = 'es', projects = [], cvUrl, emai
         },
       },
       { id: 'act-lights', group: labels.actions, label: lightsAreOff() ? labels.lightsOn : labels.lightsOff, hint: '◐', keywords: 'lights luces llums linterna torch dark', run: () => { if (!lightsOn()) lightsOff({ hint: labels.lightsHint }); } },
-      { id: 'act-top', group: labels.actions, label: labels.top, hint: '↑', keywords: 'top arriba amunt inicio', run: () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) },
-      ...locales.filter((code) => code !== lang).map((code) => ({ id: `lang-${code}`, group: labels.language, label: languageNames[code], hint: code.toUpperCase(), keywords: `idioma language ${code}`, run: () => navigate(localePath(code, path)) })),
+      { id: 'act-top', group: labels.actions, label: labels.top, hint: '', icon: 'up', keywords: 'top arriba amunt inicio', run: () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) },
+      ...locales.filter((code) => code !== lang).map((code) => ({ id: `lang-${code}`, group: labels.language, label: languageNames[code], hint: code.toUpperCase(), keywords: `idioma language ${code}`, run: () => router.push(localePath(code, path)) })),
     ];
   };
 
@@ -175,8 +177,8 @@ export default function CommandPalette({ lang = 'es', projects = [], cvUrl, emai
           onKeyDown={onKeyDown}
           placeholder={labels.placeholder}
           role="combobox"
-          aria-expanded="true"
-          aria-controls={listId}
+          aria-expanded={results.length > 0}
+          aria-controls={results.length ? listId : undefined}
           aria-activedescendant={results.length ? `${listId}-${current}` : undefined}
           aria-autocomplete="list"
           autoComplete="off"
@@ -184,26 +186,30 @@ export default function CommandPalette({ lang = 'es', projects = [], cvUrl, emai
         />
         <kbd className={styles.esc}>esc</kbd>
       </div>
-      <ul className={styles.list} id={listId} role="listbox" ref={listRef} aria-label={labels.title}>
-        {results.length === 0 && <li className={styles.empty}>{labels.empty}</li>}
-        {results.map((item, index) => {
-          const heading = index === 0 || results[index - 1].group !== item.group ? item.group : null;
-          return <li key={item.id || `${item.group}-${index}`} role="presentation">
-            {heading && <p className={styles.group} aria-hidden="true">{heading}</p>}
-            <div
-              id={`${listId}-${index}`}
-              role="option"
-              aria-selected={index === current}
-              className={`${styles.item} ${index === current ? styles.active : ''}`}
-              onPointerMove={() => { if (index !== current) setActive(index); }}
-              onClick={() => choose(item)}
-            >
-              <span className={styles.label}>{item.label}</span>
-              <span className={styles.hint}>{item.hint}</span>
-            </div>
-          </li>;
-        })}
-      </ul>
+      {results.length === 0
+        ? <p className={styles.empty} role="status">{labels.empty}</p>
+        : <ul className={styles.list} id={listId} role="listbox" ref={listRef} aria-label={labels.title}>
+            {results.map((item, index) => {
+              const heading = index === 0 || results[index - 1].group !== item.group ? item.group : null;
+              return <li key={item.id || `${item.group}-${index}`} role="presentation">
+                {heading && <p className={styles.group} aria-hidden="true">{heading}</p>}
+                <div
+                  id={`${listId}-${index}`}
+                  role="option"
+                  aria-selected={index === current}
+                  className={`${styles.item} ${index === current ? styles.active : ''}`}
+                  onPointerMove={() => { if (index !== current) setActive(index); }}
+                  onClick={() => choose(item)}
+                >
+                  <span className={styles.label}>{item.label}</span>
+                  <span className={styles.hint}>
+                    {item.hint && <span>{item.hint}</span>}
+                    {item.icon && <ArrowIcon direction={item.icon} size={12}/>}
+                  </span>
+                </div>
+              </li>;
+            })}
+          </ul>}
       <p className={styles.footer} aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> {labels.move}</span><span><kbd>↵</kbd> {labels.open}</span><span><kbd>esc</kbd> {labels.closeKey}</span></p>
     </div>
   </div>;

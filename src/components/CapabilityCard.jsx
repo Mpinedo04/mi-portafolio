@@ -23,7 +23,7 @@ export default function CapabilityCard({ item, index = 0 }) {
     const observer = new IntersectionObserver(([entry]) => {
       card.classList.toggle('is-active', entry.isIntersecting);
       if (entry.isIntersecting) card.classList.add('is-visible');
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.16 });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
     observer.observe(card);
     return () => observer.disconnect();
   }, []);

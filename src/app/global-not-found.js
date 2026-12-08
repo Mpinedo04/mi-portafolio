@@ -17,14 +17,17 @@ import './(website)/globals.css';
 import './(website)/effects.css';
 import globalStyles from './global-not-found.module.css';
 
-const ui = t('es').notFound;
+const defaultUi = t('es');
+const ui = defaultUi.notFound;
 const paletteProjects = projectsWithReports.map((project) => ({
   title: project.title,
   slug: project.slug,
   tags: project.tags || [],
   casePath: caseStudyPath(project),
 }));
-const email = contactContent.links?.find((item) => item.iconKey === 'mail')?.url || null;
+const withSubject = (url, subject) => (url && url.startsWith('mailto:') ? `${url.split('?')[0]}?subject=${encodeURIComponent(subject)}` : url);
+const rawEmail = contactContent.links?.find((item) => item.iconKey === 'mail')?.url || null;
+const email = rawEmail ? withSubject(rawEmail, defaultUi.form.subject) : null;
 
 // Rutas que no existen en ningún idioma: se muestran en español, que es el idioma por defecto.
 export const metadata = {
@@ -46,7 +49,7 @@ export default function GlobalNotFound() {
               <h1 className={styles.code} data-no-reveal>4<span>0</span>4</h1>
               <p className={styles.description}>{ui.description}</p>
               <RouteTrace lang="es"/>
-              <Link className="btn-primary" href="/"><span>{ui.back.replace(/\s*→\s*$/, '')}</span><ArrowIcon direction="right" size={14}/></Link>
+              <Link className="btn-primary" href="/"><span>{ui.back}</span><ArrowIcon direction="right" size={14}/></Link>
             </section>
           </main>
           <Footer settings={siteSettings} lang="es"/>
