@@ -5,13 +5,13 @@ import { ogImage } from '@/lib/seo';
 export const dynamic = 'force-static';
 
 const colors = {
-  bg: '#0a0e16',
-  panel: '#0f141f',
+  bg: '#070b12',
+  panel: '#0e1420',
   gold: '#c9a86a',
-  goldStrong: '#e2c893',
-  white: '#e9eaf0',
-  slate: '#939cb0',
-  faint: '#667089',
+  goldStrong: '#ebd4a4',
+  white: '#f2f3f7',
+  slate: '#98a2b8',
+  faint: '#8490aa',
   sage: '#85bda1',
   border: 'rgba(214, 222, 235, 0.14)',
 };
@@ -29,17 +29,19 @@ export function GET() {
     <div style={{
       width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
       padding: '64px 72px', background: colors.bg, color: colors.white,
-      backgroundImage: 'linear-gradient(rgba(201,168,106,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,106,0.05) 1px, transparent 1px)',
+      backgroundImage: 'linear-gradient(rgba(201,168,106,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,106,0.045) 1px, transparent 1px)',
       backgroundSize: '48px 48px',
     }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        {/* Píldora del nombre, como el logo de la cabecera: borde dorado con un destello */}
-        <div style={{ display: 'flex', padding: 2, borderRadius: 999, background: `linear-gradient(110deg, rgba(201,168,106,0.35) 0%, rgba(201,168,106,0.35) 55%, #f6e2b4 78%, rgba(201,168,106,0.35) 100%)` }}>
-          <div style={{ display: 'flex', alignItems: 'center', padding: '12px 30px', borderRadius: 999, background: 'linear-gradient(135deg, #26211a 0%, #0e121b 70%)', fontSize: 24, fontWeight: 600, letterSpacing: 5, color: colors.white }}>
-            MIGUEL PINEDO
+        {/* Wordmark editorial alineado con el nuevo header (rombo dorado + tipografía limpia sin cápsula) */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+          <div style={{ width: 12, height: 12, background: colors.goldStrong, transform: 'rotate(45deg)' }}/>
+          <div style={{ display: 'flex', gap: 12, fontSize: 26, fontWeight: 600, letterSpacing: 5 }}>
+            <span style={{ color: colors.white }}>MIGUEL</span>
+            <span style={{ color: colors.goldStrong, fontWeight: 400 }}>PINEDO</span>
           </div>
         </div>
-        <div style={{ display: 'flex', fontSize: 22, letterSpacing: 4, color: colors.faint }}>PORTAFOLIO</div>
+        <div style={{ display: 'flex', fontSize: 20, letterSpacing: 4, color: colors.faint }}>PORTAFOLIO</div>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -49,7 +51,7 @@ export function GET() {
             <span>Miguel</span>
             <span style={{ color: colors.goldStrong }}>Pinedo</span>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', width: 420, border: `1px solid ${colors.border}`, borderRadius: 14, background: colors.panel, overflow: 'hidden' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', width: 420, border: `1px solid ${colors.border}`, borderRadius: 16, background: colors.panel, overflow: 'hidden' }}>
             <div style={{ display: 'flex', gap: 8, padding: '14px 18px', borderBottom: `1px solid ${colors.border}` }}>
               <div style={{ width: 12, height: 12, borderRadius: 999, background: '#ff5f57' }}/>
               <div style={{ width: 12, height: 12, borderRadius: 999, background: '#febc2e' }}/>
@@ -67,7 +69,7 @@ export function GET() {
       </div>
 
       <div style={{ display: 'flex', gap: 14 }}>
-        {tags.map((tag) => <div key={tag} style={{ display: 'flex', padding: '8px 18px', border: `1px solid rgba(201,168,106,0.3)`, borderRadius: 999, fontSize: 22, color: colors.gold }}>{tag}</div>)}
+        {tags.map((tag) => <div key={tag} style={{ display: 'flex', padding: '8px 18px', border: '1px solid rgba(201,168,106,0.32)', borderRadius: 999, fontSize: 22, color: colors.goldStrong }}>{tag}</div>)}
       </div>
     </div>,
     { width: ogImage.width, height: ogImage.height },

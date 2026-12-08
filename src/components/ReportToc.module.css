@@ -58,11 +58,13 @@
 }
 
 .mobileToc {
-  background: rgba(16, 21, 31, 0.75);
-  border: 1px solid var(--border-strong);
-  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  background: var(--surface);
+  border: 1px solid rgba(214, 222, 235, 0.12);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
   margin: 0 0 2.2rem;
-  padding: 0.85rem 1.1rem;
+  padding: 0.9rem 1.15rem;
 }
 
 .mobileToc .list {
@@ -81,10 +83,27 @@
   cursor: pointer;
   display: flex;
   font: 600 11px var(--mono);
+  gap: 0.6rem;
   justify-content: space-between;
   letter-spacing: 0.16em;
   list-style: none;
   text-transform: uppercase;
+}
+
+.summary::before {
+  color: var(--accent);
+  content: "▸";
+  display: inline-block;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+.mobileToc[open] .summary::before {
+  transform: rotate(90deg);
+}
+
+.summary > span:first-child {
+  margin-right: auto;
 }
 
 .summary::-webkit-details-marker {

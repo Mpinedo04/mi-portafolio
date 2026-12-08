@@ -11,6 +11,7 @@ import RouteTrace from '@/components/RouteTrace';
 import ParticleBackground from '@/components/ParticleBackground';
 import ScrollProgress from '@/components/ScrollProgress';
 import CommandPalette from '@/components/CommandPalette';
+import ArrowIcon from '@/components/ArrowIcon';
 import styles from './(website)/[lang]/not-found.module.css';
 import './(website)/globals.css';
 import './(website)/effects.css';
@@ -41,11 +42,11 @@ export default function GlobalNotFound() {
           <Header settings={siteSettings} lang="es"/>
           <main id="main-content" className={styles.wrap}>
             <section className={styles.section}>
-              <p className="section-label">{ui.label}</p>
-              <h1 className={styles.code}>4<span>0</span>4</h1>
+              <p className="section-label" data-no-reveal>{ui.label}</p>
+              <h1 className={styles.code} data-no-reveal>4<span>0</span>4</h1>
               <p className={styles.description}>{ui.description}</p>
               <RouteTrace lang="es"/>
-              <Link className="btn-primary" href="/">{ui.back}</Link>
+              <Link className="btn-primary" href="/"><span>{ui.back.replace(/\s*→\s*$/, '')}</span><ArrowIcon direction="right" size={14}/></Link>
             </section>
           </main>
           <Footer settings={siteSettings} lang="es"/>

@@ -23,40 +23,15 @@
 
 .footer p {
   color: var(--faint);
+  font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 1px;
 }
 
-.status {
+.hint {
   align-items: center;
-  background: rgba(133, 189, 161, 0.06);
-  border: 1px solid rgba(133, 189, 161, 0.2);
-  border-radius: 999px;
-  color: var(--light) !important;
   display: inline-flex;
-  gap: 0.55rem;
-  padding: 0.34rem 0.9rem;
-}
-
-.status a {
-  color: inherit;
-  font-family: var(--mono);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.status a:hover {
-  color: var(--accent-strong);
-}
-
-/* Piloto verde de «todo en marcha» con un latido suave */
-.dot {
-  animation: statusPulse 2.6s ease-in-out infinite;
-  background: var(--sage);
-  border-radius: 50%;
-  box-shadow: 0 0 0 0 rgba(133, 189, 161, 0.5);
-  height: 6px;
-  width: 6px;
+  gap: 0.45rem;
 }
 
 .kbdBtn {
@@ -69,25 +44,27 @@
 }
 
 .kbdBtn kbd {
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-strong);
-  border-radius: 4px;
-  font: 500 9.5px var(--mono);
-  letter-spacing: 0.04em;
-  padding: 1px 0.35rem;
+  border-radius: 5px;
+  color: var(--light);
+  font: 600 10px var(--mono);
+  letter-spacing: 0.05em;
+  padding: 2px 0.45rem;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
 
 .kbdBtn:hover kbd {
-  background: rgba(201, 168, 106, 0.1);
+  background: rgba(201, 168, 106, 0.12);
   border-color: rgba(201, 168, 106, 0.55);
   color: var(--accent-strong);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .footer {
     flex-direction: column;
-    gap: 0.8rem;
-    padding: 2rem 1.5rem 4.5rem;
+    gap: 0.75rem;
+    padding: 2rem 1.5rem 4.6rem;
     text-align: center;
   }
 }
@@ -95,16 +72,5 @@
 @media (hover: none), (max-width: 768px) {
   .hint {
     display: none;
-  }
-}
-
-@keyframes statusPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(133, 189, 161, 0.45); }
-  50% { box-shadow: 0 0 0 5px rgba(133, 189, 161, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dot {
-    animation: none;
   }
 }

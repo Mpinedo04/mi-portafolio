@@ -1,7 +1,6 @@
 export const siteSettings = {
   brandName: 'Miguel Pinedo',
   cvUrl: '/assets/CV_Miguel_Pinedo_moderno.pdf',
-  footerCredit: 'diseñado & construido manualmente',
   navigation: [
     { label: 'sobre mí', href: '/sobre-mi' },
     { label: 'proyectos', href: '/proyectos' },
@@ -67,10 +66,26 @@ export const experienceContent = {
   sectionLabel: '// experiencia',
   title: 'Experiencia',
   items: [
-    { role: 'Prácticas del Grado Superior ASIX', company: 'Simón Coll', period: '2025 – 2026', detail: 'Formación en centro de trabajo (FCT) del ciclo de Administración de Sistemas Informáticos en Red · 383 horas.' },
-    { role: 'Informático en prácticas', company: 'Finques Pardas', period: '9 meses', detail: 'Prácticas del Grado Medio de Sistemas Microinformáticos y Redes.' },
+    {
+      role: 'Diseño, Desarrollo Web y Labs Técnicos',
+      company: 'Proyectos personales',
+      period: 'Indefinido',
+      detail: 'Desarrollo de páginas y aplicaciones web a medida (portafolios, webs corporativas y apps interactivas como StagePlot Studio) con herramientas de IA y automatización, además de laboratorios propios de sistemas y ciberseguridad (SIEM con Wazuh y utilidades en Python).',
+    },
+    {
+      role: 'Técnico de Ciberseguridad y Redes (Prácticas ASIX)',
+      company: 'Simón Coll',
+      period: '2025 – 2026 · 6 meses',
+      detail: 'Revisión y análisis de logs para detectar anomalías y posibles vulnerabilidades en la red corporativa. Estudio de planos de red y simulación en Cisco Packet Tracer con propuesta de topología optimizada (383 h FCT).',
+    },
+    {
+      role: 'Informático en Prácticas (SMX)',
+      company: 'Finques Pardas',
+      period: '9 meses',
+      detail: 'Apoyo diario en ofimática, gestión y control de redes sociales corporativas y soporte técnico puntual en diagnóstico y reparación de equipos informáticos.',
+    },
   ],
-  others: 'Otros trabajos: camarero en La Bastilla (9 meses) e Interim Group (6 meses).',
+  others: 'Otros trabajos: camarero de eventos y restauración en La Bastilla (Zaragoza, 9 meses) y monitor de transporte escolar en Interim Group (6 meses).',
 };
 
 export const capabilities = [
@@ -236,8 +251,8 @@ export const contactContent = {
   // ID del formulario en formspree.io (lo que va después de /f/). Vacío: no se muestra el formulario.
   formspreeId: '',
   links: [
-    { label: 'mpinedo@gmail.com', url: 'mailto:mpinedo@gmail.com?subject=Contacto%20desde%20tu%20portafolio', iconKey: 'mail' },
-    { label: 'github', url: 'https://github.com/mpinedo04', iconKey: 'github' },
+    { label: 'mpinedofaci@gmail.com', url: 'mailto:mpinedofaci@gmail.com?subject=Contacto%20desde%20tu%20portafolio', iconKey: 'mail' },
+    { label: 'github', url: 'https://github.com/Mpinedo04', iconKey: 'github' },
   ],
   seo: { metaTitle: 'Contacto - Miguel Pinedo', metaDescription: 'Contacta con Miguel Pinedo: técnico en ciberseguridad y sistemas que busca su primer puesto en un SOC o en administración de sistemas.' },
 };

@@ -9,8 +9,11 @@ import { EvidenceLightboxProvider } from '@/components/EvidenceLightbox';
 import PortableTextRenderer from '@/components/PortableTextRenderer';
 import PrintButton from '@/components/PrintButton';
 import ReportToc from '@/components/ReportToc';
+import ArrowIcon from '@/components/ArrowIcon';
 import { pageMetadata } from '@/lib/seo';
 import styles from './page.module.css';
+
+const stripArrow = (label = '') => label.replace(/^\s*[←→↗↓]\s*|\s*[←→↗↓]\s*$/gu, '');
 
 export function generateStaticParams() {
   return locales.flatMap((lang) => localReports.map((report) => ({
@@ -73,16 +76,16 @@ export default async function ReportPage({ params }) {
 
           {(prevReport || nextReport) && <nav className={styles.pager} aria-label={ui.reports} lang={lang} data-no-print>
             {prevReport ? <Link className={styles.pagerLink} href={localePath(lang, `/proyectos/${projectSlug}/informe/${prevReport.slug}`)}>
-              <span className={styles.pagerLabel}>{ui.prevReport}</span>
+              <span className={styles.pagerLabel}><ArrowIcon direction="left" size={12}/><span>{stripArrow(ui.prevReport)}</span></span>
               <strong>{prevReport.title}</strong>
             </Link> : <span/>}
             {nextReport && <Link className={`${styles.pagerLink} ${styles.pagerNext}`} href={localePath(lang, `/proyectos/${projectSlug}/informe/${nextReport.slug}`)}>
-              <span className={styles.pagerLabel}>{ui.nextReport}</span>
+              <span className={`${styles.pagerLabel} ${styles.pagerLabelNext}`}><span>{stripArrow(ui.nextReport)}</span><ArrowIcon direction="right" size={12}/></span>
               <strong>{nextReport.title}</strong>
             </Link>}
           </nav>}
 
-          <div className={styles.back} lang={lang}><Link className="btn-ghost" href={localePath(lang, backHref)}>{single ? ui.back : ui.backToList}</Link></div>
+          <div className={styles.back} lang={lang}><Link className="btn-ghost" href={localePath(lang, backHref)}><ArrowIcon direction="left" size={14}/><span>{stripArrow(single ? ui.back : ui.backToList)}</span></Link></div>
         </article>
 
         {headings.length >= 2 && <div className={styles.desktopTocSlot} lang={lang}>

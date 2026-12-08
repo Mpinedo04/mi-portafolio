@@ -1,4 +1,6 @@
-.section { max-width: 1080px; margin: 0 auto; }
+.section {
+  --rail: 1080px;
+}
 
 .eyebrowRow {
   align-items: center;
@@ -167,7 +169,10 @@
 }
 
 .docArrow {
+  align-items: center;
   color: var(--accent-strong);
+  display: inline-flex;
+  justify-content: center;
   transition: transform 0.2s ease;
 }
 
@@ -210,10 +215,17 @@
 }
 
 .pagerLabel {
+  align-items: center;
   color: var(--accent);
+  display: inline-flex;
   font: 600 10px var(--mono);
+  gap: 0.4rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.pagerLabelNext {
+  justify-content: flex-end;
 }
 
 .pagerLink strong {
@@ -228,8 +240,8 @@
 }
 
 @media (max-width: 768px) {
-  .section { padding-left: 1.4rem; padding-right: 1.4rem; }
   .docItem { grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0.8rem; }
   .pager { grid-template-columns: 1fr; }
   .pagerNext { text-align: left; }
+  .pagerLabelNext { justify-content: flex-start; }
 }

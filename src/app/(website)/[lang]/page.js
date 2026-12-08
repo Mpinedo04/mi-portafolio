@@ -5,8 +5,11 @@ import { t } from '@/i18n/ui';
 import Hero from '@/components/Hero';
 import FeaturedProject from '@/components/FeaturedProject';
 import StatsStrip from '@/components/StatsStrip';
+import ArrowIcon from '@/components/ArrowIcon';
 import { pageMetadata } from '@/lib/seo';
 import styles from './page.module.css';
+
+const stripArrow = (label = '') => label.replace(/\s*[→↗←↓]\s*$/u, '');
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
@@ -32,7 +35,10 @@ export default async function HomePage({ params }) {
         <div className={styles.introBody}>
           <p className={styles.copy}>{homeContent.introBody}</p>
           <div className={styles.introCta}>
-            <Link className="btn-primary" href={localePath(lang, '/sobre-mi')}>{ui.home.seeProfile}</Link>
+            <Link className="btn-primary" href={localePath(lang, '/sobre-mi')}>
+              <span>{stripArrow(ui.home.seeProfile)}</span>
+              <ArrowIcon direction="right" size={14}/>
+            </Link>
           </div>
         </div>
       </div>

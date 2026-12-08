@@ -138,7 +138,7 @@ const MESSAGES = {
     htopProcs: ['wazuh-manager --rules custom', 'curiosidad --sin-limite', 'aprender --linux --windows --redes', 'sysmon64 -accepteula', 'stageplot-studio --backend supabase', 'cafe --dosis doble', 'sudo rm -rf / [bloqueado]'],
     htopUptime: 'activo desde 2020', htopEnd: '(htop cerrado · Ctrl+C también sale)',
     neofetch: {
-      rows: [['OS', 'ASIX · perfil ciberseguridad'], ['Host', 'miguelpinedo.vercel.app'], ['Kernel', 'blue-team 8.01'], ['Uptime', 'en IT desde 2020'], ['Shell', 'bash · powershell'], ['SIEM', 'Wazuh + Sysmon'], ['Stack', 'Linux · Windows Server · Next.js'], ['Idiomas', 'español · català · english B1'], ['Estado', '● disponible para trabajar']],
+      rows: [['OS', 'ASIX · perfil ciberseguridad'], ['Host', 'portafolio-miguel-pinedo.vercel.app'], ['Kernel', 'blue-team 8.01'], ['Uptime', 'en IT desde 2020'], ['Shell', 'bash · powershell'], ['SIEM', 'Wazuh + Sysmon'], ['Stack', 'Linux · Windows Server · Next.js'], ['Idiomas', 'español · català · english B1'], ['Estado', '● disponible para trabajar']],
     },
     cowsayDefault: 'contrata a Miguel, muuu',
     coffeeDone: '[OK] cafeína al 100 % · productividad +42 %',
@@ -234,7 +234,7 @@ const MESSAGES = {
     htopProcs: ['wazuh-manager --rules custom', 'curiosity --no-limit', 'learn --linux --windows --networks', 'sysmon64 -accepteula', 'stageplot-studio --backend supabase', 'coffee --double-shot', 'sudo rm -rf / [blocked]'],
     htopUptime: 'running since 2020', htopEnd: '(htop closed · Ctrl+C also quits)',
     neofetch: {
-      rows: [['OS', 'ASIX · cybersecurity profile'], ['Host', 'miguelpinedo.vercel.app'], ['Kernel', 'blue-team 8.01'], ['Uptime', 'in IT since 2020'], ['Shell', 'bash · powershell'], ['SIEM', 'Wazuh + Sysmon'], ['Stack', 'Linux · Windows Server · Next.js'], ['Languages', 'español · català · english B1'], ['Status', '● open to work']],
+      rows: [['OS', 'ASIX · cybersecurity profile'], ['Host', 'portafolio-miguel-pinedo.vercel.app'], ['Kernel', 'blue-team 8.01'], ['Uptime', 'in IT since 2020'], ['Shell', 'bash · powershell'], ['SIEM', 'Wazuh + Sysmon'], ['Stack', 'Linux · Windows Server · Next.js'], ['Languages', 'español · català · english B1'], ['Status', '● open to work']],
     },
     cowsayDefault: 'hire Miguel, moo',
     coffeeDone: '[OK] caffeine at 100 % · productivity +42 %',
@@ -330,7 +330,7 @@ const MESSAGES = {
     htopProcs: ['wazuh-manager --rules custom', 'curiositat --sense-limit', 'aprendre --linux --windows --xarxes', 'sysmon64 -accepteula', 'stageplot-studio --backend supabase', 'cafe --dosi-doble', 'sudo rm -rf / [bloquejat]'],
     htopUptime: 'actiu des del 2020', htopEnd: '(htop tancat · Ctrl+C també surt)',
     neofetch: {
-      rows: [['OS', 'ASIX · perfil ciberseguretat'], ['Host', 'miguelpinedo.vercel.app'], ['Kernel', 'blue-team 8.01'], ['Uptime', 'a la informàtica des del 2020'], ['Shell', 'bash · powershell'], ['SIEM', 'Wazuh + Sysmon'], ['Stack', 'Linux · Windows Server · Next.js'], ['Idiomes', 'español · català · english B1'], ['Estat', '● disponible per treballar']],
+      rows: [['OS', 'ASIX · perfil ciberseguretat'], ['Host', 'portafolio-miguel-pinedo.vercel.app'], ['Kernel', 'blue-team 8.01'], ['Uptime', 'a la informàtica des del 2020'], ['Shell', 'bash · powershell'], ['SIEM', 'Wazuh + Sysmon'], ['Stack', 'Linux · Windows Server · Next.js'], ['Idiomes', 'español · català · english B1'], ['Estat', '● disponible per treballar']],
     },
     cowsayDefault: 'contracta en Miguel, muuu',
     coffeeDone: '[OK] cafeïna al 100 % · productivitat +42 %',

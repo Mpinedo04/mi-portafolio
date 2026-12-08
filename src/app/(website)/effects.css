@@ -279,14 +279,24 @@ html.is-plucking * {
     var(--surface);
 }
 
-/* ---------- títulos que se descifran al aparecer ---------- */
+/* ---------- aparición editorial suave sin descuadres (GPU) ---------- */
 
-[data-scrambling] {
-  color: var(--accent-strong);
+[data-reveal] {
+  filter: blur(4px);
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
 }
 
-.section-label[data-scrambling] {
-  color: var(--sage);
+[data-reveal="visible"] {
+  filter: blur(0);
+  opacity: 1;
+  transform: none;
+  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -294,5 +304,12 @@ html.is-plucking * {
   .fx-lights.is-leaving,
   .fx-toast {
     animation: none;
+  }
+
+  [data-reveal] {
+    filter: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

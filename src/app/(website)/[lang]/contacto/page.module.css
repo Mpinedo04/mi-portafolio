@@ -40,6 +40,10 @@
   display: none;
 }
 
+.card :global(.page-title) {
+  margin-bottom: 1.25rem;
+}
+
 .subtitle {
   color: var(--light);
   font-size: 15.5px;

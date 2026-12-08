@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { caseStudyPath } from '@/data/reports';
 import { localePath } from '@/i18n/config';
 import { t } from '@/i18n/ui';
+import ArrowIcon from './ArrowIcon';
 import styles from './ProjectCard.module.css';
 
 const isExternal = (url) => /^https?:\/\//.test(url);
 const isSvg = (url) => /\.svg(\?|$)/i.test(url || '');
+const stripArrow = (label = '') => label.replace(/\s*[→↗←↓]\s*$/u, '');
 
 /*
  * Tarjeta de proyecto.
@@ -57,7 +59,10 @@ export default function ProjectCard({ project, index = 0, headingLevel = 'h2', l
         priority={Boolean(project.featured)}
         unoptimized={isSvg(mainImage)}
       />
-      {primary && <span className={styles.badge} aria-hidden="true">{primary.label} {primary.external ? '↗' : '→'}</span>}
+      {primary && <span className={styles.badge} aria-hidden="true">
+        <span>{primary.label}</span>
+        <ArrowIcon direction={primary.external ? 'upRight' : 'right'} size={12}/>
+      </span>}
     </div>}
     <div className={styles.body}>
       <p className="project-num">[ {project.customLabel || String(index + 1).padStart(3, '0')} ]</p>
@@ -67,11 +72,11 @@ export default function ProjectCard({ project, index = 0, headingLevel = 'h2', l
       {project.stats?.length > 0 && <div className={styles.stats} aria-label={`${ui.results} ${project.title}`}>{project.stats.map((stat) => <span key={`${stat.value}-${stat.label}`}><strong>{stat.value}</strong> {stat.label}</span>)}</div>}
       {project.tags?.length > 0 && <div className="tag-list">{project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>}
       <div className={styles.links}>
-        {reportHref && <Link className={styles.link} href={reportHref}>{ui.caseStudy} →</Link>}
-        {!reportHref && detailHref && <Link className={styles.link} href={detailHref}>{ui.details} →</Link>}
-        {demo && <a className={styles.link} href={demo.url} target={isExternal(demo.url) ? '_blank' : undefined} rel={isExternal(demo.url) ? 'noopener noreferrer' : undefined}>{demo.label || ui.demo} ↗</a>}
-        {repository && <a className={styles.link} href={repository.url} target="_blank" rel="noopener noreferrer">{repository.label || ui.code} ↗</a>}
-        {others.map((link) => <a className={styles.link} href={link.url} target={isExternal(link.url) ? '_blank' : undefined} rel={isExternal(link.url) ? 'noopener noreferrer' : undefined} download={link.kind === 'download' || undefined} key={`${link.kind}-${link.url}`}>{link.label}</a>)}
+        {reportHref && <Link className={styles.link} href={reportHref}><span>{ui.caseStudy}</span><ArrowIcon direction="right" size={13}/></Link>}
+        {!reportHref && detailHref && <Link className={styles.link} href={detailHref}><span>{ui.details}</span><ArrowIcon direction="right" size={13}/></Link>}
+        {demo && <a className={styles.link} href={demo.url} target={isExternal(demo.url) ? '_blank' : undefined} rel={isExternal(demo.url) ? 'noopener noreferrer' : undefined}><span>{demo.label || ui.demo}</span><ArrowIcon direction="upRight" size={13}/></a>}
+        {repository && <a className={styles.link} href={repository.url} target="_blank" rel="noopener noreferrer"><span>{repository.label || ui.code}</span><ArrowIcon direction="upRight" size={13}/></a>}
+        {others.map((link) => <a className={styles.link} href={link.url} target={isExternal(link.url) ? '_blank' : undefined} rel={isExternal(link.url) ? 'noopener noreferrer' : undefined} download={link.kind === 'download' || undefined} key={`${link.kind}-${link.url}`}><span>{stripArrow(link.label)}</span>{link.kind === 'download' && <ArrowIcon direction="down" size={13}/>}</a>)}
       </div>
     </div>
   </article>;

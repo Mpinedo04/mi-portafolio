@@ -35,7 +35,7 @@ const es = {
   home: { profileLabel: '// 02 - perfil', seeProfile: 'ver perfil y experiencia →', statsLabel: 'Cifras clave' },
   projects: {
     metaTitle: 'Proyectos - Miguel Pinedo',
-    metaDescription: 'Proyectos de Miguel Pinedo: laboratorio SOC con Wazuh, CyberProject MiniSOC SIEM en Python y SQLite, StagePlot Studio y webs desplegadas en Vercel.',
+    metaDescription: 'Proyectos de Miguel Pinedo: laboratorio SOC con Wazuh, CyberProject MiniSOC SIEM, COSMIC Linux, StagePlot Studio, RepoPulse, FluidLab 3D, SoundForge y webs en Vercel.',
     label: '// 02 - proyectos', title: 'Trabajo seleccionado',
     filterAll: 'Todos', filterLab: 'Ciberseguridad y Sistemas', filterApp: 'Aplicaciones', filterWeb: 'Web',
     searchPlaceholder: 'Filtrar por tecnología, herramienta o nombre…',
@@ -51,13 +51,9 @@ const es = {
   about: {
     capabilitiesLabel: '// capacidades', capabilitiesTitle: 'Qué sé hacer', illustration: 'Ilustración de', opsAria: 'capacidades',
     opsLive: 'matriz de capacidades activa', opsNodes: 'nodos activos',
-    availability: 'Disponible · SOC L1 · Blue Team · Sistemas',
   },
   contact: {
     orWrite: 'o escríbeme directamente',
-    copyEmail: 'copiar correo',
-    copiedEmail: 'correo copiado ✓',
-    availability: 'Disponible para incorporación inmediata · SOC, Blue Team o Sistemas',
   },
   palette: {
     title: 'Buscar en el portafolio', placeholder: 'busca una página, un proyecto o una acción…', close: 'Cerrar la búsqueda',
@@ -67,10 +63,10 @@ const es = {
     language: 'idioma', empty: 'sin resultados', move: 'moverse', open: 'abrir', closeKey: 'cerrar',
   },
   effects: {
-    consoleHello: '¿Curioseando el código? Eso me gusta.\nEsta web la he diseñado y programado yo. Si buscas a alguien así para tu equipo: mpinedo@gmail.com\nPista: en la terminal de la portada escribe «ctf».',
+    consoleHello: '¿Curioseando el código? Eso me gusta.\nEsta web la he diseñado y programado yo. Si buscas a alguien así para tu equipo: mpinedofaci@gmail.com\nPista: en la terminal de la portada escribe «ctf».',
     away: '⏸ sesión en pausa · Miguel Pinedo', konami: '↑↑↓↓←→←→BA · modo hacker activado',
   },
-  footer: { status: 'todos los sistemas operativos', build: 'Ver este despliegue en GitHub', paletteHint: 'busca con' },
+  footer: { paletteHint: 'busca con' },
   notFound: {
     label: '// ERROR 404 · PÁGINA NO ENCONTRADA',
     description: 'La página que buscas no existe o ha cambiado de dirección.',
@@ -121,7 +117,7 @@ const en = {
   home: { profileLabel: '// 02 - profile', seeProfile: 'see profile and experience →', statsLabel: 'Key figures' },
   projects: {
     metaTitle: 'Projects - Miguel Pinedo',
-    metaDescription: 'Projects by Miguel Pinedo: a Wazuh SOC lab with three incident reports, CyberProject MiniSOC SIEM in Python and SQLite, StagePlot Studio and websites deployed on Vercel.',
+    metaDescription: 'Projects by Miguel Pinedo: Wazuh SOC lab, CyberProject MiniSOC SIEM, COSMIC Linux themes, StagePlot Studio, RepoPulse, FluidLab 3D, SoundForge and websites on Vercel.',
     label: '// 02 - projects', title: 'Selected work',
     filterAll: 'All', filterLab: 'Cybersecurity & Systems', filterApp: 'Applications', filterWeb: 'Web',
     searchPlaceholder: 'Filter by tech, tool or project name…',
@@ -137,13 +133,9 @@ const en = {
   about: {
     capabilitiesLabel: '// capabilities', capabilitiesTitle: 'What I can do', illustration: 'Illustration of', opsAria: 'capabilities',
     opsLive: 'live capability matrix', opsNodes: 'nodes online',
-    availability: 'Open to work · SOC L1 · Blue Team · Systems',
   },
   contact: {
     orWrite: 'or email me directly',
-    copyEmail: 'copy email',
-    copiedEmail: 'email copied ✓',
-    availability: 'Available immediately · SOC, Blue Team or Systems Administration',
   },
   palette: {
     title: 'Search the portfolio', placeholder: 'search for a page, a project or an action…', close: 'Close search',
@@ -153,10 +145,10 @@ const en = {
     language: 'language', empty: 'no results', move: 'move', open: 'open', closeKey: 'close',
   },
   effects: {
-    consoleHello: 'Poking around the code? I like that.\nI designed and built this site myself. If you are looking for someone like that for your team: mpinedo@gmail.com\nHint: type "ctf" in the terminal on the home page.',
+    consoleHello: 'Poking around the code? I like that.\nI designed and built this site myself. If you are looking for someone like that for your team: mpinedofaci@gmail.com\nHint: type "ctf" in the terminal on the home page.',
     away: '⏸ session paused · Miguel Pinedo', konami: '↑↑↓↓←→←→BA · hacker mode on',
   },
-  footer: { status: 'all systems operational', build: 'See this deployment on GitHub', paletteHint: 'search with' },
+  footer: { paletteHint: 'search with' },
   notFound: {
     label: '// ERROR 404 · PAGE NOT FOUND',
     description: 'The page you are looking for does not exist or has moved.',
@@ -207,7 +199,7 @@ const ca = {
   home: { profileLabel: '// 02 - perfil', seeProfile: 'veure perfil i experiència →', statsLabel: 'Xifres clau' },
   projects: {
     metaTitle: 'Projectes - Miguel Pinedo',
-    metaDescription: 'Projectes de Miguel Pinedo: laboratori SOC amb Wazuh, CyberProject MiniSOC SIEM en Python i SQLite, StagePlot Studio i webs publicades a Vercel.',
+    metaDescription: 'Projectes de Miguel Pinedo: laboratori SOC amb Wazuh, CyberProject MiniSOC SIEM, COSMIC Linux, StagePlot Studio, RepoPulse, FluidLab 3D, SoundForge i webs a Vercel.',
     label: '// 02 - projectes', title: 'Treball seleccionat',
     filterAll: 'Tots', filterLab: 'Ciberseguretat i Sistemes', filterApp: 'Aplicacions', filterWeb: 'Web',
     searchPlaceholder: 'Filtrar per tecnologia, eina o nom…',
@@ -223,13 +215,9 @@ const ca = {
   about: {
     capabilitiesLabel: '// capacitats', capabilitiesTitle: 'Què sé fer', illustration: 'Il·lustració de', opsAria: 'capacitats',
     opsLive: 'matriu de capacitats activa', opsNodes: 'nodes actius',
-    availability: 'Disponible · SOC L1 · Blue Team · Sistemes',
   },
   contact: {
     orWrite: 'o escriu-me directament',
-    copyEmail: 'copiar correu',
-    copiedEmail: 'correu copiat ✓',
-    availability: 'Disponible per a incorporació immediata · SOC, Blue Team o Sistemes',
   },
   palette: {
     title: 'Cercar al portafoli', placeholder: 'cerca una pàgina, un projecte o una acció…', close: 'Tancar la cerca',
@@ -239,10 +227,10 @@ const ca = {
     language: 'idioma', empty: 'cap resultat', move: 'moure’s', open: 'obrir', closeKey: 'tancar',
   },
   effects: {
-    consoleHello: 'Tafanejant el codi? Això m’agrada.\nAquesta web l’he dissenyada i programada jo. Si busques algú així per al teu equip: mpinedo@gmail.com\nPista: al terminal de la portada escriu «ctf».',
+    consoleHello: 'Tafanejant el codi? Això m’agrada.\nAquesta web l’he dissenyada i programada jo. Si busques algú així per al teu equip: mpinedofaci@gmail.com\nPista: al terminal de la portada escriu «ctf».',
     away: '⏸ sessió en pausa · Miguel Pinedo', konami: '↑↑↓↓←→←→BA · mode hacker activat',
   },
-  footer: { status: 'tots els sistemes operatius', build: 'Veure aquest desplegament a GitHub', paletteHint: 'cerca amb' },
+  footer: { paletteHint: 'cerca amb' },
   notFound: {
     label: '// ERROR 404 · PÀGINA NO TROBADA',
     description: 'La pàgina que busques no existeix o ha canviat d’adreça.',

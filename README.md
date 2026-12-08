@@ -8,7 +8,7 @@
 
 Portafolio de Miguel Pinedo, Técnico Superior en Administración de Sistemas Informáticos en Red (ASIX) con perfil de ciberseguridad, que busca su primer puesto en un SOC o en administración de sistemas. El proyecto principal es un laboratorio SOC completo con Wazuh, Sysmon, Windows y Linux, documentado con una guía y tres informes de incidentes. La web está en español, inglés y catalán.
 
-**[Ver la web →](https://miguelpinedo.vercel.app)** · [Laboratorio SOC](https://miguelpinedo.vercel.app/proyectos/laboratorio-soc-wazuh) · [Currículum (PDF)](https://miguelpinedo.vercel.app/assets/CV_Miguel_Pinedo_moderno.pdf) · [Contacto](https://miguelpinedo.vercel.app/contacto)
+**[Ver la web →](https://portafolio-miguel-pinedo.vercel.app)** · [Laboratorio SOC](https://portafolio-miguel-pinedo.vercel.app/proyectos/laboratorio-soc-wazuh) · [Currículum (PDF)](https://portafolio-miguel-pinedo.vercel.app/assets/CV_Miguel_Pinedo_moderno.pdf) · [Contacto](https://portafolio-miguel-pinedo.vercel.app/contacto)
 
 > Todo el contenido del laboratorio se generó en un entorno propio, aislado y autorizado. El repositorio no contiene contraseñas ni credenciales del despliegue.
 
@@ -22,10 +22,10 @@ El laboratorio reproduce el flujo de trabajo de un analista defensivo: recolecci
 
 | Documento | Contenido |
 | --- | --- |
-| [Guía visual del laboratorio](https://miguelpinedo.vercel.app/proyectos/laboratorio-soc-wazuh/informe/guia-lab-soc-wazuh) | Montaje paso a paso, endpoints, bitácora y detecciones |
-| [SOC-2026-001 · Fuerza bruta SSH](https://miguelpinedo.vercel.app/proyectos/laboratorio-soc-wazuh/informe/incidente-ssh-soc-2026-001) | Detección, respuesta activa y correlación con Wireshark |
-| [SOC-2026-002 · PowerShell codificado](https://miguelpinedo.vercel.app/proyectos/laboratorio-soc-wazuh/informe/incidente-powershell-soc-2026-002) | Comando Base64 detectado por Sysmon y Wazuh |
-| [SOC-2026-003 · Integridad de archivos](https://miguelpinedo.vercel.app/proyectos/laboratorio-soc-wazuh/informe/incidente-fim-soc-2026-003) | FIM en tiempo real y regla personalizada 100100 |
+| [Guía visual del laboratorio](https://portafolio-miguel-pinedo.vercel.app/proyectos/laboratorio-soc-wazuh/informe/guia-lab-soc-wazuh) | Montaje paso a paso, endpoints, bitácora y detecciones |
+| [SOC-2026-001 · Fuerza bruta SSH](https://portafolio-miguel-pinedo.vercel.app/proyectos/laboratorio-soc-wazuh/informe/incidente-ssh-soc-2026-001) | Detección, respuesta activa y correlación con Wireshark |
+| [SOC-2026-002 · PowerShell codificado](https://portafolio-miguel-pinedo.vercel.app/proyectos/laboratorio-soc-wazuh/informe/incidente-powershell-soc-2026-002) | Comando Base64 detectado por Sysmon y Wazuh |
+| [SOC-2026-003 · Integridad de archivos](https://portafolio-miguel-pinedo.vercel.app/proyectos/laboratorio-soc-wazuh/informe/incidente-fim-soc-2026-003) | FIM en tiempo real y regla personalizada 100100 |
 
 Configuración descargable: [regla `fim_soc_lab.xml`](public/config/fim_soc_lab.xml) · [configuración de Sysmon](public/config/sysmon-lab.xml).
 
@@ -128,7 +128,7 @@ sequenceDiagram
 | --- | --- | --- |
 | CyberProject MiniSOC SIEM | SIEM defensivo en Python y SQLite sin dependencias externas: API HTTP de ingesta, 7 reglas MITRE ATT&CK y consola web para analistas SOC | [Código](https://github.com/Mpinedo04/ciberproyect) |
 | COSMIC Desktop Styles v2 | Suite de temas y gestión visual para COSMIC Desktop (Pop!_OS 24.04 / Wayland): paleta, fondos animados, backups automáticos y script `install.sh` | [Código](https://github.com/Mpinedo04/temas-linux-personalizados) |
-| StagePlot Studio | App de pago: editor de stage plots en 3D para sonido en directo (patchbay, input list, ficha técnica) con backend en Supabase, licencias y control de dispositivos | [Caso de estudio](https://miguelpinedo.vercel.app/proyectos/stageplot-studio/informe/caso-stageplot-studio) · [Web](https://stageplot-studio.pages.dev/) · código privado |
+| StagePlot Studio | App de pago: editor de stage plots en 3D para sonido en directo (patchbay, input list, ficha técnica) con backend en Supabase, licencias y control de dispositivos | [Caso de estudio](https://portafolio-miguel-pinedo.vercel.app/proyectos/stageplot-studio/informe/caso-stageplot-studio) · [Web](https://stageplot-studio.pages.dev/) · código privado |
 | RepoPulse | Analizador visual de repositorios GitHub con React, TypeScript y Vite: resumen ejecutivo, score de calidad 0–100, arquitectura Mermaid y soporte OAuth/PAT | [Demo](https://analizador-repos.vercel.app/) · [Código](https://github.com/Mpinedo04/analizador-repos) |
 | FluidLab 3D | Laboratorio interactivo de física y fluidos 3D con Three.js y WebGL2: 7 simuladores, controles de gravedad/viscosidad/presión y preset de calidad | [Demo](https://appvik.vercel.app/) · [Código](https://github.com/Mpinedo04/appvik) |
 | SoundForge | Suite local de audio con IA en Python (FastAPI + React + Demucs + Shazamio): separación de pistas en 4/6 stems, detección de BPM/tonalidad y reconocimiento de canciones | [Código](https://github.com/Mpinedo04/app-de-separacion-pistas-y-saber-cancion) |
@@ -216,7 +216,7 @@ No compartas ni subas `.env.local`.
 
 **Miguel Pinedo**
 
-- [Web](https://miguelpinedo.vercel.app)
+- [Web](https://portafolio-miguel-pinedo.vercel.app)
 - [GitHub](https://github.com/Mpinedo04)
-- [Contacto](https://miguelpinedo.vercel.app/contacto)
-- [Currículum](https://miguelpinedo.vercel.app/assets/CV_Miguel_Pinedo_moderno.pdf)
+- [Contacto](https://portafolio-miguel-pinedo.vercel.app/contacto)
+- [Currículum](https://portafolio-miguel-pinedo.vercel.app/assets/CV_Miguel_Pinedo_moderno.pdf)

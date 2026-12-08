@@ -10,9 +10,9 @@
 .content :global(pre) :global(code) { background: none; padding: 0; font-size: inherit; }
 .content :global(blockquote) { background: rgba(201, 168, 106, 0.04); border-left: 2px solid var(--green); border-radius: 0 8px 8px 0; margin: 1.5rem 0; padding: 0.9rem 1.2rem; }
 .figure { margin: 2rem 0; }
-.figure img { width: 100%; height: auto; border: 1px solid var(--border-strong); border-radius: 10px; }
+.figure img { width: 100%; height: auto; border: 1px solid rgba(214, 222, 235, 0.14); border-radius: 12px; box-shadow: var(--shadow-card); }
 .figure figcaption { color: var(--slate); font: .82rem var(--mono); margin-top: .7rem; }
-.tableWrap { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--border-strong); border-radius: 10px; }
+.tableWrap { overflow-x: auto; margin: 1.5rem 0; background: var(--surface); border: 1px solid rgba(214, 222, 235, 0.12); border-radius: 12px; box-shadow: var(--shadow-card); }
 .tableWrap table { width: 100%; border-collapse: collapse; }
 .tableWrap th, .tableWrap td { border-bottom: 1px solid var(--border); padding: .7rem .85rem; text-align: left; font-size: 14px; }
 .tableWrap tbody tr:last-child td { border-bottom: 0; }

@@ -7,7 +7,7 @@ const flattenParts = (parts = []) => parts.map((part) => (typeof part === 'strin
 function installMockWindow() {
   const store = new Map();
   globalThis.window = {
-    location: { origin: 'https://miguelpinedo.vercel.app' },
+    location: { origin: 'https://portafolio-miguel-pinedo.vercel.app' },
     localStorage: {
       getItem: (key) => (store.has(key) ? store.get(key) : null),
       setItem: (key, value) => store.set(key, String(value)),
@@ -49,7 +49,7 @@ function createApi(overrides = {}) {
           { title: 'RepoPulse', slug: 'analizador-repos' },
         ],
         cvUrl: '/assets/CV_Miguel_Pinedo_moderno.pdf',
-        email: { label: 'miguelpinedo2004@gmail.com', url: 'mailto:miguelpinedo2004@gmail.com' },
+        email: { label: 'mpinedofaci@gmail.com', url: 'mailto:mpinedofaci@gmail.com' },
         github: { label: 'github.com/Mpinedo04', url: 'https://github.com/Mpinedo04' },
         skillLines: [{ tone: 'ok', text: '[OK] Wazuh' }],
       },

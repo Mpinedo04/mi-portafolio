@@ -1,7 +1,6 @@
 // Textos en català. Només els camps traduïbles: la resta (imatges, enllaços, ordre…) surt de src/data/portfolio.js.
 const ca = {
   siteSettings: {
-    footerCredit: 'dissenyat i construït a mà',
     navigation: [{ label: 'sobre mi' }, { label: 'projectes' }, { label: 'estudis' }, { label: 'contacte' }],
     seo: { metaTitle: 'Miguel Pinedo · Ciberseguretat i sistemes', metaDescription: 'Portafoli de Miguel Pinedo, Tècnic Superior en ASIX amb perfil de ciberseguretat: laboratori SOC amb Wazuh, informes d’incidents, administració de sistemes i desenvolupament web segur.' },
   },
@@ -55,10 +54,24 @@ const ca = {
     sectionLabel: '// experiència',
     title: 'Experiència',
     items: [
-      { role: 'Pràctiques del Grau Superior ASIX', detail: 'Formació en centre de treball (FCT) del cicle d’Administració de Sistemes Informàtics en Xarxa · 383 hores.' },
-      { role: 'Informàtic en pràctiques', period: '9 mesos', detail: 'Pràctiques del Grau Mitjà de Sistemes Microinformàtics i Xarxes.' },
+      {
+        role: 'Disseny, Desenvolupament Web i Labs Tècnics',
+        company: 'Projectes personals',
+        period: 'Indefinit',
+        detail: 'Desenvolupament de pàgines i aplicacions web a mida (portafolis, webs corporatives i apps interactives com StagePlot Studio) integrant eines d’IA i automatització, a més de laboratoris propis de sistemes i ciberseguretat (SIEM amb Wazuh i utilitats en Python).',
+      },
+      {
+        role: 'Tècnic de Ciberseguretat i Xarxes (Pràctiques ASIX)',
+        period: '2025 – 2026 · 6 mesos',
+        detail: 'Revisió i anàlisi de logs per detectar anomalies i possibles vulnerabilitats a la xarxa corporativa. Estudi de plànols de xarxa i simulació amb Cisco Packet Tracer proposant una topologia optimitzada (383 h FCT).',
+      },
+      {
+        role: 'Informàtic en Pràctiques (SMX)',
+        period: '9 mesos',
+        detail: 'Suport diari en ofimàtica, gestió i control de xarxes socials corporatives i suport tècnic puntual en diagnòstic i reparació d’equips informàtics.',
+      },
     ],
-    others: 'Altres feines: cambrer a La Bastilla (9 mesos) i Interim Group (6 mesos).',
+    others: 'Altres feines: cambrer d’esdeveniments i restauració a La Bastilla (Saragossa, 9 mesos) i monitor de transport escolar a Interim Group (6 mesos).',
   },
   capabilities: [
     { title: 'Windows Server', description: 'Creació, configuració i gestió de servidors Windows: rols, usuaris, permisos, polítiques i bastionament bàsic.', tags: ['AD', 'GPO', 'Rols', 'Bastionament'] },

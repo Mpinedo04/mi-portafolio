@@ -40,6 +40,8 @@ describe('data/content integrity', () => {
       expect(data.aboutContent.seo.metaTitle).toBeTruthy();
       expect(data.studiesContent.seo.metaTitle).toBeTruthy();
       expect(data.contactContent.seo.metaTitle).toBeTruthy();
+      expect(data.experienceContent.items).toHaveLength(3);
+      expect(data.contactContent.links.some((link) => link.url.includes('mpinedofaci@gmail.com'))).toBe(true);
     });
 
     // Ensure EN and CA actually override ES copy for every newly added project
@@ -108,8 +110,10 @@ describe('data/content integrity', () => {
     expect(caseStudyPath(repopulse)).toBeNull();
   });
 
-  it('keeps security.txt and Flag 03 intact', () => {
+  it('keeps security.txt, canonical URL, email, and Flag 03 intact', () => {
     const securityTxt = fs.readFileSync(publicFile('/.well-known/security.txt'), 'utf8');
     expect(securityTxt).toContain('FLAG{rfc9116_security_txt}');
+    expect(securityTxt).toContain('mpinedofaci@gmail.com');
+    expect(securityTxt).toContain('portafolio-miguel-pinedo.vercel.app');
   });
 });

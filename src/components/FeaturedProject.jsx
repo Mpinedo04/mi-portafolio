@@ -3,13 +3,15 @@ import Link from 'next/link';
 import { caseStudyPath } from '@/data/reports';
 import { localePath } from '@/i18n/config';
 import { t } from '@/i18n/ui';
+import ArrowIcon from './ArrowIcon';
 import styles from './FeaturedProject.module.css';
 
 const isExternal = (url) => /^https?:\/\//.test(url);
 const isSvg = (url) => /\.svg(\?|$)/i.test(url || '');
 const imageOf = (project) => (typeof project.mainImage === 'string' ? project.mainImage : '');
+const stripArrow = (label = '') => label.replace(/\s*[→↗←↓]\s*$/u, '');
 
-/* Portada: proyecto principal con sus cifras e informes, y el resto en una fila compacta. */
+/* Portada: proyecto principal con sus cifras e informes, y el resto en una rejilla editorial simétrica. */
 export default function FeaturedProject({ projects = [], lang = 'es' }) {
   const ui = t(lang).featured;
   const local = (path) => localePath(lang, path);
@@ -25,13 +27,19 @@ export default function FeaturedProject({ projects = [], lang = 'es' }) {
   return <section className={styles.section} aria-labelledby="destacado-titulo">
     <div className={styles.head}>
       <p className="section-label">{ui.label}</p>
-      <Link className={styles.all} href={local('/proyectos')}>{ui.all}</Link>
+      <Link className={styles.all} href={local('/proyectos')}>
+        <span>{stripArrow(ui.all)}</span>
+        <ArrowIcon direction="right" size={13} className={styles.allIcon}/>
+      </Link>
     </div>
 
     <article className={`spotlight-card ${styles.feature}`}>
       {image && <Link href={caseStudy} className={styles.media} tabIndex={-1} aria-hidden="true">
         <Image src={image} alt="" width={1600} height={1000} sizes="(max-width: 900px) 100vw, 58vw" priority unoptimized={isSvg(image)}/>
-        <span className={styles.mediaHint}>{ui.openCase}</span>
+        <span className={styles.mediaHint}>
+          <span>{stripArrow(ui.openCase)}</span>
+          <ArrowIcon direction="right" size={12}/>
+        </span>
       </Link>}
 
       <div className={styles.body}>
@@ -50,7 +58,7 @@ export default function FeaturedProject({ projects = [], lang = 'es' }) {
               <Link href={local(`/proyectos/${slug}/informe/${report.slug}`)}>
                 <span className={styles.reportIndex} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 <span className={styles.reportName}>{report.title}</span>
-                <span className={styles.reportArrow} aria-hidden="true">→</span>
+                <ArrowIcon direction="right" size={13} className={styles.reportArrow}/>
               </Link>
             </li>)}
           </ul>
@@ -59,8 +67,14 @@ export default function FeaturedProject({ projects = [], lang = 'es' }) {
         {featured.tags?.length > 0 && <div className="tag-list">{featured.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>}
 
         <div className={styles.actions}>
-          <Link className="btn-primary" href={caseStudy}>{ui.viewCase}</Link>
-          {downloads.map((link) => <a className="btn-ghost" key={link.url} href={link.url} download>{link.label}</a>)}
+          <Link className="btn-primary" href={caseStudy}>
+            <span>{ui.viewCase}</span>
+            <ArrowIcon direction="right" size={14}/>
+          </Link>
+          {downloads.map((link) => <a className="btn-ghost" key={link.url} href={link.url} download>
+            <span>{stripArrow(link.label)}</span>
+            <ArrowIcon direction="down" size={14}/>
+          </a>)}
         </div>
       </div>
     </article>
@@ -85,8 +99,13 @@ export default function FeaturedProject({ projects = [], lang = 'es' }) {
               <span className={styles.otherCat}>{project.category || ui.project}</span>
             </div>}
             <div className={styles.otherFoot}>
-              <span className={styles.otherTitle}>{project.title}</span>
-              <span className={styles.otherArrow} aria-hidden="true">{external ? '↗' : '→'}</span>
+              <div className={styles.otherCopy}>
+                <span className={styles.otherTitle}>{project.title}</span>
+                {project.subtitle && <span className={styles.otherSub}>{project.subtitle}</span>}
+              </div>
+              <span className={styles.otherArrow} aria-hidden="true">
+                <ArrowIcon direction={external ? 'upRight' : 'right'} size={14} className={styles.otherArrowIcon}/>
+              </span>
             </div>
             {external && <span className="sr-only"> {ui.newTab}</span>}
           </>;

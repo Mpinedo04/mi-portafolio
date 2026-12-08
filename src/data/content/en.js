@@ -1,7 +1,6 @@
 // English text. Only the translatable fields: the rest (images, links, order…) comes from src/data/portfolio.js.
 const en = {
   siteSettings: {
-    footerCredit: 'designed & built by hand',
     navigation: [{ label: 'about me' }, { label: 'projects' }, { label: 'education' }, { label: 'contact' }],
     seo: { metaTitle: 'Miguel Pinedo · Cybersecurity & Systems', metaDescription: 'Portfolio of Miguel Pinedo, IT systems and network administration technician (ASIX, Spain) specialised in cybersecurity: Wazuh SOC lab, incident reports, systems administration and secure web development.' },
   },
@@ -55,10 +54,24 @@ const en = {
     sectionLabel: '// experience',
     title: 'Experience',
     items: [
-      { role: 'ASIX work placement', detail: 'On-the-job training (FCT) for the IT Systems and Network Administration diploma · 383 hours.' },
-      { role: 'IT intern', period: '9 months', detail: 'Work placement for the Microcomputer Systems and Networks diploma.' },
+      {
+        role: 'Web Design, Development & Technical Labs',
+        company: 'Personal projects',
+        period: 'Ongoing',
+        detail: 'Custom websites and web applications (portfolios, business sites and interactive apps like StagePlot Studio) integrating AI and automation tools, alongside hands-on systems and cybersecurity labs (Wazuh SOC/SIEM and Python utilities).',
+      },
+      {
+        role: 'Cybersecurity & Networking Intern (ASIX)',
+        period: '2025 – 2026 · 6 months',
+        detail: 'Log review and analysis to detect anomalies and potential vulnerabilities on the corporate network. Study of existing network diagrams and Cisco Packet Tracer simulation proposing an optimised topology (383 h placement).',
+      },
+      {
+        role: 'IT Intern (SMX)',
+        period: '9 months',
+        detail: 'Daily office-IT support, management of corporate social media channels and technical troubleshooting and hardware/software repair of workstations.',
+      },
     ],
-    others: 'Other jobs: waiter at La Bastilla (9 months) and Interim Group (6 months).',
+    others: 'Other jobs: events & hospitality waiter at La Bastilla (Zaragoza, 9 months) and school bus monitor at Interim Group (6 months).',
   },
   capabilities: [
     { title: 'Windows Server', description: 'Setting up, configuring and managing Windows servers: roles, users, permissions, policies and baseline hardening.', tags: ['AD', 'GPO', 'Roles', 'Hardening'] },

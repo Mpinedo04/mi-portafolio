@@ -5,7 +5,10 @@ import { projectsWithReports } from '@/data/reports';
 import { localePath, locales } from '@/i18n/config';
 import { t } from '@/i18n/ui';
 import { pageMetadata } from '@/lib/seo';
+import ArrowIcon from '@/components/ArrowIcon';
 import styles from './page.module.css';
+
+const stripArrow = (label = '') => label.replace(/^\s*[←→↗↓]\s*|\s*[←→↗↓]\s*$/gu, '');
 
 export function generateStaticParams() {
   return locales.flatMap((lang) => projectsWithReports
@@ -37,9 +40,9 @@ export default async function ProjectReportsPage({ params }) {
       {reports.length ? <div className={styles.list}>{reports.map((report, index) => <Link className={styles.report} href={localePath(lang, `/proyectos/${slug}/informe/${report.slug}`)} key={report._id || report.slug}>
         <span className={styles.number}>{String(index + 1).padStart(2, '0')}</span>
         <span className={styles.text}><strong>{report.title}</strong><small>{report.seo?.metaDescription || ui.open}</small></span>
-        <span className={styles.arrow}>↗</span>
+        <span className={styles.arrow} aria-hidden="true"><ArrowIcon direction="right" size={15}/></span>
       </Link>)}</div> : <p className={styles.empty}>{ui.empty}</p>}
-      <Link className="btn-ghost" href={localePath(lang, `/proyectos/${slug}`)}>{ui.back}</Link>
+      <Link className="btn-ghost" href={localePath(lang, `/proyectos/${slug}`)}><ArrowIcon direction="left" size={14}/><span>{stripArrow(ui.back)}</span></Link>
     </section>
   </main>;
 }

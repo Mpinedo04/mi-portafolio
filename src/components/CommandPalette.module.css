@@ -17,10 +17,11 @@
 
 .dialog {
   animation: dialogIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
-  background: rgba(13, 18, 28, 0.97);
+  backdrop-filter: blur(22px) saturate(1.2);
+  background: var(--surface-elevated);
   border: 1px solid rgba(201, 168, 106, 0.32);
-  border-radius: 14px;
-  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(201, 168, 106, 0.05), 0 0 60px rgba(201, 168, 106, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(201, 168, 106, 0.08), 0 0 60px rgba(201, 168, 106, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
   left: 50%;
@@ -30,6 +31,18 @@
   top: 14vh;
   translate: -50% 0;
   width: min(620px, calc(100vw - 32px));
+}
+
+.dialog::before {
+  background: linear-gradient(90deg, transparent 10%, var(--accent-strong) 50%, transparent 90%);
+  content: "";
+  height: 1.5px;
+  left: 0;
+  opacity: 0.7;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
 }
 
 .inputRow {
