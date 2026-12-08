@@ -18,13 +18,8 @@ export default async function AboutPage({ params }) {
   const ui = t(lang);
   return <main id="main-content" className="page-main">
     <section id="sobre-mi" className={`page-section ${styles.profile}`}>
-      <div className={styles.headerRow}>
-        <div>
-          <p className="section-label">{aboutContent.sectionLabel}</p>
-          <h1 className="page-title">{aboutContent.sectionTitle}</h1>
-        </div>
-        <p className="availability-pill"><span className="availability-dot" aria-hidden="true"/>{ui.about.availability}</p>
-      </div>
+      <p className="section-label">{aboutContent.sectionLabel}</p>
+      <h1 className="page-title">{aboutContent.sectionTitle}</h1>
       <div className={styles.grid}>
         <div className={styles.bio}>{(aboutContent.bio || []).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
         <div className={styles.skillsGrid}>{(aboutContent.skills || []).map((skill) => <div className={styles.skillItem} key={skill.name}><span className={styles.skillName}>{skill.name}</span>{skill.detail}</div>)}</div>

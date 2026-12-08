@@ -28,12 +28,6 @@
   --rail: 1260px;
 }
 
-@property --cv-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
 /* ---------- reset y atmósfera base ---------- */
 
 * {
@@ -303,48 +297,6 @@ h2,
   transform: translateY(-2px);
 }
 
-.availability-pill {
-  align-items: center;
-  backdrop-filter: blur(10px);
-  background: linear-gradient(135deg, rgba(133, 189, 161, 0.12) 0%, rgba(133, 189, 161, 0.04) 100%);
-  border: 1px solid rgba(133, 189, 161, 0.34);
-  border-radius: 999px;
-  box-shadow: 0 8px 24px -10px rgba(133, 189, 161, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  color: #a6d8be;
-  display: inline-flex;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  gap: 0.6rem;
-  letter-spacing: 0.09em;
-  padding: 0.48rem 1.05rem;
-  text-transform: uppercase;
-}
-
-.availability-center {
-  margin: -1.3rem auto 2rem;
-}
-
-.availability-dot {
-  animation: availabilityPulse 1.8s ease-out infinite;
-  background: var(--sage);
-  border-radius: 50%;
-  box-shadow: 0 0 0 0 rgba(133, 189, 161, 0.6), 0 0 10px rgba(133, 189, 161, 0.8);
-  flex-shrink: 0;
-  height: 7px;
-  width: 7px;
-}
-
-@keyframes availabilityPulse {
-  70% {
-    box-shadow: 0 0 0 9px rgba(133, 189, 161, 0), 0 0 10px rgba(133, 189, 161, 0.8);
-  }
-
-  100% {
-    box-shadow: 0 0 0 0 rgba(133, 189, 161, 0), 0 0 10px rgba(133, 189, 161, 0.8);
-  }
-}
-
 .project-num {
   color: var(--accent);
   font-family: var(--mono);
@@ -432,9 +384,9 @@ h2,
 
 /* ---------- responsive y accesibilidad de movimiento ---------- */
 
-@media (max-width: 940px) {
+@media (max-width: 1120px) {
   .page-main {
-    padding-top: 6.8rem;
+    padding-top: 7.1rem;
   }
 }
 
@@ -450,8 +402,7 @@ h2,
 
 @media (prefers-reduced-motion: reduce) {
   ::-webkit-scrollbar-thumb,
-  ::-webkit-scrollbar-track,
-  .availability-dot {
+  ::-webkit-scrollbar-track {
     animation: none;
   }
 
